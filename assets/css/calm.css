@@ -839,6 +839,48 @@ body.recall .formula.is-quiz:not(.revealed) .recall-label::before { content: "æŠ
   .master-howto { font-size: 11.8px; text-align: left; padding: 0 3px; }
 }
 
+/* Map zoom controls and panning. */
+.map-zoom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 8px;
+  margin: 0 12px 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.map-zoom button {
+  min-width: 32px;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1;
+  cursor: pointer;
+}
+.map-zoom button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-2); background: var(--accent-soft); }
+.map-zoom button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.map-zoom button:disabled { opacity: .38; cursor: default; }
+.map-zoom-btn { font-size: 17px !important; }
+.map-zoom-value { min-width: 44px; color: var(--accent-2); font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.map-zoom-reset { font-size: 12px !important; }
+.map-zoom-hint { color: var(--muted); }
+.mindmap-scroll.is-zoomed, .master-diagram-scroll.is-zoomed { cursor: grab; }
+.mindmap-scroll.is-dragging, .master-diagram-scroll.is-dragging { cursor: grabbing; -webkit-user-select: none; user-select: none; }
+.mindmap-scroll.is-zoomed .mm-branch, .mindmap-scroll.is-dragging .mm-branch { cursor: inherit; }
+@media (max-width: 680px) {
+  .map-zoom { margin: 0 6px 7px; }
+  .map-zoom button { min-height: 36px; min-width: 36px; }
+  .map-zoom-hint { flex-basis: 100%; padding: 0; text-align: center; }
+}
+
 /* Radical-bearing formulas are pre-rendered as crisp self-contained SVG paths. */
 mjx-container.MathJax { display: inline-block; position: relative; margin: 0; padding: 0; line-height: 0; text-indent: 0; text-align: left; direction: ltr; }
 mjx-container.MathJax[display="true"] { display: block; max-width: 100%; margin: 0.18em 0; overflow-x: auto; overflow-y: hidden; text-align: center; }

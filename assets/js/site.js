@@ -186,7 +186,7 @@
   }
 
   /* Continue-reading link on the home page. */
-  const pageVersion = '20261225-8';
+  const pageVersion = '20261225-9';
   const resumeLink = document.getElementById('resumeLink');
   if (resumeLink) {
     const last = readJSON(lastPositionKey, null);
@@ -587,18 +587,192 @@
     requestAnimationFrame(updateActive);
   }
 
-  /* Wide mind maps pan inside their own frame; start centered on the chapter/root node. */
+  /* Mind maps: wheel / buttons zoom around the pointer; drag or touch pans inside the frame. */
   document.querySelectorAll('.mindmap-scroll, .master-diagram-scroll').forEach(scroller => {
-    const centerDiagram = () => {
-      const overflowing = scroller.scrollWidth > scroller.clientWidth;
-      scroller.classList.toggle('has-overflow', overflowing);
-      if (overflowing) {
-        scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
-      }
+    const svg = scroller.querySelector('svg');
+    if (!svg) return;
+    const MIN_ZOOM = .6, MAX_ZOOM = 3, STEP = 1.2;
+    let zoom = 1, baseWidth = 0, baseViewportHeight = 0;
+    let viewportWidth = window.innerWidth;
+
+    const bar = document.createElement('div');
+    bar.className = 'map-zoom';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', '导图缩放');
+    bar.innerHTML = '<button type="button" class="map-zoom-btn" data-map-act="out" aria-label="缩小导图">−</button>'
+      + '<output class="map-zoom-value" aria-live="polite" aria-atomic="true">100%</output>'
+      + '<button type="button" class="map-zoom-btn" data-map-act="in" aria-label="放大导图">＋</button>'
+      + '<button type="button" class="map-zoom-reset" data-map-act="reset">复位</button>'
+      + '<span class="map-zoom-hint">滚轮或按钮缩放 · 放大后可拖动平移</span>';
+    scroller.insertAdjacentElement('afterend', bar);
+    const value = bar.querySelector('.map-zoom-value');
+    const zoomOut = bar.querySelector('[data-map-act="out"]');
+    const zoomIn = bar.querySelector('[data-map-act="in"]');
+    const resetButton = bar.querySelector('[data-map-act="reset"]');
+
+    const updateOverflow = () => {
+      scroller.classList.toggle('has-overflow', scroller.scrollWidth > scroller.clientWidth + 1);
     };
-    centerDiagram();
-    requestAnimationFrame(centerDiagram);
-    window.addEventListener('resize', centerDiagram);
+    const measureBase = () => {
+      svg.style.removeProperty('width'); svg.style.removeProperty('min-width'); svg.style.removeProperty('max-width');
+      scroller.style.removeProperty('height');
+      baseWidth = svg.getBoundingClientRect().width;
+      baseViewportHeight = scroller.getBoundingClientRect().height;
+    };
+    const updateBar = () => {
+      const percent = Math.round(zoom * 100);
+      value.textContent = percent + '%';
+      value.setAttribute('aria-label', '当前缩放 ' + percent + '%');
+      zoomOut.disabled = zoom <= MIN_ZOOM + .001;
+      zoomIn.disabled = zoom >= MAX_ZOOM - .001;
+      resetButton.disabled = Math.abs(zoom - 1) < .001;
+      scroller.classList.toggle('is-zoomed', Math.abs(zoom - 1) >= .001);
+      updateOverflow();
+    };
+    const centerBase = () => {
+      if (!baseWidth) return;
+      updateOverflow();
+      scroller.scrollLeft = Math.max(0, (scroller.scrollWidth - scroller.clientWidth) / 2);
+      scroller.scrollTop = 0;
+    };
+    const applyWidth = target => {
+      if (Math.abs(target - 1) < .0005) {
+        target = 1;
+        svg.style.removeProperty('width'); svg.style.removeProperty('min-width'); svg.style.removeProperty('max-width');
+        scroller.style.removeProperty('height');
+      } else {
+        svg.style.width = (baseWidth * target) + 'px';
+        svg.style.minWidth = '0'; svg.style.maxWidth = 'none';
+        scroller.style.height = target > 1 ? baseViewportHeight + 'px' : '';
+      }
+      zoom = target;
+      updateBar();
+    };
+    let anchorFrame = 0, pendingAnchor = null;
+    const zoomAround = (target, clientX, clientY) => {
+      if (!baseWidth) measureBase();
+      if (!baseWidth) return;
+      target = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, target));
+      if (Math.abs(target - zoom) < .0005) return;
+      const before = svg.getBoundingClientRect();
+      let fx = .5, fy = .5;
+      if (Number.isFinite(clientX) && before.width) {
+        fx = Math.min(1, Math.max(0, (clientX - before.left) / before.width));
+      }
+      if (Number.isFinite(clientY) && before.height) {
+        fy = Math.min(1, Math.max(0, (clientY - before.top) / before.height));
+      }
+      applyWidth(target);
+      pendingAnchor = { clientX, clientY, fx, fy };
+      if (anchorFrame) return;
+      // SVG layout settles before the next frame; then keep the same diagram point under the pointer.
+      anchorFrame = requestAnimationFrame(() => {
+        // SVG width is applied on the next paint; measure once that paint is committed.
+        anchorFrame = requestAnimationFrame(() => {
+          anchorFrame = 0;
+          const anchor = pendingAnchor;
+          pendingAnchor = null;
+          if (!anchor) return;
+          const after = svg.getBoundingClientRect();
+          if (Number.isFinite(anchor.clientX)) {
+            scroller.scrollLeft += after.left - (anchor.clientX - anchor.fx * after.width);
+          }
+          if (Number.isFinite(anchor.clientY)) {
+            scroller.scrollTop += after.top - (anchor.clientY - anchor.fy * after.height);
+          }
+          updateOverflow();
+        });
+      });
+    };
+    const zoomAtCenter = target => {
+      const r = scroller.getBoundingClientRect();
+      zoomAround(target, r.left + r.width / 2, r.top + Math.min(r.height, innerHeight) / 2);
+    };
+    const reset = () => {
+      applyWidth(1);
+      centerBase();
+    };
+    const step = direction => {
+      const target = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, (zoom || 1) * (direction > 0 ? STEP : 1 / STEP)));
+      zoomAtCenter(target);
+    };
+
+    bar.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const action = button.dataset.mapAct;
+      if (action === 'reset') reset();
+      else if (action === 'in') step(1);
+      else if (action === 'out') step(-1);
+    });
+    scroller.addEventListener('wheel', event => {
+      const raw = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaMode === 2 ? event.deltaY * scroller.clientHeight : event.deltaY;
+      if (!raw || Math.abs(raw) < .01) return;
+      const factor = Math.exp(-raw * .0015);
+      const target = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom * factor));
+      // At a zoom limit let the normal page scroll take over again.
+      if (Math.abs(target - zoom) < .0005) return;
+      event.preventDefault();
+      zoomAround(target, event.clientX, event.clientY);
+    }, { passive: false });
+    scroller.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === '+' || event.key === '=') { event.preventDefault(); step(1); }
+      else if (event.key === '-' || event.key === '_') { event.preventDefault(); step(-1); }
+      else if (event.key === '0') { event.preventDefault(); reset(); }
+    });
+
+    // Mouse drag pans a zoomed map. A real click still follows its knowledge node link.
+    let drag = null, suppressClick = false;
+    scroller.addEventListener('pointerdown', event => {
+      suppressClick = false;
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      if (scroller.scrollWidth <= scroller.clientWidth + 1 && scroller.scrollHeight <= scroller.clientHeight + 1) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: scroller.scrollLeft, top: scroller.scrollTop, moved: false };
+    });
+    scroller.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        scroller.classList.add('is-dragging');
+        try { scroller.setPointerCapture(event.pointerId); } catch (_) {}
+      }
+      scroller.scrollLeft = drag.left - dx;
+      scroller.scrollTop = drag.top - dy;
+      event.preventDefault();
+    });
+    const endDrag = event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      if (drag.moved) suppressClick = true;
+      scroller.classList.remove('is-dragging');
+      try { if (scroller.hasPointerCapture(event.pointerId)) scroller.releasePointerCapture(event.pointerId); } catch (_) {}
+      drag = null;
+    };
+    scroller.addEventListener('pointerup', endDrag);
+    scroller.addEventListener('pointercancel', endDrag);
+    scroller.addEventListener('click', event => {
+      if (!suppressClick) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+
+    measureBase();
+    centerBase();
+    updateBar();
+    requestAnimationFrame(centerBase);
+    window.addEventListener('resize', () => {
+      if (window.innerWidth !== viewportWidth) {
+        viewportWidth = window.innerWidth;
+        applyWidth(1);
+        measureBase();
+        centerBase();
+      } else {
+        updateOverflow();
+      }
+    });
   });
 
   /* Scroll progress, back-to-top, and resize cleanup. */
