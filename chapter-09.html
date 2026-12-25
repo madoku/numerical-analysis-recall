@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="数值分析考前背诵笔记：九章分册、分层目录、遮住公式自测与章节进度。">
+  <meta name="theme-color" content="#f3efe5">
+  <meta name="color-scheme" content="light dark">
+  <title>第九章 常微分方程数值解法 · 数值分析背诵笔记</title>
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/calm.css">
+</head>
+<body data-page="chapter" data-chapter="ch9">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="page-progress" aria-hidden="true"><span id="pageProgress"></span></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="数值分析背诵笔记首页">
+      <span class="brand-mark" aria-hidden="true">∑</span>
+      <span class="brand-copy"><span class="brand-name">数值分析</span><span class="brand-sub">考前背诵笔记</span></span>
+    </a>
+    <div class="top-actions">
+      <button class="top-btn toc-toggle" id="tocToggle" type="button" aria-controls="chapterToc" aria-expanded="false"><span class="glyph" aria-hidden="true">☰</span><span class="wide-label">本章目录</span><span class="short-label">目录</span></button>
+      <button class="top-btn" id="recall" type="button" aria-pressed="false" aria-label="遮住公式，开始自测"><span class="glyph" aria-hidden="true">◉</span><span class="recall-idle">遮住公式</span><span class="recall-active">显示公式</span></button>
+      <a class="top-btn top-index-link" href="index.html">九章目录</a>
+      <button class="top-btn" id="theme" type="button" aria-label="切换为深色模式"><span class="glyph" id="themeIcon" aria-hidden="true">☾</span><span class="theme-label" id="themeLabel">深色</span></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="chapter-shell">
+  <header class="chapter-head">
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="index.html">九章目录</a><span class="sep" aria-hidden="true">/</span><span>第九章 常微分方程数值解法</span></nav>
+    <div class="chapter-title-row">
+      <div><h1>第九章 常微分方程数值解法</h1></div>
+      <label class="mastery-toggle" for="masteryToggle">
+        <input type="checkbox" id="masteryToggle" data-mastery="ch9"><span class="mastery-box" aria-hidden="true"></span><span>背完本章</span>
+      </label>
+    </div>
+    <p class="chapter-lead">给定初值和步长向前推进：Euler 用当前斜率走一步，改进 Euler 先预测一次再校正。</p>
+    <div class="chapter-meta-row"><span class="fact-chip">5 个小节</span><span class="fact-chip">21 个公式</span></div>
+    <p class="study-hint">整章可随时翻阅。用目录跳转，想自测时点“遮住公式”；记住哪节就勾哪节。</p>
+  </header>
+  <div class="chapter-layout">
+    <aside class="chapter-toc" id="chapterToc" aria-label="本章目录">
+      <div class="toc-header">
+        <div><h2>本章目录</h2></div>
+        <button class="toc-close" id="tocClose" type="button" aria-label="关闭本章目录">×</button>
+      </div>
+      <nav class="toc-nav" aria-label="本章小节导航">
+        <ol class="toc-groups">
+<li class="toc-group active open" data-section="sec-1"><div class="toc-row"><a class="toc-link" href="#sec-1" data-target="sec-1"><span class="toc-num" aria-hidden="true">01</span><span class="toc-label">一阶常微分方程初值问题</span></a></div></li>
+<li class="toc-group" data-section="sec-2"><div class="toc-row"><a class="toc-link" href="#sec-2" data-target="sec-2"><span class="toc-num" aria-hidden="true">02</span><span class="toc-label">§9.1.1 Euler 方法</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-2" aria-label="展开或收起：§9.1.1 Euler 方法"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-2"><li><a class="toc-sublink" href="#sec-2-1" data-target="sec-2-1">例题</a></li></ul></li>
+<li class="toc-group" data-section="sec-3"><div class="toc-row"><a class="toc-link" href="#sec-3" data-target="sec-3"><span class="toc-num" aria-hidden="true">03</span><span class="toc-label">§9.1.4 改进 Euler 法</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-3" aria-label="展开或收起：§9.1.4 改进 Euler 法"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-3"><li><a class="toc-sublink" href="#sec-3-1" data-target="sec-3-1">例题</a></li><li><a class="toc-sublink" href="#sec-3-2" data-target="sec-3-2">向量形式：一阶 ODE 方程组</a></li></ul></li>
+<li class="toc-group" data-section="sec-4"><div class="toc-row"><a class="toc-link" href="#sec-4" data-target="sec-4"><span class="toc-num" aria-hidden="true">04</span><span class="toc-label">§9.1.5 误差估计</span></a></div></li>
+<li class="toc-group" data-section="sec-5"><div class="toc-row"><a class="toc-link" href="#sec-5" data-target="sec-5"><span class="toc-num" aria-hidden="true">05</span><span class="toc-label">真题补充</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-5" aria-label="展开或收起：真题补充"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-5"><li><a class="toc-sublink" href="#sec-5-1" data-target="sec-5-1">2025年6月第十题、2024秋第十题</a></li><li><a class="toc-sublink" href="#sec-5-2" data-target="sec-5-2">2022秋缓考第八题：两步计算</a></li><li><a class="toc-sublink" href="#sec-5-3" data-target="sec-5-3">2022秋正卷第七题：计算到 x=0.4</a></li><li><a class="toc-sublink" href="#sec-5-4" data-target="sec-5-4">2015级第八题：积分形式转初值问题</a></li></ul></li>
+        </ol>
+      </nav>
+      <div class="toc-tools" aria-label="阅读字号">
+        <span class="control-label">字号</span>
+        <button class="icon-btn" id="fontMinus" type="button" aria-label="减小字号">A−</button>
+        <span class="control-value" data-font-value aria-live="polite">100%</span>
+        <button class="icon-btn" id="fontPlus" type="button" aria-label="增大字号">A+</button>
+      </div>
+    </aside>
+    <button class="toc-backdrop" id="tocBackdrop" type="button" aria-label="关闭本章目录" tabindex="-1"></button>
+    <article class="notes-card">
+<details class="map-fold" id="chapter-map" open="" style="--map-ratio:1.320755"><summary><span>本章知识导图</span></summary><svg role="img" aria-label="第九章知识导图" style="width:100%;max-width:500px" viewbox="0 0 350 265"><rect x="55" y="8" width="240" height="38" rx="7" fill="#3984d5" fill-opacity=".13" stroke="#3984d5"></rect><text x="175" y="32" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">常微分方程数值解法</text><path d="M175 46 V65 H82 V84 M175 65 H268 V84" fill="none" stroke="currentColor" opacity=".5"></path><rect x="8" y="84" width="148" height="36" rx="6" fill="#3984d5" fill-opacity=".09" stroke="#3984d5"></rect><text x="82" y="107" font-size="13" text-anchor="middle" fill="currentColor">Euler 方法</text><path d="M82 120 V138" stroke="currentColor" opacity=".45"></path><rect x="8" y="138" width="148" height="115" rx="6" fill="#3984d5" fill-opacity=".045" stroke="#3984d5" stroke-opacity=".4"></rect><text x="82" y="160" font-size="12" text-anchor="middle" fill="currentColor">初值与步长</text><text x="82" y="184" font-size="12" text-anchor="middle" fill="currentColor">旧点斜率</text><text x="82" y="208" font-size="12" text-anchor="middle" fill="currentColor">逐步推进</text><text x="82" y="232" font-size="12" text-anchor="middle" fill="currentColor">一阶方法</text><rect x="194" y="84" width="148" height="36" rx="6" fill="#269780" fill-opacity=".09" stroke="#269780"></rect><text x="268" y="107" font-size="13" text-anchor="middle" fill="currentColor">改进 Euler 法</text><path d="M268 120 V138" stroke="currentColor" opacity=".45"></path><rect x="194" y="138" width="148" height="115" rx="6" fill="#269780" fill-opacity=".045" stroke="#269780" stroke-opacity=".4"></rect><text x="268" y="160" font-size="12" text-anchor="middle" fill="currentColor">预测 yₚ</text><text x="268" y="184" font-size="12" text-anchor="middle" fill="currentColor">校正 y_q</text><text x="268" y="208" font-size="12" text-anchor="middle" fill="currentColor">取平均值</text><text x="268" y="232" font-size="12" text-anchor="middle" fill="currentColor">二阶方法</text></svg></details><h3 id="sec-1" data-group="sec-1">一阶常微分方程初值问题</h3><div class="formula"><math display="block"><mrow><mo>{</mo><mtable columnalign="left"><mtr><mtd><mtext>y′=f(x,y)，a≤x≤b</mtext></mtd></mtr><mtr><mtd><mtext>y(a)=y₀</mtext></mtd></mtr></mtable></mrow></math></div><div class="formula"><math display="block"><mtext>xₙ=a+nh，xₙ₊₁=xₙ+h，N=(b−a)/h</mtext></math></div><p>yₙ 是 y(xₙ) 的近似值；n 为当前步编号，N 为总步数。f 连续且关于 y 满足 Lipschitz 条件时，在适当定义域内初值问题具有唯一解。</p><h3 id="sec-2" data-group="sec-2" data-priority="hot">§9.1.1 Euler 方法</h3><div class="formula"><math display="block"><mtext>yₙ₊₁=yₙ+hf(xₙ,yₙ)</mtext></math></div><p class="tip">新值=旧值+步长×旧点斜率。每步先确定 xₙ、yₙ，再代入右端函数。</p><h4 id="sec-2-1" data-group="sec-2">例题</h4><p>y′=x√y，y(0)=1，求 [0,1] 上的数值解，分别取 h=0.5、0.25。</p><div class="formula"><math display="block"><mtext>yₙ₊₁=yₙ+hxₙ√yₙ</mtext></math></div><div class="formula"><math display="block"><mtext>h=0.5：y₁=1+0.5×0×1=1</mtext></math></div><div class="formula"><math display="block"><mtext>y₂=1+0.5×0.5×1=1.25</mtext></math></div><div class="tablewrap"><table><tr><th>h</th><th>x</th><th>y</th></tr><tr><td>0.5</td><td>0.5</td><td>1</td></tr><tr><td>0.5</td><td>1</td><td>1.25</td></tr><tr><td>0.25</td><td>0.25</td><td>1</td></tr><tr><td>0.25</td><td>0.5</td><td>1.0625</td></tr><tr><td>0.25</td><td>0.75</td><td>1.191347</td></tr><tr><td>0.25</td><td>1</td><td>1.39600</td></tr></table></div><p>解析解 y=(1+x²/4)²。以上数值沿用课件舍入结果。</p><h3 id="sec-3" data-group="sec-3" data-priority="hot">§9.1.4 改进 Euler 法</h3><p>采用 Euler 预测，再用终点斜率校正，最后取平均值。</p><div class="formula"><math display="block"><mrow><mo>{</mo><mtable columnalign="left" rowspacing=".5em"><mtr><mtd><mtext>yₚ=yₙ+hf(xₙ,yₙ)</mtext></mtd></mtr><mtr><mtd><mtext>y_q=yₙ+hf(xₙ₊₁,yₚ)</mtext></mtd></mtr><mtr><mtd><mtext>yₙ₊₁=</mtext><mfrac><mtext>yₚ+y_q</mtext><mn>2</mn></mfrac></mtd></mtr></mtable></mrow></math></div><div><p><strong>合并写法（考场常用）：</strong></p><div class="formula"><math display="block"><mtext>yₙ₊₁ = yₙ + h/2 · [ f(xₙ,yₙ) + f(xₙ₊₁, yₙ + h f(xₙ,yₙ)) ]</mtext></math></div></div><p class="tip">预测和校正都从旧值 yₙ 出发！校正不是 yₚ+hf(xₙ₊₁,yₚ)。下一步只使用平均后的 yₙ₊₁。</p><h4 id="sec-3-1" data-group="sec-3">例题</h4><p>y′=−y−y²sin x，y(1)=1，h=0.2，求 y(1.2)、y(1.4)。</p><div class="formula"><math display="block"><mtext>yₚ=1+0.2(−1−sin 1)≈0.631706</mtext></math></div><div class="formula"><math display="block"><mtext>y_q=1+0.2(−yₚ−yₚ²sin 1.2)≈0.799272</mtext></math></div><div class="formula"><math display="block"><mrow><mtext>y₁=</mtext><mfrac><mtext>0.631706+0.799272</mtext><mtext>2</mtext></mfrac><mtext>≈0.715489</mtext></mrow></math></div><div class="formula"><math display="block"><mtext>yₚ=y₁+0.2(−y₁−y₁²sin 1.2)≈0.476965</mtext></math></div><div class="formula"><math display="block"><mtext>y_q=y₁+0.2(−yₚ−yₚ²sin 1.4)≈0.575259</mtext></math></div><div class="formula"><math display="block"><mrow><mtext>y₂=</mtext><mfrac><mtext>0.476965+0.575259</mtext><mtext>2</mtext></mfrac><mtext>≈0.526112</mtext></mrow></math></div><h4 id="sec-3-2" data-group="sec-3">向量形式：一阶 ODE 方程组（2020春第八题）</h4><p>令 U=(y₁,…,yₘ)ᵀ，U′=F(t,U)。Euler 与改进 Euler 逐分量套同一公式：</p><div class="formula"><math display="block"><mtext>Euler：Uₙ₊₁=Uₙ+hF(tₙ,Uₙ)</mtext></math></div><div class="formula"><math display="block"><mtext>改进 Euler：K₁=F(tₙ,Uₙ)，K₂=F(tₙ+h,Uₙ+hK₁)，Uₙ₊₁=Uₙ+(h/2)(K₁+K₂)</mtext></math></div><p>2020春八考过 U=(x(t),y(t))ᵀ、F(t,U)=(y,−x+2y+t²)ᵀ，初值 U(0)=(6,4)ᵀ，h=0.1：按分量代入，求 t=0.1 处近似值。</p><p class="tip">这里只把 Euler / 改进 Euler 用于方程组，不引入向后 Euler 等新格式。</p><h3 id="sec-4" data-group="sec-4" data-priority="hot">§9.1.5 误差估计</h3><p>局部截断误差：假设本步起点是准确值，只考虑一步产生的误差。整体误差：从初值逐步计算至当前节点的累计误差。</p><div class="formula"><math display="block"><mrow><mtext>Euler 局部截断误差 Rₙ₊₁=</mtext><mfrac><mtext>h²</mtext><mtext>2</mtext></mfrac><mtext> y″(ξ)</mtext></mrow></math></div><div class="tablewrap"><table><tr><th>方法</th><th>局部截断误差</th><th>整体误差</th><th>阶数</th></tr><tr><td>Euler</td><td>O(h²)</td><td>O(h)</td><td>1</td></tr><tr><td>改进 Euler</td><td>O(h³)</td><td>O(h²)</td><td>2</td></tr></table></div><h3 id="sec-5" data-group="sec-5">真题补充</h3><h4 id="sec-5-1" data-group="sec-5">2025年6月第十题、2024秋第十题</h4><div class="lab-slot" data-lab="heun-2025"></div><p>两份原卷均为 y′=y−2x/y，y(0)=1，h=0.1。2025年要求求至 x=0.1 且用分数表达；2024年要求求至 x=0.2。</p><p><strong>Euler 法：</strong></p><div class="formula"><math display="block"><mtext>y₁=1+(1/10)×1=11/10</mtext></math></div><div class="formula"><math display="block"><mtext>y₂=11/10+(1/10)(11/10−2/11)=1311/1100≈1.191818</mtext></math></div><p><strong>改进 Euler 法：</strong>第一步</p><div class="formula"><math display="block"><mtable columnalign="left"><mtr><mtd><mtext>yₚ=11/10</mtext></mtd></mtr><mtr><mtd><mtext>y_q=1+(1/10)(11/10−2/11)=1201/1100</mtext></mtd></mtr><mtr><mtd><mtext>y₁=(11/10+1201/1100)/2=2411/2200</mtext></mtd></mtr></mtable></math></div><p>第二步（2024秋）：x₁=0.1，y₁≈1.09590909。</p><div class="formula"><math display="block"><mtable columnalign="left"><mtr><mtd><mtext>yₚ=y₁+0.1(y₁−0.2/y₁)≈1.187250</mtext></mtd></mtr><mtr><mtd><mtext>y_q=y₁+0.1(yₚ−0.4/yₚ)≈1.180943</mtext></mtd></mtr><mtr><mtd><mtext>y₂=(yₚ+y_q)/2≈1.184097</mtext></mtd></mtr></mtable></math></div><h4 id="sec-5-2" data-group="sec-5">2022秋缓考第八题：两步计算</h4><p>y′=3y/(1+x)，y(0)=1，h=0.5，求至 x=1。</p><table><tr><th>x</th><th>Euler</th><th>改进 Euler 预测</th><th>校正</th><th>平均</th></tr><tr><td>0.5</td><td>2.5</td><td>2.5</td><td>3.5</td><td>3</td></tr><tr><td>1</td><td>5</td><td>6</td><td>7.5</td><td>6.75</td></tr></table><h4 id="sec-5-3" data-group="sec-5">2022秋正卷第七题：计算到 x=0.4</h4><p>y′=−y−xy²，y(0)=1，h=0.2，求 x=0.2、0.4（保留四位小数）。<br>Euler：0.8000，0.6144；改进 Euler：0.8072，0.6361。</p><h4 id="sec-5-4" data-group="sec-5">2015级第八题：积分形式转初值问题</h4><p>若题目给 y(x)=∫₀ˣg(t)dt，则先写 y′=g(x)，y(0)=0，再套 Euler 或改进 Euler。此时改进 Euler 等价于复化梯形求积。</p>
+    </article>
+  </div>
+  <nav class="chapter-pager" aria-label="章节切换">
+    <a class="pager-link prev" href="chapter-08.html"><span class="pager-label">← 上一章</span><span class="pager-title">第八章 非线性方程及方程组的解法</span></a>
+    <a class="pager-link next" href="index.html"><span class="pager-label">返回总览 →</span><span class="pager-title">九章目录</span></a>
+  </nav>
+</main>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/labs.js" defer></script></body>
+</html>

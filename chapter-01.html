@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="数值分析考前背诵笔记：九章分册、分层目录、遮住公式自测与章节进度。">
+  <meta name="theme-color" content="#f3efe5">
+  <meta name="color-scheme" content="light dark">
+  <title>第一章 绪论 · 数值分析背诵笔记</title>
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/calm.css">
+</head>
+<body data-page="chapter" data-chapter="ch1">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="page-progress" aria-hidden="true"><span id="pageProgress"></span></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="数值分析背诵笔记首页">
+      <span class="brand-mark" aria-hidden="true">∑</span>
+      <span class="brand-copy"><span class="brand-name">数值分析</span><span class="brand-sub">考前背诵笔记</span></span>
+    </a>
+    <div class="top-actions">
+      <button class="top-btn toc-toggle" id="tocToggle" type="button" aria-controls="chapterToc" aria-expanded="false"><span class="glyph" aria-hidden="true">☰</span><span class="wide-label">本章目录</span><span class="short-label">目录</span></button>
+      <button class="top-btn" id="recall" type="button" aria-pressed="false" aria-label="遮住公式，开始自测"><span class="glyph" aria-hidden="true">◉</span><span class="recall-idle">遮住公式</span><span class="recall-active">显示公式</span></button>
+      <a class="top-btn top-index-link" href="index.html">九章目录</a>
+      <button class="top-btn" id="theme" type="button" aria-label="切换为深色模式"><span class="glyph" id="themeIcon" aria-hidden="true">☾</span><span class="theme-label" id="themeLabel">深色</span></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="chapter-shell">
+  <header class="chapter-head">
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="index.html">九章目录</a><span class="sep" aria-hidden="true">/</span><span>第一章 绪论</span></nav>
+    <div class="chapter-title-row">
+      <div><h1>第一章 绪论</h1></div>
+      <label class="mastery-toggle" for="masteryToggle">
+        <input type="checkbox" id="masteryToggle" data-mastery="ch1"><span class="mastery-box" aria-hidden="true"></span><span>背完本章</span>
+      </label>
+    </div>
+    <p class="chapter-lead">先把三件事弄清楚：误差有多大、能信几位、误差会怎样继续传播。</p>
+    <div class="chapter-meta-row"><span class="fact-chip">4 个小节</span><span class="fact-chip">14 个公式</span></div>
+    <p class="study-hint">整章可随时翻阅。用目录跳转，想自测时点“遮住公式”；记住哪节就勾哪节。</p>
+  </header>
+  <div class="chapter-layout">
+    <aside class="chapter-toc" id="chapterToc" aria-label="本章目录">
+      <div class="toc-header">
+        <div><h2>本章目录</h2></div>
+        <button class="toc-close" id="tocClose" type="button" aria-label="关闭本章目录">×</button>
+      </div>
+      <nav class="toc-nav" aria-label="本章小节导航">
+        <ol class="toc-groups">
+<li class="toc-group active open" data-section="sec-1"><div class="toc-row"><a class="toc-link" href="#sec-1" data-target="sec-1"><span class="toc-num" aria-hidden="true">01</span><span class="toc-label">1. 绝对误差与相对误差</span></a></div></li>
+<li class="toc-group" data-section="sec-2"><div class="toc-row"><a class="toc-link" href="#sec-2" data-target="sec-2"><span class="toc-num" aria-hidden="true">02</span><span class="toc-label">2. 有效数字</span></a></div></li>
+<li class="toc-group" data-section="sec-3"><div class="toc-row"><a class="toc-link" href="#sec-3" data-target="sec-3"><span class="toc-num" aria-hidden="true">03</span><span class="toc-label">3. 误差传播</span></a></div></li>
+<li class="toc-group" data-section="sec-4"><div class="toc-row"><a class="toc-link" href="#sec-4" data-target="sec-4"><span class="toc-num" aria-hidden="true">04</span><span class="toc-label">4. 数值计算原则</span></a></div></li>
+        </ol>
+      </nav>
+      <div class="toc-tools" aria-label="阅读字号">
+        <span class="control-label">字号</span>
+        <button class="icon-btn" id="fontMinus" type="button" aria-label="减小字号">A−</button>
+        <span class="control-value" data-font-value aria-live="polite">100%</span>
+        <button class="icon-btn" id="fontPlus" type="button" aria-label="增大字号">A+</button>
+      </div>
+    </aside>
+    <button class="toc-backdrop" id="tocBackdrop" type="button" aria-label="关闭本章目录" tabindex="-1"></button>
+    <article class="notes-card">
+<details class="map-fold" id="chapter-map" open="" style="--map-ratio:1.060606"><summary><span>本章知识导图</span></summary><svg aria-label="第一章绪论知识导图" role="img" style="width:100%;max-width:500px" viewbox="0 0 350 330">
+<rect fill="#3984d5" fill-opacity=".13" height="45" rx="8" stroke="#3984d5" width="220" x="65" y="8"></rect>
+<text fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle" x="175" y="27">第一章：绪论</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="175" y="44">数值误差的衡量与估计</text>
+<path d="M175 53 V73 H88 V91 M175 73 H262 V91" fill="none" opacity=".55" stroke="currentColor"></path>
+<rect fill="#269780" fill-opacity=".1" height="48" rx="7" stroke="#269780" width="160" x="8" y="91"></rect>
+<text fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" x="88" y="110">误差分析</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="127">误差有多大？</text>
+<rect fill="#D97706" fill-opacity=".1" height="48" rx="7" stroke="#D97706" width="160" x="182" y="91"></rect>
+<text fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" x="262" y="110">计算原则</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="262" y="127">减少误差与运算量</text>
+<path d="M88 139 V158 M262 139 V158" opacity=".5" stroke="currentColor"></path>
+<rect fill="#269780" fill-opacity=".055" height="145" rx="7" stroke="#269780" stroke-opacity=".65" width="160" x="8" y="158"></rect>
+<text fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" x="88" y="181">误差分析内容</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="207">绝对误差 / 误差限</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="232">相对误差</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="257">有效数字</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="282">误差传播</text>
+<rect fill="#D97706" fill-opacity=".055" height="145" rx="7" stroke="#D97706" stroke-opacity=".65" width="160" x="182" y="158"></rect>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="262" y="207">减少误差</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="262" y="239">减少运算量</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="262" y="271">秦九韶算法</text>
+</svg>
+</details><p class="muted">第一章主线：先认识误差、衡量误差，再掌握减少计算误差的原则。</p>
+<h3 id="sec-1" data-group="sec-1" data-priority="hot">1. 绝对误差与相对误差</h3><p>设 <i>x*</i> 为准确值，<i>x</i> 为近似值。</p>
+<p>误差：</p><div class="formula"><math display="block"><mi>e</mi><mo>=</mo><msup><mi>x</mi><mo>*</mo></msup><mo>−</mo><mi>x</mi></math></div>
+<p>绝对误差限：</p><div class="formula"><math display="block"><mo>|</mo><msup><mi>x</mi><mo>*</mo></msup><mo>−</mo><mi>x</mi><mo>|</mo><mo>≤</mo><mi>ε</mi></math></div>
+<p>相对误差及相对误差限的常用估计：</p><div class="formula"><math display="block"><msub><mi>e</mi><mi>r</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mo>*</mo></msup><mo>−</mo><mi>x</mi></mrow><msup><mi>x</mi><mo>*</mo></msup></mfrac><mo>，</mo><msub><mi>ε</mi><mi>r</mi></msub><mo>≈</mo><mfrac><mi>ε</mi><mrow><mo>|</mo><mi>x</mi><mo>|</mo></mrow></mfrac></math></div>
+<h3 id="sec-2" data-group="sec-2" data-priority="hot">2. 有效数字</h3><p>标准形式（首位数字不为零）：</p><div class="formula"><math display="block"><mi>x</mi><mo>=</mo><mo>±</mo><mn>0.</mn><msub><mi>a</mi><mn>1</mn></msub><msub><mi>a</mi><mn>2</mn></msub><mo>⋯</mo><msub><mi>a</mi><mi>n</mi></msub><mo>×</mo><msup><mn>10</mn><mi>m</mi></msup></math></div>
+<p>至少具有 n 位有效数字的条件：</p><div class="formula"><math display="block"><mo>|</mo><msup><mi>x</mi><mo>*</mo></msup><mo>−</mo><mi>x</mi><mo>|</mo><mo>≤</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><msup><mn>10</mn><mrow><mi>m</mi><mo>−</mo><mi>n</mi></mrow></msup></math></div>
+<p class="tip">记忆方法：最后一位有效数字的半个单位。</p><p>从第一个非零数字开始数，找到第 n 位，取该数位单位的一半。标准形式中第 n 位的单位为 10<sup>−n</sup>，乘上 10<sup>m</sup> 后得到 10<sup>m−n</sup>。</p>
+<div class="lab-slot" data-lab="sig-digits"></div>
+<p><strong>相对误差限与有效数字：</strong>设近似数已写成上面的标准形式，a₁ 是首位有效数字。</p>
+<p>若近似数至少有 n 位有效数字，则可取相对误差限</p>
+<div class="formula"><math display="block"><msub><mi>ε</mi><mi>r</mi></msub><mo>≤</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msub><mi>a</mi><mn>1</mn></msub></mrow></mfrac><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></math></div>
+<p>反过来，若相对误差限满足</p>
+<div class="formula"><math display="block"><msub><mi>ε</mi><mi>r</mi></msub><mo>≤</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mo>(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></math></div>
+<p>则近似数至少有 n 位有效数字。</p>
+<h3 id="sec-3" data-group="sec-3" data-priority="hot">3. 误差传播</h3><p>一元函数：</p><div class="formula"><math display="block"><mi>Δ</mi><mi>f</mi><mo>≈</mo><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>Δ</mi><mi>x</mi></math></div>
+<p>多元函数：</p><div class="formula"><math display="block"><mi>Δ</mi><mi>f</mi><mo>≈</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mrow><mo>∂</mo><mi>f</mi></mrow><mrow><mo>∂</mo><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mi>Δ</mi><msub><mi>x</mi><mi>i</mi></msub></math></div>
+<p>一阶误差限估计：</p><div class="formula"><math display="block"><msub><mi>ε</mi><mi>f</mi></msub><mo>≈</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo>|</mo><mfrac><mrow><mo>∂</mo><mi>f</mi></mrow><mrow><mo>∂</mo><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mo>|</mo><msub><mi>ε</mi><mi>i</mi></msub></math></div>
+<p class="tip">记忆方法：各偏导数的绝对值乘对应误差限，再相加。</p>
+<p><strong>四则运算与幂的误差传播（一阶近似）：</strong></p>
+<div class="formula"><math display="block"><mtext>e(x₁±x₂)=e(x₁)±e(x₂)，　ε(x₁±x₂)≤ε₁+ε₂</mtext></math></div>
+<div class="formula"><math display="block"><mtext>e(x₁x₂)≈x₂e(x₁)+x₁e(x₂)，　ε(x₁x₂)≈|x₂|ε₁+|x₁|ε₂</mtext></math></div>
+<div class="formula"><math display="block"><mtext>eᵣ(x₁x₂)≈eᵣ(x₁)+eᵣ(x₂)，　eᵣ(x₁/x₂)≈eᵣ(x₁)−eᵣ(x₂)，　eᵣ(xⁿ)≈n eᵣ(x)</mtext></math></div>
+<p>乘积、商的相对误差限均不超过各自相对误差限之和。</p>
+<h3 id="sec-4" data-group="sec-4">4. 数值计算原则</h3><p>数值计算时注意控制误差、减少不必要的运算。</p>
+<p><strong>避免相近数相消：</strong>遇到两个相近数相减，先做恒等变形，例如 10−√99=(100−99)/(10+√99)=1/(10+√99)；√(x+1)−√x=1/(√(x+1)+√x)（x≫1）。</p><p>秦九韶算法：用嵌套形式计算多项式，减少乘法次数。</p>
+<div class="formula"><math display="block"><mi>a</mi><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>b</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>c</mi><mi>x</mi><mo>+</mo><mi>d</mi><mo>=</mo><mo>(</mo><mo>(</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>)</mo><mi>x</mi><mo>+</mo><mi>c</mi><mo>)</mo><mi>x</mi><mo>+</mo><mi>d</mi></math></div>
+<p class="tip">从最高次系数开始，每次乘 x，再加下一个系数。</p>
+
+    </article>
+  </div>
+  <nav class="chapter-pager" aria-label="章节切换">
+    <a class="pager-link prev" href="index.html"><span class="pager-label">← 返回</span><span class="pager-title">九章目录</span></a>
+    <a class="pager-link next" href="chapter-02.html"><span class="pager-label">下一章 →</span><span class="pager-title">第二章 解线性方程组的直接方法</span></a>
+  </nav>
+</main>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/labs.js" defer></script></body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="数值分析考前背诵笔记：九章分册、分层目录、遮住公式自测与章节进度。">
+  <meta name="theme-color" content="#f3efe5">
+  <meta name="color-scheme" content="light dark">
+  <title>第六章 函数逼近 · 数值分析背诵笔记</title>
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/calm.css">
+</head>
+<body data-page="chapter" data-chapter="ch6">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="page-progress" aria-hidden="true"><span id="pageProgress"></span></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="数值分析背诵笔记首页">
+      <span class="brand-mark" aria-hidden="true">∑</span>
+      <span class="brand-copy"><span class="brand-name">数值分析</span><span class="brand-sub">考前背诵笔记</span></span>
+    </a>
+    <div class="top-actions">
+      <button class="top-btn toc-toggle" id="tocToggle" type="button" aria-controls="chapterToc" aria-expanded="false"><span class="glyph" aria-hidden="true">☰</span><span class="wide-label">本章目录</span><span class="short-label">目录</span></button>
+      <button class="top-btn" id="recall" type="button" aria-pressed="false" aria-label="遮住公式，开始自测"><span class="glyph" aria-hidden="true">◉</span><span class="recall-idle">遮住公式</span><span class="recall-active">显示公式</span></button>
+      <a class="top-btn top-index-link" href="index.html">九章目录</a>
+      <button class="top-btn" id="theme" type="button" aria-label="切换为深色模式"><span class="glyph" id="themeIcon" aria-hidden="true">☾</span><span class="theme-label" id="themeLabel">深色</span></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="chapter-shell">
+  <header class="chapter-head">
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="index.html">九章目录</a><span class="sep" aria-hidden="true">/</span><span>第六章 函数逼近</span></nav>
+    <div class="chapter-title-row">
+      <div><h1>第六章 函数逼近</h1></div>
+      <label class="mastery-toggle" for="masteryToggle">
+        <input type="checkbox" id="masteryToggle" data-mastery="ch6"><span class="mastery-box" aria-hidden="true"></span><span>背完本章</span>
+      </label>
+    </div>
+    <p class="chapter-lead">不要求曲线穿过每个点，只要求整体最接近：最小二乘让误差平方和最小，正交多项式让求解更简单。</p>
+    <div class="chapter-meta-row"><span class="fact-chip">9 个小节</span><span class="fact-chip">106 个公式</span></div>
+    <p class="study-hint">整章可随时翻阅。用目录跳转，想自测时点“遮住公式”；记住哪节就勾哪节。</p>
+  </header>
+  <div class="chapter-layout">
+    <aside class="chapter-toc" id="chapterToc" aria-label="本章目录">
+      <div class="toc-header">
+        <div><h2>本章目录</h2></div>
+        <button class="toc-close" id="tocClose" type="button" aria-label="关闭本章目录">×</button>
+      </div>
+      <nav class="toc-nav" aria-label="本章小节导航">
+        <ol class="toc-groups">
+<li class="toc-group active open" data-section="sec-1"><div class="toc-row"><a class="toc-link" href="#sec-1" data-target="sec-1"><span class="toc-num" aria-hidden="true">01</span><span class="toc-label">§6.1.1 多项式拟合</span></a><button class="toc-expand" type="button" aria-expanded="true" aria-controls="toc-sub-sec-1" aria-label="展开或收起：§6.1.1 多项式拟合"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-1"><li><a class="toc-sublink" href="#sec-1-1" data-target="sec-1-1">一、插值与函数逼近的区别</a></li><li><a class="toc-sublink" href="#sec-1-2" data-target="sec-1-2">二、残差与最小二乘法</a></li><li><a class="toc-sublink" href="#sec-1-3" data-target="sec-1-3">三、多项式拟合</a></li><li><a class="toc-sublink" href="#sec-1-4" data-target="sec-1-4">四、正则方程组（法方程组）</a></li><li><a class="toc-sublink" href="#sec-1-5" data-target="sec-1-5">五、考试计算表格（推荐统一使用）</a></li><li><a class="toc-sublink" href="#sec-1-6" data-target="sec-1-6">六、课堂例题</a></li></ul></li>
+<li class="toc-group" data-section="sec-2"><div class="toc-row"><a class="toc-link" href="#sec-2" data-target="sec-2"><span class="toc-num" aria-hidden="true">02</span><span class="toc-label">§6.1.2 指数拟合</span></a></div></li>
+<li class="toc-group" data-section="sec-3"><div class="toc-row"><a class="toc-link" href="#sec-3" data-target="sec-3"><span class="toc-num" aria-hidden="true">03</span><span class="toc-label">§6.1.3 几类非线性函数的线性化拟合</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-3" aria-label="展开或收起：§6.1.3 几类非线性函数的线性化拟合"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-3"><li><a class="toc-sublink" href="#sec-3-1" data-target="sec-3-1">例题：有理函数拟合</a></li></ul></li>
+<li class="toc-group" data-section="sec-5"><div class="toc-row"><a class="toc-link" href="#sec-5" data-target="sec-5"><span class="toc-num" aria-hidden="true">04</span><span class="toc-label">§6.1.4 线性最小二乘法的一般形式</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-5" aria-label="展开或收起：§6.1.4 线性最小二乘法的一般形式"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-5"><li><a class="toc-sublink" href="#sec-5-1" data-target="sec-5-1">一、一般近似函数形式</a></li><li><a class="toc-sublink" href="#sec-5-2" data-target="sec-5-2">二、建立正则方程组</a></li><li><a class="toc-sublink" href="#sec-5-3" data-target="sec-5-3">三、定理6.1</a></li><li><a class="toc-sublink" href="#sec-5-4" data-target="sec-5-4">四、正交函数组的简化</a></li></ul></li>
+<li class="toc-group" data-section="sec-6"><div class="toc-row"><a class="toc-link" href="#sec-6" data-target="sec-6"><span class="toc-num" aria-hidden="true">05</span><span class="toc-label">§6.2.1 基本概念</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-6" aria-label="展开或收起：§6.2.1 基本概念"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-6"><li><a class="toc-sublink" href="#sec-6-1" data-target="sec-6-1">一、正交函数系的定义</a></li><li><a class="toc-sublink" href="#sec-6-2" data-target="sec-6-2">二、课堂例子</a></li><li><a class="toc-sublink" href="#sec-6-3" data-target="sec-6-3">三、定理6.2：正交函数系线性无关</a></li><li><a class="toc-sublink" href="#sec-6-4" data-target="sec-6-4">四、定理6.3：正交多项式系的充要条件</a></li></ul></li>
+<li class="toc-group" data-section="sec-7"><div class="toc-row"><a class="toc-link" href="#sec-7" data-target="sec-7"><span class="toc-num" aria-hidden="true">06</span><span class="toc-label">§6.2.2 Gram–Schmidt 方法——构造正交多项式</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-7" aria-label="展开或收起：§6.2.2 Gram–Schmidt 方法——构造正交多项式"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-7"><li><a class="toc-sublink" href="#sec-7-1" data-target="sec-7-1">一、递推公式（定理6.4，必记）</a></li><li><a class="toc-sublink" href="#sec-7-2" data-target="sec-7-2">二、计算顺序</a></li><li><a class="toc-sublink" href="#sec-7-3" data-target="sec-7-3">三、计算示例：在 [−1,1] 上构造到二次</a></li></ul></li>
+<li class="toc-group" data-section="sec-8"><div class="toc-row"><a class="toc-link" href="#sec-8" data-target="sec-8"><span class="toc-num" aria-hidden="true">07</span><span class="toc-label">§6.2.3 常用正交多项式（一）Legendre 多项式</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-8" aria-label="展开或收起：§6.2.3 常用正交多项式（一）Legendre 多项式"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-8"><li><a class="toc-sublink" href="#sec-8-1" data-target="sec-8-1">一、前几个 Legendre 多项式（考试记到二次）</a></li><li><a class="toc-sublink" href="#sec-8-2" data-target="sec-8-2">二、正交性质</a></li><li><a class="toc-sublink" href="#sec-8-3" data-target="sec-8-3">三、区间变换</a></li><li><a class="toc-sublink" href="#sec-8-4" data-target="sec-8-4">四、区间变换例题</a></li><li><a class="toc-sublink" href="#sec-8-5" data-target="sec-8-5">（二）第一类 Chebyshev 多项式</a></li><li><a class="toc-sublink" href="#sec-8-6" data-target="sec-8-6">（三）Laguerre 多项式</a></li><li><a class="toc-sublink" href="#sec-8-7" data-target="sec-8-7">三种常用正交多项式对照</a></li></ul></li>
+<li class="toc-group" data-section="sec-9"><div class="toc-row"><a class="toc-link" href="#sec-9" data-target="sec-9"><span class="toc-num" aria-hidden="true">08</span><span class="toc-label">§6.3 函数的最佳平方逼近</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-9" aria-label="展开或收起：§6.3 函数的最佳平方逼近"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-9"><li><a class="toc-sublink" href="#sec-9-1" data-target="sec-9-1">一、定义与基本公式</a></li><li><a class="toc-sublink" href="#sec-9-2" data-target="sec-9-2">二、定理6.5：最佳平方逼近的充要条件</a></li><li><a class="toc-sublink" href="#sec-9-3" data-target="sec-9-3">三、方法一：一般基函数，建立正则方程组</a></li><li><a class="toc-sublink" href="#sec-9-4" data-target="sec-9-4">四、方法二：使用正交基，直接求系数</a></li><li><a class="toc-sublink" href="#sec-9-5" data-target="sec-9-5">五、例题：sin(πx) 的二次最佳平方逼近</a></li><li><a class="toc-sublink" href="#sec-9-6" data-target="sec-9-6">方法一：普通基函数法</a></li><li><a class="toc-sublink" href="#sec-9-7" data-target="sec-9-7">方法二：Gram–Schmidt 正交化法</a></li><li><a class="toc-sublink" href="#sec-9-8" data-target="sec-9-8">方法三：坐标变换后使用 Legendre 正交多项式</a></li><li><a class="toc-sublink" href="#sec-9-9" data-target="sec-9-9">三种方法总结</a></li><li><a class="toc-sublink" href="#sec-9-10" data-target="sec-9-10">逼近效果</a></li></ul></li>
+<li class="toc-group" data-section="sec-10"><div class="toc-row"><a class="toc-link" href="#sec-10" data-target="sec-10"><span class="toc-num" aria-hidden="true">09</span><span class="toc-label">第六章真题补充：两类特殊计算题</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-10" aria-label="展开或收起：第六章真题补充：两类特殊计算题"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-10"><li><a class="toc-sublink" href="#sec-10-1" data-target="sec-10-1">一、特殊形式二次拟合：y=ax²+b（2022秋真题）</a></li><li><a class="toc-sublink" href="#sec-10-2" data-target="sec-10-2">二、利用正交条件求参数（2022秋真题）</a></li></ul></li>
+        </ol>
+      </nav>
+      <div class="toc-tools" aria-label="阅读字号">
+        <span class="control-label">字号</span>
+        <button class="icon-btn" id="fontMinus" type="button" aria-label="减小字号">A−</button>
+        <span class="control-value" data-font-value aria-live="polite">100%</span>
+        <button class="icon-btn" id="fontPlus" type="button" aria-label="增大字号">A+</button>
+      </div>
+    </aside>
+    <button class="toc-backdrop" id="tocBackdrop" type="button" aria-label="关闭本章目录" tabindex="-1"></button>
+    <article class="notes-card">
+<details class="map-fold" id="chapter-map" open="" style="--map-ratio:1.060606"><summary><span>本章知识导图</span></summary><svg aria-label="第六章函数逼近知识导图" role="img" style="width:100%;max-width:500px" viewbox="0 0 350 330">
+<rect fill="#3984d5" fill-opacity=".13" height="38" rx="7" stroke="#3984d5" width="160" x="95" y="8"></rect>
+<text fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle" x="175" y="32">函数逼近</text>
+<path d="M175 46 V65 H58 V84 M175 65 V84 M175 65 H292 V84" fill="none" opacity=".5" stroke="currentColor"></path>
+<rect fill="#3984d5" fill-opacity=".09" height="38" rx="6" stroke="#3984d5" width="110" x="3" y="84"></rect>
+<text fill="currentColor" font-size="13" text-anchor="middle" x="58" y="108">数据拟合</text>
+<rect fill="#269780" fill-opacity=".09" height="38" rx="6" stroke="#269780" width="110" x="120" y="84"></rect>
+<text fill="currentColor" font-size="13" text-anchor="middle" x="175" y="108">正交多项式</text>
+<rect fill="#D97706" fill-opacity=".09" height="38" rx="6" stroke="#D97706" width="110" x="237" y="84"></rect>
+<text fill="currentColor" font-size="13" text-anchor="middle" x="292" y="108">最佳平方逼近</text>
+<path d="M58 122 V140 M175 122 V140 M292 122 V140" fill="none" opacity=".45" stroke="currentColor"></path>
+<rect fill="#3984d5" fill-opacity=".045" height="170" rx="6" stroke="#3984d5" stroke-opacity=".4" width="110" x="3" y="140"></rect>
+<text fill="currentColor" font-size="11.5" text-anchor="middle" x="58" y="161">§6.1</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="58" y="184">多项式拟合</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="58" y="204">指数拟合</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="58" y="224">非线性线性化</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="58" y="244">加权最小二乘</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="58" y="264">正则方程组</text>
+<text fill="currentColor" font-size="10" text-anchor="middle" x="58" y="289">求拟合系数</text>
+<rect fill="#269780" fill-opacity=".045" height="170" rx="6" stroke="#269780" stroke-opacity=".4" width="110" x="120" y="140"></rect>
+<text fill="currentColor" font-size="11.5" text-anchor="middle" x="175" y="161">§6.2</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="175" y="184">正交函数系</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="175" y="204">Gram–Schmidt</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="175" y="224">Legendre</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="175" y="244">Chebyshev</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="175" y="264">Laguerre</text>
+<text fill="currentColor" font-size="10" text-anchor="middle" x="175" y="289">构造正交基</text>
+<rect fill="#D97706" fill-opacity=".045" height="170" rx="6" stroke="#D97706" stroke-opacity=".4" width="110" x="237" y="140"></rect>
+<text fill="currentColor" font-size="11.5" text-anchor="middle" x="292" y="161">§6.3</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="292" y="184">最佳平方逼近</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="292" y="204">误差正交条件</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="292" y="224">正则方程组</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="292" y="244">正交基求系数</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="292" y="264">Legendre 变换</text>
+<text fill="currentColor" font-size="10" text-anchor="middle" x="292" y="289">求连续函数逼近</text>
+</svg>
+</details><p class="tip">主线：离散数据拟合 → 构造正交多项式 → 连续函数最佳平方逼近。</p>
+<h3 id="sec-1" data-group="sec-1" data-priority="hot">§6.1.1 多项式拟合</h3>
+<h4 id="sec-1-1" data-group="sec-1">一、插值与函数逼近的区别</h4>
+<p><strong>插值：</strong>近似函数必须经过给定数据点。<strong>函数逼近：</strong>不要求经过每个数据点，而是整体接近数据变化趋势。</p>
+<p>基本思想：让残差尽可能小。</p>
+<h4 id="sec-1-2" data-group="sec-1">二、残差与最小二乘法</h4>
+<p>已知数据 (xᵢ,yᵢ)，近似函数为 φ(x)，第 i 个数据点的残差：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>δ</mi><mi>i</mi></msub><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>φ</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo></mrow></math></div>
+<p>最小二乘法：使所有残差的平方和最小。</p>
+<div class="formula"><math display="block"><mrow><mi>F</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo>[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>φ</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>]</mo></mrow><mn>2</mn></msup></mrow></math></div>
+<h4 id="sec-1-3" data-group="sec-1">三、多项式拟合</h4>
+<p>设近似函数为 m 次多项式（本课程最多掌握二次）：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>P</mi><mi>m</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><msub><mi>a</mi><mi>k</mi></msub><msup><mi>x</mi><mi>k</mi></msup><mo>=</mo><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>a</mi><mi>m</mi></msub><msup><mi>x</mi><mi>m</mi></msup></mrow></math></div>
+<p>符号区分：<strong>n=数据点个数；m=拟合多项式次数；要求 m&lt;n。</strong></p>
+<h4 id="sec-1-4" data-group="sec-1">四、正则方程组（法方程组）</h4>
+<p>对残差平方和分别对各待定系数求偏导并令其为零：</p>
+<div class="formula"><math display="block"><mrow><mfrac><mrow><mi>∂</mi><mi>F</mi></mrow><mrow><mi>∂</mi><msub><mi>a</mi><mi>k</mi></msub></mrow></mfrac><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>m</mi></mrow></math></div>
+<p>一次拟合设：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mi>x</mi></mrow></math></div>
+<div class="formula"><math display="block"><mrow><mo>[</mo><mtable><mtr><mtd><mi>n</mi></mtd><mtd><msub><mi>S</mi><mi>x</mi></msub></mtd></mtr><mtr><mtd><msub><mi>S</mi><mi>x</mi></msub></mtd><mtd><msub><mi>S</mi><mi>xx</mi></msub></mtd></mtr></mtable><mo>]</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>a</mi><mn>0</mn></msub></mtd></mtr><mtr><mtd><msub><mi>a</mi><mn>1</mn></msub></mtd></mtr></mtable><mo>]</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>S</mi><mi>y</mi></msub></mtd></mtr><mtr><mtd><msub><mi>S</mi><mi>xy</mi></msub></mtd></mtr></mtable><mo>]</mo></mrow></math></div>
+<p>其中：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>S</mi><mi>x</mi></msub><mo>=</mo><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><mspace width="1em"></mspace><msub><mi>S</mi><mi>y</mi></msub><mo>=</mo><mo>∑</mo><msub><mi>y</mi><mi>i</mi></msub><mo>,</mo><mspace width="1em"></mspace><msub><mi>S</mi><mi>xx</mi></msub><mo>=</mo><mo>∑</mo><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup><mo>,</mo><mspace width="1em"></mspace><msub><mi>S</mi><mi>xy</mi></msub><mo>=</mo><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub></mrow></math></div>
+<h4 id="sec-1-5" data-group="sec-1">五、考试计算表格（推荐统一使用）</h4>
+<p>每个数据点一列，最后一列求和。先填 x、y，再算 x²、xy，最后读取右侧统计量。</p>
+<table><tr><th>项目</th><th>第1点</th><th>第2点</th><th>…</th><th>第n点</th><th>求和</th></tr><tr><th>xᵢ</th><td>x₁</td><td>x₂</td><td>…</td><td>xₙ</td><td>Sₓ</td></tr><tr><th>yᵢ</th><td>y₁</td><td>y₂</td><td>…</td><td>yₙ</td><td>Sᵧ</td></tr><tr><th>xᵢ²</th><td>x₁²</td><td>x₂²</td><td>…</td><td>xₙ²</td><td>Sₓₓ</td></tr><tr><th>xᵢyᵢ</th><td>x₁y₁</td><td>x₂y₂</td><td>…</td><td>xₙyₙ</td><td>Sₓᵧ</td></tr></table>
+<h4 id="sec-1-6" data-group="sec-1">六、课堂例题</h4>
+<div class="lab-slot" data-lab="lsq-table"></div>
+<p>同时 Sₓ=28，n=7。代入：</p>
+<div class="formula"><math display="block"><mrow><mo>[</mo><mtable><mtr><mtd><mn>7</mn></mtd><mtd><mn>28</mn></mtd></mtr><mtr><mtd><mn>28</mn></mtd><mtd><mn>140</mn></mtd></mtr></mtable><mo>]</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>a</mi><mn>0</mn></msub></mtd></mtr><mtr><mtd><msub><mi>a</mi><mn>1</mn></msub></mtd></mtr></mtable><mo>]</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mn>24</mn></mtd></mtr><mtr><mtd><mn>119.5</mn></mtd></mtr></mtable><mo>]</mo></mrow></math></div>
+<p>解得 a₀=0.0714，a₁=0.8393。</p>
+<div class="formula"><math display="block"><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0.0714</mn><mo>+</mo><mn>0.8393</mn><mi>x</mi></mrow></math></div>
+<p class="tip">一次拟合五步：设 P₁ → 填统计表 → 求四个和 → 代入 2×2 方程组 → 写出拟合函数。</p>
+<h3 id="sec-2" data-group="sec-2">§6.1.2 指数拟合</h3>
+<p>拟合函数为 <strong>y=be<sup>ax</sup></strong>。两边取自然对数：</p>
+<div class="formula"><math display="block"><mrow><mi>ln</mi><mi>y</mi><mo>=</mo><mi>ln</mi><mi>b</mi><mo>+</mo><mi>a</mi><mi>x</mi></mrow></math></div>
+<p>令 Y=ln y，A₀=ln b，A₁=a，则变成一次拟合 Y=A₀+A₁x。</p>
+<p><strong>计算步骤：</strong>① 原数据 (xᵢ,yᵢ) 换成 (xᵢ,ln yᵢ)；② 用一次最小二乘法求 A₀、A₁；③ 还原 a=A₁，b=e<sup>A₀</sup>；④ 写回 y=be<sup>ax</sup>。</p>
+<p class="tip">指数拟合要求 yᵢ&gt;0。无需重新背正则方程组，直接沿用一次拟合。</p>
+<h3 id="sec-3" data-group="sec-3">§6.1.3 几类非线性函数的线性化拟合</h3>
+<p>核心：先变换数据，把非线性关系化成一次关系，再用一次最小二乘法。指数模型 y=be<sup>ax</sup> 已在 §6.1.2 讲清，这里不重复列行。</p>
+<table><tr><th>类型</th><th>原函数</th><th>线性化后</th><th>数据替换</th></tr>
+<tr><td>幂函数</td><td>y=a₂x<sup>b₂</sup></td><td>ln y=ln a₂+b₂ln x</td><td>(ln xᵢ,ln yᵢ)</td></tr>
+<tr><td>饱和式（2024秋六）</td><td>y=x/(ax+b)</td><td>令 X=1/x，Y=1/y，则 Y=a+bX</td><td>(Xᵢ,Yᵢ)=(1/xᵢ,1/yᵢ)</td></tr>
+<tr><td>有理函数</td><td>y=1/(a₄x+b₄)</td><td>1/y=a₄x+b₄</td><td>(xᵢ,1/yᵢ)</td></tr></table>
+<p><strong>统一步骤：</strong>识别函数类型 → 变换数据 → 做一次最小二乘拟合 → 还原原函数参数。</p>
+<p class="tip">取 ln 要求相应数据为正；取倒数要求分母非零。</p>
+<p class="tip"><strong>别与 y=1/(ax+b) 混：</strong>那个令 Y=1/y、对 x 线性（Y=ax+b）；这里的饱和式 y=x/(ax+b) 令 X=1/x、Y=1/y，对 X 线性：Y=a+bX。解出的截距就是饱和式的 a、斜率就是 b；还原应写 y=x/(ax+b)=1/(a+b/x)。</p>
+<h4 id="sec-3-1" data-group="sec-3">例题：有理函数拟合</h4>
+<p>已知数据，求 y=1/(ax+b) 的拟合函数，保留四位小数。</p>
+<table><tr><th>xᵢ</th><td>1.0</td><td>1.4</td><td>1.8</td><td>2.2</td><td>2.6</td></tr>
+<tr><th>yᵢ</th><td>0.931</td><td>0.473</td><td>0.297</td><td>0.224</td><td>0.168</td></tr></table>
+<p><strong>① 线性化：</strong>令 Yᵢ=1/yᵢ，则 Y=ax+b。</p>
+<p><strong>② 整理统计表：</strong></p>
+<table><tr><th>项目</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>求和</th></tr>
+<tr><th>xᵢ</th><td>1.0</td><td>1.4</td><td>1.8</td><td>2.2</td><td>2.6</td><td>9.0</td></tr>
+<tr><th>Yᵢ=1/yᵢ</th><td>1.0741</td><td>2.1142</td><td>3.3670</td><td>4.4643</td><td>5.9524</td><td>16.9719</td></tr>
+<tr><th>xᵢ²</th><td>1.0000</td><td>1.9600</td><td>3.2400</td><td>4.8400</td><td>6.7600</td><td>17.8000</td></tr>
+<tr><th>xᵢYᵢ</th><td>1.0741</td><td>2.9598</td><td>6.0606</td><td>9.8214</td><td>15.4762</td><td>35.3922</td></tr></table>
+<p><strong>③ 代入一次正则方程组：</strong>注意 Y=ax+b，截距是 b、斜率是 a，未知数按 [b,a] 排列。</p>
+<div class="formula"><math display="block"><mrow><mo>[</mo><mtable><mtr><mtd><mn>5</mn></mtd><mtd><mn>9</mn></mtd></mtr><mtr><mtd><mn>9</mn></mtd><mtd><mn>17.8</mn></mtd></mtr></mtable><mo>]</mo><mo>[</mo><mtable><mtr><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>a</mi></mtd></mtr></mtable><mo>]</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mn>16.9719</mn></mtd></mtr><mtr><mtd><mn>35.3922</mn></mtd></mtr></mtable><mo>]</mo></mrow></math></div>
+<p><strong>④ 解得：</strong> b=−2.0537，a=3.0267。</p>
+<p><strong>⑤ 还原原函数：</strong></p>
+<div class="formula"><math display="block"><mrow><mi>y</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>3.0267</mn><mi>x</mi><mo>−</mo><mn>2.0537</mn></mrow></mfrac></mrow></math></div>
+<p class="tip">本题最容易错：线性化后是 Y=1/y；因此统计表用 x、Y、x²、xY；解出的截距对应 b，斜率对应 a，最后必须还原成 y=1/(ax+b)。</p>
+<h3 id="sec-5" data-group="sec-5" data-priority="hot">§6.1.4 线性最小二乘法的一般形式</h3>
+<h4 id="sec-5-1" data-group="sec-5">一、一般近似函数形式</h4>
+<p>已知数据组 (xᵢ,yᵢ)，以及区间 [a,b] 上线性无关的函数组 φ₀(x),φ₁(x),…,φₘ(x)。取近似函数类：</p>
+<div class="formula"><math display="block"><mrow><mi>φ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><msub><mi>a</mi><mi>k</mi></msub><msub><mi>φ</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></div>
+<p>其中 a₀,…,aₘ 为待求系数。这里“线性”指对待求系数线性，不要求 φₖ(x) 本身是一次函数。</p>
+<h4 id="sec-5-2" data-group="sec-5">二、建立正则方程组</h4>
+<p>加权残差平方和：</p>
+<div class="formula"><math display="block"><mrow><mi>F</mi><mo>(</mo><msub><mi>a</mi><mn>0</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>a</mi><mi>m</mi></msub><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>ω</mi><mi>i</mi></msub><msup><mrow><mo>[</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><msub><mi>a</mi><mi>k</mi></msub><msub><mi>φ</mi><mi>k</mi></msub><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>]</mo></mrow><mn>2</mn></msup></mrow></math></div>
+<p>由极值必要条件，对每个 aⱼ 求偏导并令其为零：</p>
+<div class="formula"><math display="block"><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><msub><mi>a</mi><mi>k</mi></msub><mo>[</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>ω</mi><mi>i</mi></msub><msub><mi>φ</mi><mi>k</mi></msub><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><msub><mi>φ</mi><mi>j</mi></msub><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>]</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>ω</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><msub><mi>φ</mi><mi>j</mi></msub><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo></mrow></math></div>
+<p>定义离散加权内积：</p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>,</mo><msub><mi>φ</mi><mi>j</mi></msub><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>ω</mi><mi>i</mi></msub><msub><mi>φ</mi><mi>k</mi></msub><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><msub><mi>φ</mi><mi>j</mi></msub><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo></mrow></math></div>
+<div class="formula"><math display="block"><mrow><mo>(</mo><mi>y</mi><mo>,</mo><msub><mi>φ</mi><mi>j</mi></msub><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>ω</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><msub><mi>φ</mi><mi>j</mi></msub><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo></mrow></math></div>
+<p>则正则方程组简写为：</p>
+<div class="formula"><math display="block"><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><msub><mi>a</mi><mi>k</mi></msub><mo>(</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>,</mo><msub><mi>φ</mi><mi>j</mi></msub><mo>)</mo><mo>=</mo><mo>(</mo><mi>y</mi><mo>,</mo><msub><mi>φ</mi><mi>j</mi></msub><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><mi>j</mi><mo>=</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>m</mi></mrow></math></div>
+<h4 id="sec-5-3" data-group="sec-5">三、定理6.1</h4>
+<p>若 a₀,a₁,…,aₘ 是上述正则方程组的解，则 φ(x)=∑ₖ₌₀ᵐaₖφₖ(x) 就是给定数据组的最小二乘拟合函数。考试以掌握定理结论和正则方程组为主。</p>
+<h4 id="sec-5-4" data-group="sec-5">四、正交函数组的简化</h4>
+<p>若所选函数组满足 (φₖ,φⱼ)=0（k≠j），则正则方程组系数矩阵为对角阵，系数直接为：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mi>y</mi><mo>,</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>)</mo></mrow><mrow><mo>(</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>,</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>)</mo></mrow></mfrac></mrow></math></div>
+<p>这是离散数据拟合中的正交函数组；§6.2.1 后面还会学习连续区间上的正交函数系。</p>
+<h3 id="sec-6" data-group="sec-6">§6.2.1 基本概念</h3>
+<h4 id="sec-6-1" data-group="sec-6">一、正交函数系的定义</h4>
+<p>在区间 [a,b] 上，给定权函数 ω(x)（ω(x)≥0，且不恒为零）。定义函数内积：</p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><msub><mi>φ</mi><mi>j</mi></msub><mo>,</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>ω</mi><mo>(</mo><mi>x</mi><mo>)</mo><msub><mi>φ</mi><mi>j</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math></div>
+<p>若满足：</p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><msub><mi>φ</mi><mi>j</mi></msub><mo>,</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>)</mo><mo>=</mo><mfenced open="{" close=""><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mi>j</mi><mo>≠</mo><mi>k</mi></mtd></mtr><mtr><mtd><msub><mi>α</mi><mi>k</mi></msub><mo>&gt;</mo><mn>0</mn></mtd><mtd><mi>j</mi><mo>=</mo><mi>k</mi></mtd></mtr></mtable></mfenced></mrow></math></div>
+<p>则称这组函数为区间 [a,b] 上关于权函数 ω(x) 的<strong>正交函数系</strong>。</p>
+<p>若进一步满足 αₖ=1，则称为<strong>标准正交函数系</strong>。</p>
+<h4 id="sec-6-2" data-group="sec-6">二、课堂例子</h4>
+<p>在区间 [0,2π] 上，权函数 ω(x)=1，函数组：</p>
+<div class="formula"><math display="block"><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mi>cos</mi><mi>x</mi><mo>,</mo><mi>sin</mi><mi>x</mi><mo>,</mo><mi>cos</mi><mn>2</mn><mi>x</mi><mo>,</mo><mi>sin</mi><mn>2</mn><mi>x</mi><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math></div>
+<p>是正交函数系。例如：</p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mi>cos</mi><mi>x</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><mi>cos</mi><mi>x</mi><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math></div>
+<div class="formula"><math display="block"><mrow><mo>(</mo><mi>cos</mi><mi>x</mi><mo>,</mo><mi>sin</mi><mi>x</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><mi>cos</mi><mi>x</mi><mi>sin</mi><mi>x</mi><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math></div>
+<p>但自身内积：</p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><mi>cos</mi><mi>x</mi><mo>,</mo><mi>cos</mi><mi>x</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><msup><mi>cos</mi><mn>2</mn></msup><mi>x</mi><mi>d</mi><mi>x</mi><mo>=</mo><mi>π</mi></mrow></math></div>
+<p>因此它是正交函数系，但不是标准正交函数系。</p>
+<h4 id="sec-6-3" data-group="sec-6">三、定理6.2：正交函数系线性无关</h4>
+<p>区间 [a,b] 上关于权函数 ω(x) 的正交函数系一定线性无关。记住结论即可；证明用反证法。</p>
+<h4 id="sec-6-4" data-group="sec-6">四、定理6.3：正交多项式系的充要条件</h4>
+<p>设 φₖ(x) 是最高次项系数不为零的 k 次多项式。它们构成关于权函数 ω(x) 的正交多项式系，当且仅当对任意至多 k−1 次多项式 Qₖ₋₁(x)，都有：</p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>,</mo><msub><mi>Q</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>ω</mi><mo>(</mo><mi>x</mi><mo>)</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><msub><mi>Q</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math></div>
+<p>其中 Qₖ₋₁(x) 为任意至多 k−1 次多项式。</p>
+<p class="tip">本节记忆：正交看不同函数内积是否为0；标准正交还要求自身内积为1；定理6.2记线性无关；定理6.3记“k次多项式与所有低于k次的多项式正交”。</p>
+<h3 id="sec-7" data-group="sec-7">§6.2.2 Gram–Schmidt 方法——构造正交多项式</h3>
+<h4 id="sec-7-1" data-group="sec-7">一、递推公式（定理6.4，必记）</h4>
+<p>在区间 [a,b] 上，关于权函数 ω(x)（ω(x)≥0，且不恒为零），构造正交多项式系：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mn>0</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>−</mo><msub><mi>α</mi><mn>1</mn></msub></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>α</mi><mi>k</mi></msub><mo>)</mo><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><msub><mi>β</mi><mi>k</mi></msub><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></div>
+<p>其中：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>α</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mi>x</mi><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo></mrow><mrow><mo>(</mo><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>ω</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>x</mi><msup><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mn>2</mn></msup><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>ω</mi><mo>(</mo><mi>x</mi><mo>)</mo><msup><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mn>2</mn></msup><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></mfrac></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>β</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo></mrow><mrow><mo>(</mo><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>,</mo><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>ω</mi><mo>(</mo><mi>x</mi><mo>)</mo><msup><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mn>2</mn></msup><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>ω</mi><mo>(</mo><mi>x</mi><mo>)</mo><msup><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msub><mn>2</mn></msup><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></mfrac></mrow></math></div>
+<p>内积统一使用 §6.2.1 的连续内积：</p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>ω</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>v</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math></div>
+<p>αₖ：当前次数前一项的“加权平均位置”；βₖ：前两项自身内积之比。按公式计算即可。</p>
+<h4 id="sec-7-2" data-group="sec-7">二、计算顺序</h4>
+<ol><li>先写 φ₀(x)=1。</li><li>计算 α₁，得到 φ₁(x)=x−α₁。</li><li>计算 α₂、β₂，代入递推式得到 φ₂(x)。</li></ol>
+<p>考试范围最多到二次，因此重点掌握 φ₀、φ₁、φ₂，不必展开更高次。</p>
+<h4 id="sec-7-3" data-group="sec-7">三、计算示例：在 [−1,1] 上构造到二次</h4>
+<p>以下为帮助掌握递推公式的补充示例，取权函数 ω(x)=1。内积为 (u,v)=∫₋₁¹u(x)v(x)dx。</p>
+<p><strong>① 零次：</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mn>0</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math></div>
+<p><strong>② 一次：计算 α₁。</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>α</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>1</mn></mrow><mn>1</mn></msubsup><mi>x</mi><mi>d</mi><mi>x</mi></mrow><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>1</mn></mrow><mn>1</mn></msubsup><mn>1</mn><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>0</mn></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi></mrow></math></div>
+<p><strong>③ 二次：先计算 α₂。</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>α</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>1</mn></mrow><mn>1</mn></msubsup><msup><mi>x</mi><mn>3</mn></msup><mi>d</mi><mi>x</mi></mrow><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>1</mn></mrow><mn>1</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>0</mn></mrow></math></div>
+<p><strong>再计算 β₂：</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>β</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>1</mn></mrow><mn>1</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mi>d</mi><mi>x</mi></mrow><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>1</mn></mrow><mn>1</mn></msubsup><mn>1</mn><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></math></div>
+<p><strong>代入递推公式：</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>0</mn><mo>)</mo><mi>x</mi><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>×</mo><mn>1</mn><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></math></div>
+<p>最终：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><msub><mi>φ</mi><mn>1</mn></msub><mo>=</mo><mi>x</mi><mo>,</mo><mspace width="1em"></mspace><msub><mi>φ</mi><mn>2</mn></msub><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></math></div>
+<p class="tip">本节重点：记住 φ₀、φ₁、φₖ 三项递推式，以及 αₖ、βₖ 的计算公式；考试最多算到 φ₂。</p>
+<h3 id="sec-8" data-group="sec-8" data-priority="hot">§6.2.3 常用正交多项式（一）Legendre 多项式</h3>
+<h4 id="sec-8-1" data-group="sec-8">一、前几个 Legendre 多项式（考试记到二次）</h4>
+<div class="formula"><math display="block"><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math></div>
+<p>通用 Rodrigues 公式（认识即可）：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>P</mi><mi>n</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><msup><mn>2</mn><mi>n</mi></msup><mi>n</mi><mo>!</mo></mrow></mfrac><mfrac><msup><mi>d</mi><mi>n</mi></msup><mrow><mi>d</mi><msup><mi>x</mi><mi>n</mi></msup></mrow></mfrac><mo>[</mo><msup><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>n</mi></msup><mo>]</mo></mrow></math></div>
+<h4 id="sec-8-2" data-group="sec-8">二、正交性质</h4>
+<p>{Pₙ(x)} 是区间 [−1,1] 上关于权函数 ω(x)=1 的正交函数系：</p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><msub><mi>P</mi><mi>n</mi></msub><mo>,</mo><msub><mi>P</mi><mi>m</mi></msub><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>1</mn></mrow><mn>1</mn></msubsup><msub><mi>P</mi><mi>n</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><msub><mi>P</mi><mi>m</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mfenced open="{" close=""><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mi>n</mi><mo>≠</mo><mi>m</mi></mtd></mtr><mtr><mtd><mfrac><mn>2</mn><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mtd><mtd><mi>n</mi><mo>=</mo><mi>m</mi></mtd></mtr></mtable></mfenced></mrow></math></div>
+<p>递推公式（了解）：</p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><msub><mi>P</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mi>x</mi><msub><mi>P</mi><mi>n</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>n</mi><msub><mi>P</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></div>
+<h4 id="sec-8-3" data-group="sec-8">三、区间变换</h4>
+<p>若要求在 [a,b] 上构造正交多项式，先把区间 [a,b] 变换到 [−1,1]：</p>
+<div class="formula"><math display="block"><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mo>(</mo><mi>b</mi><mo>+</mo><mi>a</mi><mo>)</mo></mrow><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></math></div>
+<p>将 Legendre 多项式中的自变量 x 换成 t：</p>
+<div class="formula"><math display="block"><mrow><msub><mover><mi>P</mi><mo>˜</mo></mover><mi>n</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>P</mi><mi>n</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>P</mi><mi>n</mi></msub><mo>(</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mo>(</mo><mi>b</mi><mo>+</mo><mi>a</mi><mo>)</mo></mrow><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac><mo>)</mo></mrow></math></div>
+<h4 id="sec-8-4" data-group="sec-8">四、区间变换例题</h4>
+<p>求区间 [0,2] 上关于权函数 ω(x)=1 的二次正交多项式。</p>
+<p><strong>① 变量替换：</strong></p>
+<div class="formula"><math display="block"><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math></div>
+<p><strong>② 代入二次 Legendre 多项式：</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mover><mi>P</mi><mo>˜</mo></mover><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>P</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>[</mo><mn>3</mn><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo>)</mo><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo>]</mo></mrow></math></div>
+<p>展开：</p>
+<div class="formula"><math display="block"><mrow><msub><mover><mi>P</mi><mo>˜</mo></mover><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></math></div>
+<p class="tip">考试记忆：Legendre 前三项 1、x、(3x²−1)/2；标准区间 [−1,1]、权函数 1；其他区间先用 t=[2x−(a+b)]/(b−a) 变换，再代入 P₀、P₁、P₂。</p>
+<h4 id="sec-8-5" data-group="sec-8">（二）第一类 Chebyshev 多项式</h4>
+<p><strong>前几个多项式（考试记到二次）：</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>T</mi><mn>0</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>T</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>T</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></math></div>
+<p>通用公式（认识）：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>T</mi><mi>n</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>cos</mi><mo>(</mo><mi>n</mi><mi>arccos</mi><mi>x</mi><mo>)</mo></mrow></math></div>
+<p><strong>正交区间与权函数：</strong>区间 [−1,1]，权函数 ω(x)=1/√(1−x²)。</p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><msub><mi>T</mi><mi>n</mi></msub><mo>,</mo><msub><mi>T</mi><mi>m</mi></msub><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>1</mn></mrow><mn>1</mn></msubsup><mfrac><mrow><msub><mi>T</mi><mi>n</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><msub><mi>T</mi><mi>m</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac><mi>d</mi><mi>x</mi><mo>=</mo><mfenced open="{" close=""><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mi>n</mi><mo>≠</mo><mi>m</mi></mtd></mtr><mtr><mtd><mfrac><mi>π</mi><mn>2</mn></mfrac></mtd><mtd><mi>n</mi><mo>=</mo><mi>m</mi><mo>≠</mo><mn>0</mn></mtd></mtr><mtr><mtd><mi>π</mi></mtd><mtd><mi>n</mi><mo>=</mo><mi>m</mi><mo>=</mo><mn>0</mn></mtd></mtr></mtable></mfenced></mrow></math></div>
+<p>递推公式（认识）：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>T</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><msub><mi>T</mi><mi>n</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><msub><mi>T</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></div>
+<h4 id="sec-8-6" data-group="sec-8">（三）Laguerre 多项式</h4>
+<p><strong>前几个多项式（考试记到二次）：</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>x</mi></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>L</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow></math></div>
+<p>通用公式（认识）：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>L</mi><mi>n</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>k</mi></msup><mfenced><mrow><mi>n</mi><mi>k</mi></mrow></mfenced><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>k</mi><mo>!</mo></mrow></mfrac><msup><mi>x</mi><mi>k</mi></msup></mrow></math></div>
+<p><strong>正交区间与权函数：</strong>区间 [0,+∞)，权函数 ω(x)=e<sup>−x</sup>。</p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><msub><mi>L</mi><mi>n</mi></msub><mo>,</mo><msub><mi>L</mi><mi>m</mi></msub><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><msub><mi>L</mi><mi>n</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><msub><mi>L</mi><mi>m</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mfenced open="{" close=""><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mi>n</mi><mo>≠</mo><mi>m</mi></mtd></mtr><mtr><mtd><mo>(</mo><mi>n</mi><mo>!</mo><msup><mo>)</mo><mn>2</mn></msup></mtd><mtd><mi>n</mi><mo>=</mo><mi>m</mi></mtd></mtr></mtable></mfenced></mrow></math></div>
+<p>递推公式（认识）：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>L</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>)</mo><msub><mi>L</mi><mi>n</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><msup><mi>n</mi><mn>2</mn></msup><msub><mi>L</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></div>
+<h4 id="sec-8-7" data-group="sec-8">三种常用正交多项式对照</h4>
+<table><tr><th>多项式</th><th>区间</th><th>权函数</th><th>零次、一次、二次</th></tr>
+<tr><td>Legendre</td><td>[−1,1]</td><td>1</td><td>1；x；(3x²−1)/2</td></tr>
+<tr><td>第一类 Chebyshev</td><td>[−1,1]</td><td>1/√(1−x²)</td><td>1；x；2x²−1</td></tr>
+<tr><td>Laguerre</td><td>[0,+∞)</td><td>e<sup>−x</sup></td><td>1；1−x；x²−4x+2</td></tr></table>
+<p class="tip">考试按要求记到二次：重点记三种多项式的前三项、各自正交区间和权函数。通用公式、递推公式了解即可。</p>
+<h3 id="sec-9" data-group="sec-9" data-priority="hot">§6.3 函数的最佳平方逼近</h3>
+<h4 id="sec-9-1" data-group="sec-9">一、定义与基本公式</h4>
+<p>已知连续函数 f(x)，在区间 [a,b] 上选取近似函数 φ(x)，使加权误差平方积分最小：</p>
+<div class="formula"><math display="block"><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>ω</mi><mo>(</mo><mi>x</mi><mo>)</mo><msup><mrow><mo>[</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>φ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo></mrow><mn>2</mn></msup><mi>d</mi><mi>x</mi><mo>=</mo><mi>min</mi></mrow></math></div>
+<p>与 §6.1 数据拟合的区别：数据拟合对离散点残差平方求和；函数最佳平方逼近对连续区间的误差平方积分。</p>
+<h4 id="sec-9-2" data-group="sec-9">二、定理6.5：最佳平方逼近的充要条件</h4>
+<p>设近似函数：</p>
+<div class="formula"><math display="block"><mrow><mi>φ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><msub><mi>a</mi><mi>k</mi></msub><msub><mi>φ</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></div>
+<p>则 φ(x) 是 f(x) 在该函数空间中的最佳平方逼近函数，当且仅当误差与每个基函数正交：</p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><mi>f</mi><mo>−</mo><mi>φ</mi><mo>,</mo><msub><mi>φ</mi><mi>j</mi></msub><mo>)</mo><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><mi>j</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>m</mi></mrow></math></div>
+<p>连续内积：</p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>ω</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>v</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math></div>
+<h4 id="sec-9-3" data-group="sec-9">三、方法一：一般基函数，建立正则方程组</h4>
+<p>将 φ(x)=∑ₖ₌₀ᵐaₖφₖ(x) 代入 (f−φ,φⱼ)=0，得到：</p>
+<div class="formula"><math display="block"><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><msub><mi>a</mi><mi>k</mi></msub><mo>(</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>,</mo><msub><mi>φ</mi><mi>j</mi></msub><mo>)</mo><mo>=</mo><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mi>j</mi></msub><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><mi>j</mi><mo>=</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>m</mi></mrow></math></div>
+<p>矩阵形式为：</p>
+<div class="formula"><math display="block"><mrow><mo>[</mo><mtable><mtr><mtd><mo>(</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>)</mo></mtd><mtd><mo>…</mo></mtd><mtd><mo>(</mo><msub><mi>φ</mi><mn>m</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>)</mo></mtd></mtr><mtr><mtd><mo>⋮</mo></mtd><mtd><mo>⋱</mo></mtd><mtd><mo>⋮</mo></mtd></mtr><mtr><mtd><mo>(</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>φ</mi><mi>m</mi></msub><mo>)</mo></mtd><mtd><mo>…</mo></mtd><mtd><mo>(</mo><msub><mi>φ</mi><mi>m</mi></msub><mo>,</mo><msub><mi>φ</mi><mi>m</mi></msub><mo>)</mo></mtd></mtr></mtable><mo>]</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>a</mi><mn>0</mn></msub></mtd></mtr><mtr><mtd><mo>⋮</mo></mtd></mtr><mtr><mtd><msub><mi>a</mi><mi>m</mi></msub></mtd></mtr></mtable><mo>]</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>)</mo></mtd></mtr><mtr><mtd><mo>⋮</mo></mtd></mtr><mtr><mtd><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mi>m</mi></msub><mo>)</mo></mtd></mtr></mtable><mo>]</mo></mrow></math></div>
+<p>其中 (φₖ,φⱼ)=∫ₐᵇω(x)φₖ(x)φⱼ(x)dx，(f,φⱼ)=∫ₐᵇω(x)f(x)φⱼ(x)dx。</p>
+<h4 id="sec-9-4" data-group="sec-9">四、方法二：使用正交基，直接求系数</h4>
+<p>若 φ₀,…,φₘ 两两正交，则正则方程组系数矩阵为对角阵：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>)</mo></mrow><mrow><mo>(</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>,</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>)</mo></mrow></mfrac></mrow></math></div>
+<p>最佳平方逼近函数：</p>
+<div class="formula"><math display="block"><mrow><mi>φ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><mfrac><mrow><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>)</mo></mrow><mrow><mo>(</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>,</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>)</mo></mrow></mfrac><msub><mi>φ</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></div>
+<p class="tip">记忆：一般基函数→建立正则方程组；正交基函数→直接用内积公式求系数。两种方法求同一个最佳平方逼近函数。</p>
+<h4 id="sec-9-5" data-group="sec-9">五、例题：sin(πx) 的二次最佳平方逼近</h4>
+<p><strong>题目：</strong>求 f(x)=sin(πx) 在区间 [0,1] 上的二次最佳平方逼近多项式。给出两种解法，结果相同。</p>
+<h4 id="sec-9-6" data-group="sec-9">方法一：普通基函数法</h4>
+<p><strong>① 选取基函数并设逼近多项式：</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><msub><mi>φ</mi><mn>1</mn></msub><mo>=</mo><mi>x</mi><mo>,</mo><mspace width="1em"></mspace><msub><mi>φ</mi><mn>2</mn></msub><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></div>
+<div class="formula"><math display="block"><mrow><mi>φ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup></mrow></math></div>
+<p><strong>② 计算基函数内积：</strong>区间 [0,1]、权函数 ω(x)=1，所以 (u,v)=∫₀¹u(x)v(x)dx。利用 ∫₀¹xᵏdx=1/(k+1)：</p>
+<table><tr><th></th><th>φ₀</th><th>φ₁</th><th>φ₂</th></tr><tr><th>φ₀</th><td>1</td><td>1/2</td><td>1/3</td></tr><tr><th>φ₁</th><td>1/2</td><td>1/3</td><td>1/4</td></tr><tr><th>φ₂</th><td>1/3</td><td>1/4</td><td>1/5</td></tr></table>
+<p><strong>③ 计算函数与基函数的内积：</strong></p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>sin</mi><mo>(</mo><mi>π</mi><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>2</mn><mi>π</mi></mfrac></mrow></math></div>
+<div class="formula"><math display="block"><mrow><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>x</mi><mi>sin</mi><mo>(</mo><mi>π</mi><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mi>π</mi></mfrac></mrow></math></div>
+<div class="formula"><math display="block"><mrow><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mi>sin</mi><mo>(</mo><mi>π</mi><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mi>π</mi></mfrac><mo>−</mo><mfrac><mn>4</mn><msup><mi>π</mi><mn>3</mn></msup></mfrac></mrow></math></div>
+<p><strong>④ 建立正则方程组：</strong></p>
+<div class="formula"><math display="block"><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd><mtd><mfrac><mn>1</mn><mn>4</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd><mtd><mfrac><mn>1</mn><mn>4</mn></mfrac></mtd><mtd><mfrac><mn>1</mn><mn>5</mn></mfrac></mtd></mtr></mtable><mo>]</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>a</mi><mn>0</mn></msub></mtd></mtr><mtr><mtd><msub><mi>a</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd><msub><mi>a</mi><mn>2</mn></msub></mtd></mtr></mtable><mo>]</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mfrac><mn>2</mn><mi>π</mi></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mi>π</mi></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mi>π</mi></mfrac><mo>−</mo><mfrac><mn>4</mn><msup><mi>π</mi><mn>3</mn></msup></mfrac></mtd></mtr></mtable><mo>]</mo></mrow></math></div>
+<p>系数矩阵是三阶 Hilbert 矩阵。解得：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>12</mn><mi>π</mi></mfrac><mo>−</mo><mfrac><mn>120</mn><msup><mi>π</mi><mn>3</mn></msup></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>720</mn><msup><mi>π</mi><mn>3</mn></msup></mfrac><mo>−</mo><mfrac><mn>60</mn><mi>π</mi></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>60</mn><mi>π</mi></mfrac><mo>−</mo><mfrac><mn>720</mn><msup><mi>π</mi><mn>3</mn></msup></mfrac></mrow></math></div>
+<h4 id="sec-9-7" data-group="sec-9">方法二：Gram–Schmidt 正交化法</h4>
+<p>仍从 1、x、x² 出发，区间 [0,1]、权函数 ω(x)=1。</p>
+<p><strong>① 构造 φ₀：</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mn>0</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><mo>(</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mfrac><mn>2</mn><mi>π</mi></mfrac></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>)</mo></mrow><mrow><mo>(</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mi>π</mi></mfrac></mrow></math></div>
+<p><strong>② 构造 φ₁：</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>α</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mi>x</mi><msub><mi>φ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>)</mo></mrow><mrow><mo>(</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>,</mo><mspace width="1em"></mspace><mo>(</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>12</mn></mfrac></mrow></math></div>
+<div class="formula"><math display="block"><mrow><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mo>(</mo><mi>x</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>)</mo><mi>sin</mi><mo>(</mo><mi>π</mi><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></math></div>
+<p><strong>③ 构造 φ₂：</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>α</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mi>x</mi><msub><mi>φ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>)</mo></mrow><mrow><mo>(</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>β</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mo>(</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>)</mo></mrow><mrow><mo>(</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>12</mn></mfrac></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mfrac><mn>1</mn><mn>12</mn></mfrac><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>+</mo><mfrac><mn>1</mn><mn>6</mn></mfrac></mrow></math></div>
+<div class="formula"><math display="block"><mrow><mo>(</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>180</mn></mfrac><mo>,</mo><mspace width="1em"></mspace><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mi>π</mi><mn>2</mn></msup><mo>−</mo><mn>12</mn></mrow><mrow><mn>3</mn><msup><mi>π</mi><mn>3</mn></msup></mrow></mfrac></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>)</mo></mrow><mrow><mo>(</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>60</mn><mo>(</mo><msup><mi>π</mi><mn>2</mn></msup><mo>−</mo><mn>12</mn><mo>)</mo></mrow><msup><mi>π</mi><mn>3</mn></msup></mfrac></mrow></math></div>
+<p><strong>④ 写出正交基形式：</strong></p>
+<div class="formula"><math display="block"><mrow><mi>φ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>2</mn><mi>π</mi></mfrac><mo>+</mo><mfrac><mrow><mn>60</mn><mo>(</mo><msup><mi>π</mi><mn>2</mn></msup><mo>−</mo><mn>12</mn><mo>)</mo></mrow><msup><mi>π</mi><mn>3</mn></msup></mfrac><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>+</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mo>)</mo></mrow></math></div>
+<p>展开后与方法一所得多项式相同：</p>
+<div class="formula"><math display="block"><mrow><mi>φ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mfrac><mn>12</mn><mi>π</mi></mfrac><mo>−</mo><mfrac><mn>120</mn><msup><mi>π</mi><mn>3</mn></msup></mfrac><mo>)</mo><mo>+</mo><mo>(</mo><mfrac><mn>720</mn><msup><mi>π</mi><mn>3</mn></msup></mfrac><mo>−</mo><mfrac><mn>60</mn><mi>π</mi></mfrac><mo>)</mo><mi>x</mi><mo>+</mo><mo>(</mo><mfrac><mn>60</mn><mi>π</mi></mfrac><mo>−</mo><mfrac><mn>720</mn><msup><mi>π</mi><mn>3</mn></msup></mfrac><mo>)</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></div>
+<p class="tip">考试流程：普通基函数法——算两组内积、列 3×3 方程组、解系数；正交化法——先求 φ₀、φ₁、φ₂，再用 aₖ=(f,φₖ)/(φₖ,φₖ) 逐个求系数。两种方法最终结果相同。</p>
+<h4 id="sec-9-8" data-group="sec-9">方法三：坐标变换后使用 Legendre 正交多项式</h4>
+<p>仍求 f(x)=sin(πx) 在 [0,1] 上的二次最佳平方逼近多项式。先将区间 [0,1] 变换到 Legendre 多项式的标准区间 [−1,1]：</p>
+<div class="formula"><math display="block"><mrow><mi>t</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo><mo>→</mo><mo>[</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow></math></div>
+<p>把 Legendre 多项式的自变量 t 换成 2x−1，得到 [0,1] 上的正交基：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mn>0</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math></div>
+<p><strong>① 计算正交基自身内积：</strong></p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><mo>(</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>,</mo><mspace width="1em"></mspace><mo>(</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac></mrow></math></div>
+<p><strong>② 计算函数与正交基的内积：</strong></p>
+<div class="formula"><math display="block"><mrow><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mfrac><mn>2</mn><mi>π</mi></mfrac><mo>,</mo><mspace width="1em"></mspace><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>)</mo><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mo>(</mo><msup><mi>π</mi><mn>2</mn></msup><mo>−</mo><mn>12</mn><mo>)</mo></mrow><msup><mi>π</mi><mn>3</mn></msup></mfrac></mrow></math></div>
+<p><strong>③ 使用正交基系数公式：</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mi>f</mi><mo>,</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>)</mo></mrow><mrow><mo>(</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>,</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>)</mo></mrow></mfrac></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>2</mn><mi>π</mi></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mo>(</mo><msup><mi>π</mi><mn>2</mn></msup><mo>−</mo><mn>12</mn><mo>)</mo></mrow><msup><mi>π</mi><mn>3</mn></msup></mfrac></mrow></math></div>
+<p><strong>④ 写出逼近多项式：</strong></p>
+<div class="formula"><math display="block"><mrow><mi>φ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>2</mn><mi>π</mi></mfrac><mo>+</mo><mfrac><mrow><mn>10</mn><mo>(</mo><msup><mi>π</mi><mn>2</mn></msup><mo>−</mo><mn>12</mn><mo>)</mo></mrow><msup><mi>π</mi><mn>3</mn></msup></mfrac><mo>(</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math></div>
+<p>展开后与方法一、方法二所得结果相同。</p>
+<h4 id="sec-9-9" data-group="sec-9">三种方法总结</h4>
+<table><tr><th>方法</th><th>核心步骤</th></tr>
+<tr><td>普通基函数法</td><td>选 1、x、x² → 计算内积 → 解 3×3 正则方程组</td></tr>
+<tr><td>Gram-Schmidt 法</td><td>从 1、x、x² 构造正交基 → 逐个计算系数</td></tr>
+<tr><td>Legendre 变换法</td><td>区间变换到 [−1,1] → 代入 Legendre 多项式 → 计算系数</td></tr></table>
+<h4 id="sec-9-10" data-group="sec-9">逼近效果</h4>
+<p>老师将 sin(πx) 与二次最佳平方逼近多项式进行对比。两条曲线整体贴合；图中最大绝对误差约为 0.050466，最大相对误差约为 0.18032。</p>
+<p class="tip">本例三种方法求得的是同一个二次最佳平方逼近多项式。考试重点是掌握普通基函数法和正交基计算；Legendre 变换法需要会区间替换、求内积和代入系数公式。</p>
+<h3 id="sec-10" data-group="sec-10">第六章真题补充：两类特殊计算题</h3>
+<h4 id="sec-10-1" data-group="sec-10">一、特殊形式二次拟合：y=ax²+b（2022秋真题）</h4>
+<p>已知数据：</p>
+<table><tr><th>xᵢ</th><td>−1</td><td>0</td><td>1</td></tr><tr><th>yᵢ</th><td>3.1</td><td>0.9</td><td>2.9</td></tr></table>
+<p>求形如 y=ax²+b 的最小二乘拟合函数。</p>
+<p><strong>① 选基函数：</strong>φ₀(x)=1，φ₁(x)=x²。设 φ(x)=b+ax²。</p>
+<p><strong>② 建立正则方程组：</strong></p>
+<div class="formula"><math display="block"><mrow><mo>[</mo><mtable><mtr><mtd><mi>n</mi></mtd><mtd><mo>∑</mo><msup><mi>x</mi><mn>2</mn></msup></mtd></mtr><mtr><mtd><mo>∑</mo><msup><mi>x</mi><mn>2</mn></msup></mtd><mtd><mo>∑</mo><msup><mi>x</mi><mn>4</mn></msup></mtd></mtr></mtable><mo>]</mo><mo>[</mo><mtable><mtr><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>a</mi></mtd></mtr></mtable><mo>]</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mo>∑</mo><mi>y</mi></mtd></mtr><mtr><mtd><mo>∑</mo><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi></mtd></mtr></mtable><mo>]</mo></mrow></math></div>
+<p><strong>③ 计算统计量：</strong></p>
+<table><tr><th>统计量</th><th>计算</th><th>结果</th></tr>
+<tr><td>n</td><td>数据点个数</td><td>3</td></tr>
+<tr><td>∑xᵢ²</td><td>1+0+1</td><td>2</td></tr>
+<tr><td>∑xᵢ⁴</td><td>1+0+1</td><td>2</td></tr>
+<tr><td>∑yᵢ</td><td>3.1+0.9+2.9</td><td>6.9</td></tr>
+<tr><td>∑xᵢ²yᵢ</td><td>3.1+0+2.9</td><td>6</td></tr></table>
+<p><strong>④ 代入并求解：</strong></p>
+<div class="formula"><math display="block"><mrow><mo>{</mo><mtable><mtr><mtd><mn>3</mn><mi>b</mi><mo>+</mo><mn>2</mn><mi>a</mi><mo>=</mo><mn>6.9</mn></mtd></mtr><mtr><mtd><mn>2</mn><mi>b</mi><mo>+</mo><mn>2</mn><mi>a</mi><mo>=</mo><mn>6</mn></mtd></mtr></mtable></mrow></math></div>
+<p>解得 b=0.9，a=2.1。</p>
+<div class="formula"><math display="block"><mrow><mi>y</mi><mo>=</mo><mn>2.1</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>0.9</mn></mrow></math></div>
+<p class="tip">记忆：看清题目缺少哪一项。y=ax²+b 只选 1、x² 两个基函数，因此只需求两个系数，不能照搬完整的 a₀+a₁x+a₂x² 三元方程组。</p>
+<h4 id="sec-10-2" data-group="sec-10">二、利用正交条件求参数（2022秋真题）</h4>
+<p>已知 g(x)=x²+ax+b，且对任意常数 c₀、c₁ 都有：</p>
+<div class="formula"><math display="block"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>(</mo><msub><mi>c</mi><mn>0</mn></msub><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math></div>
+<p><strong>① 展开：</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>c</mi><mn>0</mn></msub><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>x</mi><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math></div>
+<p>因为 c₀、c₁ 任意，所以两个积分分别为 0：</p>
+<div class="formula"><math display="block"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>x</mi><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math></div>
+<p><strong>② 代入 g(x)=x²+ax+b，计算积分：</strong></p>
+<div class="formula"><math display="block"><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>+</mo><mfrac><mi>a</mi><mn>2</mn></mfrac><mo>+</mo><mi>b</mi><mo>=</mo><mn>0</mn></mrow></math></div>
+<div class="formula"><math display="block"><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mi>a</mi><mn>3</mn></mfrac><mo>+</mo><mfrac><mi>b</mi><mn>2</mn></mfrac><mo>=</mo><mn>0</mn></mrow></math></div>
+<p><strong>③ 解二元一次方程组：</strong></p>
+<div class="formula"><math display="block"><mrow><mi>a</mi><mo>=</mo><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><mi>b</mi><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac></mrow></math></div>
+<p class="tip">记忆：题目说“对任意 c₀、c₁ 成立”，就分别令 c₀、c₁ 的系数为 0；本质是 g(x) 与 1、x 都正交。</p>
+
+    </article>
+  </div>
+  <nav class="chapter-pager" aria-label="章节切换">
+    <a class="pager-link prev" href="chapter-05.html"><span class="pager-label">← 上一章</span><span class="pager-title">第五章 插值法</span></a>
+    <a class="pager-link next" href="chapter-07.html"><span class="pager-label">下一章 →</span><span class="pager-title">第七章 数值微分与数值积分</span></a>
+  </nav>
+</main>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/labs.js" defer></script></body>
+</html>

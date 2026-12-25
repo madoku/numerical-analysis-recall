@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="数值分析考前背诵笔记：九章分册、分层目录、遮住公式自测与章节进度。">
+  <meta name="theme-color" content="#f3efe5">
+  <meta name="color-scheme" content="light dark">
+  <title>第四章 矩阵特征值与特征向量的计算 · 数值分析背诵笔记</title>
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/calm.css">
+</head>
+<body data-page="chapter" data-chapter="ch4">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="page-progress" aria-hidden="true"><span id="pageProgress"></span></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="数值分析背诵笔记首页">
+      <span class="brand-mark" aria-hidden="true">∑</span>
+      <span class="brand-copy"><span class="brand-name">数值分析</span><span class="brand-sub">考前背诵笔记</span></span>
+    </a>
+    <div class="top-actions">
+      <button class="top-btn toc-toggle" id="tocToggle" type="button" aria-controls="chapterToc" aria-expanded="false"><span class="glyph" aria-hidden="true">☰</span><span class="wide-label">本章目录</span><span class="short-label">目录</span></button>
+      <button class="top-btn" id="recall" type="button" aria-pressed="false" aria-label="遮住公式，开始自测"><span class="glyph" aria-hidden="true">◉</span><span class="recall-idle">遮住公式</span><span class="recall-active">显示公式</span></button>
+      <a class="top-btn top-index-link" href="index.html">九章目录</a>
+      <button class="top-btn" id="theme" type="button" aria-label="切换为深色模式"><span class="glyph" id="themeIcon" aria-hidden="true">☾</span><span class="theme-label" id="themeLabel">深色</span></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="chapter-shell">
+  <header class="chapter-head">
+    <nav class="breadcrumbs" aria-label="面包屑"><a href="index.html">九章目录</a><span class="sep" aria-hidden="true">/</span><span>第四章 矩阵特征值与特征向量的计算</span></nav>
+    <div class="chapter-title-row">
+      <div><h1>第四章 矩阵特征值与特征向量的计算</h1></div>
+      <label class="mastery-toggle" for="masteryToggle">
+        <input type="checkbox" id="masteryToggle" data-mastery="ch4"><span class="mastery-box" aria-hidden="true"></span><span>背完本章</span>
+      </label>
+    </div>
+    <p class="chapter-lead">求特征值不必展开特征多项式：幂法反复乘矩阵找主特征值，反幂法找最小，移位可以找附近的值。</p>
+    <div class="chapter-meta-row"><span class="fact-chip">4 个小节</span><span class="fact-chip">54 个公式</span></div>
+    <p class="study-hint">整章可随时翻阅。用目录跳转，想自测时点“遮住公式”；记住哪节就勾哪节。</p>
+  </header>
+  <div class="chapter-layout">
+    <aside class="chapter-toc" id="chapterToc" aria-label="本章目录">
+      <div class="toc-header">
+        <div><h2>本章目录</h2></div>
+        <button class="toc-close" id="tocClose" type="button" aria-label="关闭本章目录">×</button>
+      </div>
+      <nav class="toc-nav" aria-label="本章小节导航">
+        <ol class="toc-groups">
+<li class="toc-group active open" data-section="sec-1"><div class="toc-row"><a class="toc-link" href="#sec-1" data-target="sec-1"><span class="toc-num" aria-hidden="true">01</span><span class="toc-label">§4.1.1 幂法</span></a><button class="toc-expand" type="button" aria-expanded="true" aria-controls="toc-sub-sec-1" aria-label="展开或收起：§4.1.1 幂法"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-1"><li><a class="toc-sublink" href="#sec-1-1" data-target="sec-1-1">基本概念</a></li><li><a class="toc-sublink" href="#sec-1-2" data-target="sec-1-2">幂法计算流程</a></li><li><a class="toc-sublink" href="#sec-1-3" data-target="sec-1-3">5. 例题：完整计算</a></li><li><a class="toc-sublink" href="#sec-1-4" data-target="sec-1-4">6. 后续迭代结果</a></li><li><a class="toc-sublink" href="#sec-1-5" data-target="sec-1-5">§4.1.1 幂法适用条件与收敛速度</a></li></ul></li>
+<li class="toc-group" data-section="sec-2"><div class="toc-row"><a class="toc-link" href="#sec-2" data-target="sec-2"><span class="toc-num" aria-hidden="true">02</span><span class="toc-label">§4.1.2 幂法的加速</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-2" aria-label="展开或收起：§4.1.2 幂法的加速"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-2"><li><a class="toc-sublink" href="#sec-2-1" data-target="sec-2-1">1. 原点移位法</a></li><li><a class="toc-sublink" href="#sec-2-2" data-target="sec-2-2">2. Aitken（艾特肯）加速法</a></li></ul></li>
+<li class="toc-group" data-section="sec-3"><div class="toc-row"><a class="toc-link" href="#sec-3" data-target="sec-3"><span class="toc-num" aria-hidden="true">03</span><span class="toc-label">§4.1.3 反幂法</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-3" aria-label="展开或收起：§4.1.3 反幂法"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-3"><li><a class="toc-sublink" href="#sec-3-1" data-target="sec-3-1">一、基本原理</a></li><li><a class="toc-sublink" href="#sec-3-2" data-target="sec-3-2">二、反幂法计算流程</a></li><li><a class="toc-sublink" href="#sec-3-3" data-target="sec-3-3">三、例题：求按模最小的特征值</a></li></ul></li>
+<li class="toc-group" data-section="sec-4"><div class="toc-row"><a class="toc-link" href="#sec-4" data-target="sec-4"><span class="toc-num" aria-hidden="true">04</span><span class="toc-label">带原点移位的反幂法</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-4" aria-label="展开或收起：带原点移位的反幂法"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-4"><li><a class="toc-sublink" href="#sec-4-1" data-target="sec-4-1">一、基本原理</a></li><li><a class="toc-sublink" href="#sec-4-2" data-target="sec-4-2">二、计算流程</a></li><li><a class="toc-sublink" href="#sec-4-3" data-target="sec-4-3">三、与普通反幂法对比</a></li><li><a class="toc-sublink" href="#sec-4-4" data-target="sec-4-4">四、例题</a></li></ul></li>
+        </ol>
+      </nav>
+      <div class="toc-tools" aria-label="阅读字号">
+        <span class="control-label">字号</span>
+        <button class="icon-btn" id="fontMinus" type="button" aria-label="减小字号">A−</button>
+        <span class="control-value" data-font-value aria-live="polite">100%</span>
+        <button class="icon-btn" id="fontPlus" type="button" aria-label="增大字号">A+</button>
+      </div>
+    </aside>
+    <button class="toc-backdrop" id="tocBackdrop" type="button" aria-label="关闭本章目录" tabindex="-1"></button>
+    <article class="notes-card">
+<details class="map-fold" id="chapter-map" open="" style="--map-ratio:1.090909"><summary><span>本章知识导图</span></summary><svg aria-label="第四章知识导图：幂法与反幂法两条主线" role="img" style="width:100%;max-width:520px" viewbox="0 0 360 330">
+<rect fill="#3984d5" fill-opacity=".13" height="42" rx="7" stroke="#3984d5" width="230" x="65" y="8"></rect>
+<text fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle" x="180" y="34">矩阵特征值与特征向量的计算</text>
+<path d="M180 50 V72 H88 V96 M180 72 H272 V96" fill="none" opacity=".55" stroke="currentColor"></path>
+<rect fill="#269780" fill-opacity=".12" height="40" rx="6" stroke="#269780" width="140" x="18" y="96"></rect>
+<text fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" x="88" y="121">幂法</text>
+<rect fill="#D97706" fill-opacity=".12" height="40" rx="6" stroke="#D97706" width="140" x="202" y="96"></rect>
+<text fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" x="272" y="121">反幂法</text>
+<path d="M88 136 V158 M272 136 V158" opacity=".45" stroke="currentColor"></path>
+<rect fill="#269780" fill-opacity=".07" height="42" rx="5" stroke="#269780" stroke-opacity=".5" width="140" x="18" y="158"></rect>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="184">求按模最大特征值</text>
+<rect fill="#D97706" fill-opacity=".07" height="42" rx="5" stroke="#D97706" stroke-opacity=".5" width="140" x="202" y="158"></rect>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="272" y="184">求按模最小特征值</text>
+<path d="M88 200 V220 M272 200 V220" opacity=".45" stroke="currentColor"></path>
+<rect fill="#269780" fill-opacity=".05" height="86" rx="5" stroke="#269780" stroke-opacity=".4" width="140" x="18" y="220"></rect>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="242">标准化与收敛条件</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="263">原点移位法</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="284">Aitken 加速法</text>
+<rect fill="#D97706" fill-opacity=".05" height="86" rx="5" stroke="#D97706" stroke-opacity=".4" width="140" x="202" y="220"></rect>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="272" y="242">LU 分解与方程组求解</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="272" y="263">标准化与特征向量</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="272" y="284">带原点移位的反幂法</text>
+</svg>
+</details><h3 id="sec-1" data-group="sec-1" data-priority="hot">§4.1.1 幂法</h3>
+<h4 id="sec-1-1" data-group="sec-1">基本概念</h4>
+<div class="study-grid">
+<div class="study-card"><strong>特征值与特征向量</strong><div class="formula"><math display="block"><mrow><mi>A</mi><mi>u</mi><mo>=</mo><mi>λ</mi><mi>u</mi></mrow></math></div><p>矩阵 A 乘以非零向量 u，结果等于 λ 倍的 u：</p><p>λ 是特征值，u 是对应的特征向量。</p></div>
+<div class="study-card"><strong>主特征值</strong><div class="formula"><math display="block"><mrow><mo>|</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>|</mo><mo>=</mo><msub><mi>max</mi><mi>i</mi></msub><mo>|</mo><msub><mi>λ</mi><mi>i</mi></msub><mo>|</mo></mrow></math></div><p>按模最大的特征值。</p><p>例如：5、−3、1 中，主特征值是 5。</p></div>
+<div class="study-card"><strong>幂法的目标</strong><p>反复进行矩阵乘法与标准化，逐步逼近：</p><div class="formula"><math display="block"><mtext>主特征值 + 对应特征向量</mtext></math></div></div>
+</div>
+<p class="tip">符号说明：推导与例题用 v、u；标准化算法用 x、y。</p>
+<h4 id="sec-1-2" data-group="sec-1">幂法计算流程</h4>
+<div class="study-card">
+<p><strong>① 给定初始向量</strong> <math><msub><mi>u</mi><mn>0</mn></msub></math>。</p>
+<p><strong>② 矩阵乘法</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>v</mi><mi>k</mi></msub><mo>=</mo><mi>A</mi><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math></div>
+<p><strong>③ 取最大绝对分量</strong></p>
+<div class="formula"><math display="block"><mrow><mo>|</mo><msub><mi>v</mi><mrow><mi>k</mi><mo>,</mo><mi>r</mi></mrow></msub><mo>|</mo><mo>=</mo><msub><mi>max</mi><mi>i</mi></msub><mo>|</mo><msub><mi>v</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>|</mo></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>μ</mi><mi>k</mi></msub><mo>=</mo><msub><mi>v</mi><mrow><mi>k</mi><mo>,</mo><mi>r</mi></mrow></msub></mrow></math></div>
+<p>μₖ 保留该最大模分量的正负号，不能只取绝对值；否则可能把负主特征值误写成正数。</p>
+<p><strong>④ 标准化</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>u</mi><mi>k</mi></msub><mo>=</mo><mfrac><msub><mi>v</mi><mi>k</mi></msub><msub><mi>μ</mi><mi>k</mi></msub></mfrac></mrow></math></div>
+<p><strong>⑤ 得到特征值近似</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>≈</mo><msub><mi>μ</mi><mi>k</mi></msub></mrow></math></div>
+<p><strong>⑥ 检查停止条件</strong></p>
+<div class="formula"><math display="block"><mrow><mo>|</mo><msub><mi>μ</mi><mi>k</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>|</mo><mo>&lt;</mo><mi>ε</mi></mrow></math></div>
+<p class="tip">未达到精度：令 k 增加1，继续从②开始；达到精度：停止。</p>
+</div>
+<div class="study-card"><strong>易错：未归一化近似向量的一步估计</strong>
+<p>若题目给的是未归一化的近似特征向量 x（不是上面已经标准化的 uₖ₋₁），先算 y=Ax。取 |yᵣ|=maxᵢ|yᵢ|，用同一分量的比值估计 λ；不能把最大分量 yᵣ 直接当作 μₖ 或 λ。</p>
+<div class="formula"><math display="block"><mrow><mi>y</mi><mo>=</mo><mi>A</mi><mi>x</mi><mo>,</mo><mspace width="1em"></mspace><mi>λ</mi><mo>≈</mo><mfrac><msub><mi>y</mi><mi>r</mi></msub><msub><mi>x</mi><mi>r</mi></msub></mfrac></mrow></math></div>
+<p class="tip">对比：标准化后才有 λ≈μₖ（μₖ 是最大模分量的带符号原值）；未标准化时要用 yᵣ 除以对应的 xᵣ。</p></div>
+<h4 id="sec-1-3" data-group="sec-1">5. 例题：完整计算</h4>
+<p>用幂法求下列矩阵按模最大的特征值及对应特征向量：</p>
+<div class="formula"><math display="block"><mrow><mi>A</mi><mo>=</mo><mo>(</mo><mtable columnalign="center" rowspacing="0.35em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>10</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>6</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<p>初始向量：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>u</mi><mn>0</mn></msub><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<div class="lab-slot" data-lab="power-ppt"></div><h4 id="sec-1-4" data-group="sec-1">6. 后续迭代结果</h4>
+<div class="tablewrap"><table><thead><tr><th>k</th><th>μₖ</th><th>uₖᵀ</th></tr></thead><tbody>
+<tr><td>1</td><td>4</td><td>(0.5, 1, 0.25)</td></tr>
+<tr><td>2</td><td>9</td><td>(0.5, 1, 0.8611)</td></tr>
+<tr><td>3</td><td>11.4444</td><td>(0.5, 1, 0.7306)</td></tr>
+<tr><td>4</td><td>10.9223</td><td>(0.5, 1, 0.7536)</td></tr>
+<tr><td>5</td><td>11.0142</td><td>(0.5, 1, 0.7494)</td></tr>
+<tr><td>6</td><td>10.9974</td><td>(0.5, 1, 0.7501)</td></tr>
+<tr><td>7</td><td>11.0005</td><td>(0.5, 1, 0.7500)</td></tr>
+<tr><td>8</td><td>10.9999</td><td>(0.5, 1, 0.7500)</td></tr>
+<tr><td>9</td><td>11.0000</td><td>(0.5, 1, 0.7500)</td></tr>
+</tbody></table></div>
+<div class="study-card"><strong>最终近似结果</strong>
+<div class="formula"><math display="block"><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>≈</mo><mn>11</mn></mrow></math></div>
+<div class="formula"><math display="block"><mrow><mi>u</mi><mo>≈</mo><mo>(</mo><mtable><mtr><mtd><mn>0.5</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0.75</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div></div>
+<p>例题中持续比较相邻两次的特征值近似值，达到前面流程给出的精度要求后停止。</p><h4 id="sec-1-5" data-group="sec-1">§4.1.1 幂法适用条件与收敛速度</h4>
+<p><strong>1. 收敛条件</strong></p>
+<p>记住三个条件：</p>
+<ul>
+<li>主特征值按模严格最大。</li>
+<li>特征向量线性无关。</li>
+<li>初始向量在主特征向量方向上的分量不为零。</li>
+</ul>
+<p><strong>2. 收敛速度（记公式）</strong></p>
+<div class="formula"><math display="block"><mrow><mo>|</mo><mfrac><msub><mi>λ</mi><mn>2</mn></msub><msub><mi>λ</mi><mn>1</mn></msub></mfrac><mo>|</mo></mrow></math></div>
+<p>越接近 1，收敛越慢；越接近 0，收敛越快。</p>
+<p><strong>3. 初始向量</strong></p>
+<p>如果初始向量恰好是非主特征值对应的特征向量，就无法得到主特征值。</p>
+<h3 id="sec-2" data-group="sec-2">§4.1.2 幂法的加速</h3>
+<p>目的：提高幂法求主特征值的收敛速度。这里介绍两种方法。</p>
+<h4 id="sec-2-1" data-group="sec-2">1. 原点移位法</h4>
+<p>若 λᵢ 是矩阵 A 的特征值，则 λᵢ−λ₀ 是矩阵 A−λ₀I 的特征值。</p>
+<div class="formula"><math display="block"><mrow><mi>A</mi><mo>→</mo><mi>A</mi><mo>−</mo><msub><mi>λ</mi><mn>0</mn></msub><mi>I</mi></mrow></math></div>
+<p>对 A−λ₀I 使用幂法，求得其主特征值近似值 λ₁*，再还原原矩阵的主特征值：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>=</mo><msubsup><mi>λ</mi><mn>1</mn><mo>*</mo></msubsup><mo>+</mo><msub><mi>λ</mi><mn>0</mn></msub></mrow></math></div>
+<p class="tip">移位后求特征值，最后加回移位量。</p>
+<p>实际应用时 A 的特征值未知，λ₀ 不容易确定；当幂法收敛较慢时，可以适当移动原点。</p>
+<h4 id="sec-2-2" data-group="sec-2">2. Aitken（艾特肯）加速法</h4>
+<p>对线性收敛的数列，利用连续三个近似值 αₖ、αₖ₊₁、αₖ₊₂，计算更快收敛的近似值：</p>
+<div class="formula"><math display="block"><mrow><msub><mover><mi>α</mi><mo>^</mo></mover><mi>k</mi></msub><mo>=</mo><msub><mi>α</mi><mi>k</mi></msub><mo>−</mo><mfrac><msup><mrow><mo>(</mo><msub><mi>α</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>α</mi><mi>k</mi></msub><mo>)</mo></mrow><mn>2</mn></msup><mrow><msub><mi>α</mi><mrow><mi>k</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>−</mo><mn>2</mn><msub><mi>α</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>α</mi><mi>k</mi></msub></mrow></mfrac></mrow></math></div>
+<p><strong>口诀：</strong>前项减，差平方；后减二中加前。</p>
+<p>例：取 αₖ=10，αₖ₊₁=10.8，αₖ₊₂=10.96。</p>
+<div class="formula"><math display="block"><mrow><msub><mover><mi>α</mi><mo>^</mo></mover><mi>k</mi></msub><mo>=</mo><mn>10</mn><mo>−</mo><mfrac><msup><mrow><mo>(</mo><mn>10.8</mn><mo>−</mo><mn>10</mn><mo>)</mo></mrow><mn>2</mn></msup><mrow><mn>10.96</mn><mo>−</mo><mn>2</mn><mo>×</mo><mn>10.8</mn><mo>+</mo><mn>10</mn></mrow></mfrac><mo>=</mo><mn>11</mn></mrow></math></div>
+<p>注意：Aitken 加速要求原数列线性收敛；幂法的 Aitken 算法就是不断更新三个连续近似值，再计算加速值。</p>
+<h3 id="sec-3" data-group="sec-3" data-priority="hot">§4.1.3 反幂法</h3>
+<h4 id="sec-3-1" data-group="sec-3">一、基本原理</h4>
+<p>若 <math><mi>A</mi><mi>u</mi><mo>=</mo><mi>λ</mi><mi>u</mi></math>，且 A 可逆，则</p>
+<div class="formula"><math display="block"><mrow><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>u</mi><mo>=</mo><mfrac><mn>1</mn><mi>λ</mi></mfrac><mi>u</mi></mrow></math></div>
+<p>所以 A 与 A⁻¹ 的特征值互为倒数，特征向量不变。A 的按模最小特征值，倒数后就是 A⁻¹ 的按模最大特征值。</p>
+<p class="tip">反幂法：求 A 按模最小的特征值；把它转化为对 A⁻¹ 使用幂法。</p>
+<p>反幂法每轮相当于：</p>
+<div class="formula"><math display="block"><mrow><msup><mi>x</mi><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>=</mo><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>y</mi><mrow><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msup></mrow></math></div>
+<p>但不直接求逆矩阵。两边左乘 A，改写成实际计算的方程组：</p>
+<div class="formula"><math display="block"><mrow><mi>A</mi><msup><mi>x</mi><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>=</mo><msup><mi>y</mi><mrow><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msup></mrow></math></div>
+<h4 id="sec-3-2" data-group="sec-3">二、反幂法计算流程（按 x、y 记号）</h4>
+<ol>
+<li>给定初始向量并标准化，得到 <math><msup><mi>y</mi><mn>0</mn></msup></math>。</li>
+<p>初始向量：题目给定就用题目给的；未给时任选简单非零向量（如全1向量），再标准化。</p>
+<li>对 A 做一次 LU 分解：<math><mi>A</mi><mo>=</mo><mi>L</mi><mi>U</mi></math>。</li>
+<li>每轮先解下三角方程组：</li>
+</ol>
+<div class="formula"><math display="block"><mrow><mi>L</mi><mi>z</mi><mo>=</mo><msup><mi>y</mi><mrow><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msup></mrow></math></div>
+<ol start="4"><li>再解上三角方程组：</li></ol>
+<div class="formula"><math display="block"><mrow><mi>U</mi><msup><mi>x</mi><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>=</mo><mi>z</mi></mrow></math></div>
+<ol start="5"><li>取最大绝对分量并标准化：</li></ol>
+<div class="formula"><math display="block"><mrow><mo>|</mo><msub><mi>x</mi><mrow><mi>r</mi></mrow></msub><mo>⁽ᵏ⁺¹⁾</mo><mo>|</mo><mo>=</mo><msub><mi>max</mi><mi>i</mi></msub><mo>|</mo><msub><mi>x</mi><mi>i</mi></msub><mo>⁽ᵏ⁺¹⁾</mo><mo>|</mo></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>μ</mi><mi>k</mi></msub><mo>=</mo><msub><mi>x</mi><mi>r</mi></msub><mo>⁽ᵏ⁺¹⁾</mo></mrow></math></div>
+<p>μₖ 取最大模分量的带符号原值，标准化和特征值近似都要保留这个符号。</p>
+<div class="formula"><math display="block"><mrow><msup><mi>y</mi><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>=</mo><mfrac><msup><mi>x</mi><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><msub><mi>μ</mi><mi>k</mi></msub></mfrac></mrow></math></div>
+<p>标准化后的 y⁽ᵏ⁺¹⁾ 会逐渐接近对应的特征向量；迭代收敛后，直接用它作为特征向量近似。</p>
+<p>特征值近似：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>λ</mi><mi>k</mi></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>μ</mi><mi>k</mi></msub></mfrac></mrow></math></div>
+<p>比较相邻两次特征值近似，满足精度要求就停止。</p>
+<p class="tip">LU 分解只做一次；每轮重复解 Lz=y，再解 Ux=z。不要显式求 A⁻¹。</p>
+<h4 id="sec-3-3" data-group="sec-3">三、例题：求按模最小的特征值</h4>
+<p>给定</p>
+<div class="formula"><math display="block"><mrow><mi>A</mi><mo>=</mo><mo>(</mo><mtable columnalign="center" rowspacing="0.35em"><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<p>初始向量：</p>
+<div class="formula"><math display="block"><mrow><msup><mi>y</mi><mn>0</mn></msup><mo>=</mo><msup><mi>x</mi><mn>0</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<p>LU 分解结果：</p>
+<div class="formula"><math display="block"><mrow><mi>L</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mfrac><mrow><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo><mspace width="1.5em"></mspace><mi>U</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mfrac><mn>3</mn><mn>2</mn></mfrac></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<strong>第一次迭代</strong>
+<p>先解 <math><mi>L</mi><mi>z</mi><mo>=</mo><msup><mi>y</mi><mn>0</mn></msup></math>，得到：</p>
+<div class="formula"><math display="block"><mrow><mi>z</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<p>再解 <math><mi>U</mi><msup><mi>x</mi><mn>1</mn></msup><mo>=</mo><mi>z</mi></math>，得到：</p>
+<div class="formula"><math display="block"><mrow><msup><mi>x</mi><mn>1</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mfrac><mn>1</mn><mn>6</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>2</mn><mn>3</mn></mfrac></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<p>取最大绝对分量：</p>
+<div class="formula"><math display="block"><mrow><msub><mi>μ</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>λ</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>μ</mi><mn>1</mn></msub></mfrac><mo>=</mo><mn>1.5</mn></mrow></math></div>
+<p>标准化：</p>
+<div class="formula"><math display="block"><mrow><msup><mi>y</mi><mn>1</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mfrac><mn>1</mn><mn>4</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<strong>第二次迭代</strong>
+<p>重复解 <math><mi>L</mi><mi>z</mi><mo>=</mo><msup><mi>y</mi><mn>1</mn></msup></math>，得到：</p>
+<div class="formula"><math display="block"><mrow><mi>z</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mfrac><mn>1</mn><mn>4</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>5</mn><mn>4</mn></mfrac></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<p>再解 <math><mi>U</mi><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mi>z</mi></math>，得到：</p>
+<div class="formula"><math display="block"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mfrac><mn>11</mn><mn>24</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>2</mn><mn>3</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>5</mn><mn>6</mn></mfrac></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>μ</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>5</mn><mn>6</mn></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>λ</mi><mn>2</mn></msub><mo>=</mo><mn>1.2</mn></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mfrac><mn>11</mn><mn>20</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>4</mn><mn>5</mn></mfrac></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<p>后续继续迭代，特征值近似依次趋近于 1。</p>
+<div class="tablewrap"><table><thead><tr><th>k</th><th>特征值近似 λₖ</th></tr></thead><tbody><tr><td>1</td><td>1.5000</td></tr><tr><td>2</td><td>1.2000</td></tr><tr><td>3</td><td>1.0714</td></tr><tr><td>4</td><td>1.0244</td></tr><tr><td>5</td><td>1.0082</td></tr><tr><td>6</td><td>1.0027</td></tr><tr><td>7</td><td>1.0009</td></tr><tr><td>8</td><td>1.0003</td></tr><tr><td>9</td><td>1.0001</td></tr><tr><td>10</td><td>1.0000</td></tr></tbody></table></div>
+<div class="study-card"><strong>本题结论</strong><p>按模最小特征值约为 1，对应特征向量可取：</p><div class="formula"><math display="block"><mrow><mi>u</mi><mo>≈</mo><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div></div>
+<h3 id="sec-4" data-group="sec-4" data-priority="hot">带原点移位的反幂法</h3>
+<h4 id="sec-4-1" data-group="sec-4">一、基本原理</h4>
+<p>若 λᵢ 是 A 的特征值，则 λᵢ−λ* 是矩阵 A−λ*I 的特征值。</p>
+<div class="formula"><math display="block"><mrow><mi>B</mi><mo>=</mo><mi>A</mi><mo>−</mo><msup><mi>λ</mi><mo>*</mo></msup><mi>I</mi></mrow></math></div>
+<p>原矩阵中距离 λ* 最近的特征值，移位后成为 B 按模最小的特征值。因此对 B 使用普通反幂法即可。</p>
+<p class="tip">求距离 λ* 最近的特征值：先减 λ*I，最后再加回 λ*。</p>
+<h4 id="sec-4-2" data-group="sec-4">二、计算流程</h4>
+<p><strong>① 构造移位矩阵并 LU 分解</strong></p>
+<div class="formula"><math display="block"><mrow><mi>B</mi><mo>=</mo><mi>A</mi><mo>−</mo><msup><mi>λ</mi><mo>*</mo></msup><mi>I</mi><mo>=</mo><mi>L</mi><mi>U</mi></mrow></math></div>
+<p><strong>② 每轮求解、取分量并标准化（同 §4.1.3 二）</strong></p>
+<p>把上一节流程中的 A 换成 B=A−λ*I：LU 只做一次；每轮解 Lz=y⁽ᵏ⁾、Ux⁽ᵏ⁺¹⁾=z，取 x⁽ᵏ⁺¹⁾ 最大模分量的带符号原值为 μₖ，再标准化 y⁽ᵏ⁺¹⁾=x⁽ᵏ⁺¹⁾/μₖ。标准化后的 y 逐渐接近目标特征向量。</p>
+<p><strong>③ 还原原矩阵的特征值近似</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>λ</mi><mi>k</mi></msub><mo>=</mo><msup><mi>λ</mi><mo>*</mo></msup><mo>+</mo><mfrac><mn>1</mn><msub><mi>μ</mi><mi>k</mi></msub></mfrac></mrow></math></div>
+<p>比较相邻两次原矩阵的特征值近似，满足精度要求就停止。</p>
+<h4 id="sec-4-3" data-group="sec-4">三、与普通反幂法对比</h4>
+<div class="tablewrap"><table><thead><tr><th>项目</th><th>普通反幂法</th><th>带移位反幂法</th></tr></thead><tbody>
+<tr><td>分解矩阵</td><td>A</td><td>A−λ*I</td></tr>
+<tr><td>求解目标</td><td>按模最小</td><td>距离 λ* 最近</td></tr>
+<tr><td>特征值近似</td><td>1/μₖ</td><td>λ*+1/μₖ</td></tr>
+<tr><td>特征向量</td><td>收敛后的 y</td><td>收敛后的 y</td></tr>
+</tbody></table></div>
+<h4 id="sec-4-4" data-group="sec-4">四、例题</h4>
+<p>求矩阵距离 2.93 最近的特征值及对应特征向量：</p>
+<div class="formula"><math display="block"><mrow><mi>A</mi><mo>=</mo><mo>(</mo><mtable columnalign="center" rowspacing="0.35em"><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<p>取 λ*=2.93，初始向量：</p>
+<div class="formula"><math display="block"><mrow><msup><mi>y</mi><mn>0</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<p><strong>① 构造移位矩阵</strong></p>
+<div class="formula"><math display="block"><mrow><mi>B</mi><mo>=</mo><mi>A</mi><mo>−</mo><mn>2.93</mn><mi>I</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mo>−</mo><mn>0.93</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>0.93</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mo>−</mo><mn>0.93</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<p><strong>② LU 分解</strong>：</p>
+<div class="formula"><math display="block"><mrow><mi>L</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mfrac><mn>1</mn><mn>0.93</mn></mfrac></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<div class="formula"><math display="block"><mrow><mi>U</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mo>−</mo><mn>0.93</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>0.93</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>0.93</mn><mo>+</mo><mfrac><mn>1</mn><mn>0.93</mn></mfrac></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<p><strong>③ 解方程组</strong></p>
+<div class="formula"><math display="block"><mrow><mi>L</mi><mi>z</mi><mo>=</mo><msup><mi>y</mi><mn>0</mn></msup></mrow></math></div>
+<p>得到 z=(0,0,1)ᵀ，再解：</p>
+<div class="formula"><math display="block"><mrow><mi>U</mi><msup><mi>x</mi><mn>1</mn></msup><mo>=</mo><mi>z</mi></mrow></math></div>
+<p>计算得：</p>
+<div class="formula"><math display="block"><mrow><msup><mi>x</mi><mn>1</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>7.9590586</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>7.4019246</mn></mtd></mtr><mtr><mtd><mn>6.8837898</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<p><strong>④ 求特征值近似</strong></p>
+<div class="formula"><math display="block"><mrow><msub><mi>μ</mi><mn>1</mn></msub><mo>=</mo><mn>7.9590586</mn></mrow></math></div>
+<div class="formula"><math display="block"><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>=</mo><mn>2.93</mn><mo>+</mo><mfrac><mn>1</mn><mn>7.9590586</mn></mfrac><mo>≈</mo><mn>3.0556430</mn></mrow></math></div>
+<p><strong>⑤ 标准化向量</strong></p>
+<div class="formula"><math display="block"><mrow><msup><mi>y</mi><mn>1</mn></msup><mo>≈</mo><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>0.93</mn></mtd></mtr><mtr><mtd><mn>0.8649</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<p>继续迭代，特征值近似和标准化向量逐渐稳定。</p>
+
+    </article>
+  </div>
+  <nav class="chapter-pager" aria-label="章节切换">
+    <a class="pager-link prev" href="chapter-03.html"><span class="pager-label">← 上一章</span><span class="pager-title">第三章 解线性方程组的迭代法</span></a>
+    <a class="pager-link next" href="chapter-05.html"><span class="pager-label">下一章 →</span><span class="pager-title">第五章 插值法</span></a>
+  </nav>
+</main>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/labs.js" defer></script></body>
+</html>
