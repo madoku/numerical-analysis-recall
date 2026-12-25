@@ -2,6 +2,8 @@
 
 九章分册的静态背诵网站，原生 HTML / CSS / JavaScript，无第三方依赖，也不需要构建。
 
+在线访问：<https://madoku.github.io/numerical-analysis-recall/>
+
 ## 使用
 
 直接双击打开 `index.html`。九个章节各有独立页面，从首页卡片或每页顶部的“九章目录”进入；章节页底部有上一章 / 下一章。
