@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#f3efe5">
   <meta name="color-scheme" content="light dark">
   <title>第三章 解线性方程组的迭代法 · 数值分析背诵笔记</title>
-  <script src="assets/js/theme-init.js"></script>
-  <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/calm.css">
+  <script src="assets/js/theme-init.js?v=f37a1fccbe"></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=1fd7a1f587">
+  <link rel="stylesheet" href="assets/css/calm.css?v=f7a8f6ddcf">
 </head>
 <body data-page="chapter" data-chapter="ch3">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -69,65 +69,65 @@
 <details class="map-fold chapter-map" id="chapter-map" open="">
 <summary><span>本章思维导图</span><small>中心主题向两侧分支 · 编号就是正文顺序</small></summary><div class="mindmap-scroll" tabindex="0" role="region" aria-label="第3章思维导图，可左右滑动"><svg class="mindmap-svg chapter-map-svg" viewbox="0 0 1000 398" role="group" aria-label="第3章知识思维导图，按正文顺序从左到右再下一行">
 <title>第3章知识思维导图</title>
-<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 75, 189 75"></path>
-<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 75, 811 75"></path>
-<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 199, 189 199"></path>
-<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 199, 811 199"></path>
-<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 323, 189 323"></path>
-<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 323, 811 323"></path>
+<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 75, 189 75" fill="none" stroke="#365e70" stroke-width="2.6" stroke-linecap="round" opacity=".48" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none;opacity:.48"></path>
+<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 75, 811 75" fill="none" stroke="#365e70" stroke-width="2.6" stroke-linecap="round" opacity=".48" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none;opacity:.48"></path>
+<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 199, 189 199" fill="none" stroke="#365e70" stroke-width="2.6" stroke-linecap="round" opacity=".48" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none;opacity:.48"></path>
+<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 199, 811 199" fill="none" stroke="#365e70" stroke-width="2.6" stroke-linecap="round" opacity=".48" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none;opacity:.48"></path>
+<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 323, 189 323" fill="none" stroke="#365e70" stroke-width="2.6" stroke-linecap="round" opacity=".48" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none;opacity:.48"></path>
+<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 323, 811 323" fill="none" stroke="#365e70" stroke-width="2.6" stroke-linecap="round" opacity=".48" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none;opacity:.48"></path>
 <g class="mm-root">
-<rect x="388" y="151" width="224" height="96" rx="27"></rect>
-<text class="mm-root-top" x="500.0" y="176" text-anchor="middle">第三章</text>
-<text class="mm-root-main" x="500.0" y="204" text-anchor="middle">迭代法解 Ax=b</text>
-<text class="mm-root-sub" x="500.0" y="227" text-anchor="middle">旧值 · 新值 · 收敛</text>
+<rect x="388" y="151" width="224" height="96" rx="27" fill="#365e70" style="fill:var(--accent-solid)"></rect>
+<text class="mm-root-top" x="500.0" y="176" text-anchor="middle" fill="#ffffff" opacity=".82" style="fill:var(--on-solid);opacity:.82">第三章</text>
+<text class="mm-root-main" x="500.0" y="204" text-anchor="middle" fill="#ffffff" style="fill:var(--on-solid)">迭代法解 Ax=b</text>
+<text class="mm-root-sub" x="500.0" y="227" text-anchor="middle" fill="#ffffff" opacity=".9" style="fill:var(--on-solid);opacity:.9">旧值 · 新值 · 收敛</text>
 </g>
 <a class="mm-branch" href="#sec-1" aria-label="先改写成迭代：Ax=b → x=Mx+g，误差由 M 传">
 <title>先改写成迭代：Ax=b → x=Mx+g，误差由 M 传</title>
-<rect x="28" y="30" width="322" height="90" rx="14"></rect>
-<circle class="mm-num" cx="51" cy="53" r="14"></circle>
-<text class="mm-num-text" x="51" y="57.5" text-anchor="middle">01</text>
-<text class="mm-title" x="73" y="58.5">先改写成迭代</text>
-<text class="mm-note" x="77" y="88">Ax=b → x=Mx+g，误差由 M 传</text>
+<rect x="28" y="30" width="322" height="90" rx="14" fill="#fffefa" stroke="#c9c4b6" stroke-width="1.4" style="fill:var(--paper);stroke:var(--line-2)"></rect>
+<circle class="mm-num" cx="51" cy="53" r="14" fill="#e6edf0" style="fill:var(--accent-soft)"></circle>
+<text class="mm-num-text" x="51" y="57.5" text-anchor="middle" fill="#2c4b5a" style="fill:var(--accent-2)">01</text>
+<text class="mm-title" x="73" y="58.5" fill="#23313a" style="fill:var(--ink)">先改写成迭代</text>
+<text class="mm-note" x="77" y="88" fill="#46535a" style="fill:var(--ink-2)">Ax=b → x=Mx+g，误差由 M 传</text>
 </a>
 <a class="mm-branch" href="#sec-2" aria-label="Jacobi：全用旧值：右边整轮都用上一轮旧值">
 <title>Jacobi：全用旧值：右边整轮都用上一轮旧值</title>
-<rect x="650" y="30" width="322" height="90" rx="14"></rect>
-<circle class="mm-num" cx="673" cy="53" r="14"></circle>
-<text class="mm-num-text" x="673" y="57.5" text-anchor="middle">02</text>
-<text class="mm-title" x="695" y="58.5">Jacobi：全用旧值</text>
-<text class="mm-note" x="699" y="88">右边整轮都用上一轮旧值</text>
+<rect x="650" y="30" width="322" height="90" rx="14" fill="#fffefa" stroke="#c9c4b6" stroke-width="1.4" style="fill:var(--paper);stroke:var(--line-2)"></rect>
+<circle class="mm-num" cx="673" cy="53" r="14" fill="#e6edf0" style="fill:var(--accent-soft)"></circle>
+<text class="mm-num-text" x="673" y="57.5" text-anchor="middle" fill="#2c4b5a" style="fill:var(--accent-2)">02</text>
+<text class="mm-title" x="695" y="58.5" fill="#23313a" style="fill:var(--ink)">Jacobi：全用旧值</text>
+<text class="mm-note" x="699" y="88" fill="#46535a" style="fill:var(--ink-2)">右边整轮都用上一轮旧值</text>
 </a>
 <a class="mm-branch" href="#sec-3" aria-label="Gauss–Seidel：有新用新：刚算出的新分量立刻接着用">
 <title>Gauss–Seidel：有新用新：刚算出的新分量立刻接着用</title>
-<rect x="28" y="154" width="322" height="90" rx="14"></rect>
-<circle class="mm-num" cx="51" cy="177" r="14"></circle>
-<text class="mm-num-text" x="51" y="181.5" text-anchor="middle">03</text>
-<text class="mm-title" x="73" y="182.5">Gauss–Seidel：有新用新</text>
-<text class="mm-note" x="77" y="212">刚算出的新分量立刻接着用</text>
+<rect x="28" y="154" width="322" height="90" rx="14" fill="#fffefa" stroke="#c9c4b6" stroke-width="1.4" style="fill:var(--paper);stroke:var(--line-2)"></rect>
+<circle class="mm-num" cx="51" cy="177" r="14" fill="#e6edf0" style="fill:var(--accent-soft)"></circle>
+<text class="mm-num-text" x="51" y="181.5" text-anchor="middle" fill="#2c4b5a" style="fill:var(--accent-2)">03</text>
+<text class="mm-title" x="73" y="182.5" fill="#23313a" style="fill:var(--ink)">Gauss–Seidel：有新用新</text>
+<text class="mm-note" x="77" y="212" fill="#46535a" style="fill:var(--ink-2)">刚算出的新分量立刻接着用</text>
 </a>
 <a class="mm-branch" href="#sec-4" aria-label="SOR：加松弛：旧值与 GS 候选值按 ω 混合">
 <title>SOR：加松弛：旧值与 GS 候选值按 ω 混合</title>
-<rect x="650" y="154" width="322" height="90" rx="14"></rect>
-<circle class="mm-num" cx="673" cy="177" r="14"></circle>
-<text class="mm-num-text" x="673" y="181.5" text-anchor="middle">04</text>
-<text class="mm-title" x="695" y="182.5">SOR：加松弛</text>
-<text class="mm-note" x="699" y="212">旧值与 GS 候选值按 ω 混合</text>
+<rect x="650" y="154" width="322" height="90" rx="14" fill="#fffefa" stroke="#c9c4b6" stroke-width="1.4" style="fill:var(--paper);stroke:var(--line-2)"></rect>
+<circle class="mm-num" cx="673" cy="177" r="14" fill="#e6edf0" style="fill:var(--accent-soft)"></circle>
+<text class="mm-num-text" x="673" y="181.5" text-anchor="middle" fill="#2c4b5a" style="fill:var(--accent-2)">04</text>
+<text class="mm-title" x="695" y="182.5" fill="#23313a" style="fill:var(--ink)">SOR：加松弛</text>
+<text class="mm-note" x="699" y="212" fill="#46535a" style="fill:var(--ink-2)">旧值与 GS 候选值按 ω 混合</text>
 </a>
 <a class="mm-branch" href="#sec-5" aria-label="先判收敛：ρ(M)&lt;1 才是任意初值的充要条件">
 <title>先判收敛：ρ(M)&lt;1 才是任意初值的充要条件</title>
-<rect x="28" y="278" width="322" height="90" rx="14"></rect>
-<circle class="mm-num" cx="51" cy="301" r="14"></circle>
-<text class="mm-num-text" x="51" y="305.5" text-anchor="middle">05</text>
-<text class="mm-title" x="73" y="306.5">先判收敛</text>
-<text class="mm-note" x="77" y="336">ρ(M)&lt;1 才是任意初值的充要条件</text>
+<rect x="28" y="278" width="322" height="90" rx="14" fill="#fffefa" stroke="#c9c4b6" stroke-width="1.4" style="fill:var(--paper);stroke:var(--line-2)"></rect>
+<circle class="mm-num" cx="51" cy="301" r="14" fill="#e6edf0" style="fill:var(--accent-soft)"></circle>
+<text class="mm-num-text" x="51" y="305.5" text-anchor="middle" fill="#2c4b5a" style="fill:var(--accent-2)">05</text>
+<text class="mm-title" x="73" y="306.5" fill="#23313a" style="fill:var(--ink)">先判收敛</text>
+<text class="mm-note" x="77" y="336" fill="#46535a" style="fill:var(--ink-2)">ρ(M)&lt;1 才是任意初值的充要条件</text>
 </a>
 <a class="mm-branch" href="#sec-5-5" aria-label="误差界与停机：用误差界控制；相邻差小≠误差小">
 <title>误差界与停机：用误差界控制；相邻差小≠误差小</title>
-<rect x="650" y="278" width="322" height="90" rx="14"></rect>
-<circle class="mm-num" cx="673" cy="301" r="14"></circle>
-<text class="mm-num-text" x="673" y="305.5" text-anchor="middle">06</text>
-<text class="mm-title" x="695" y="306.5">误差界与停机</text>
-<text class="mm-note" x="699" y="336">用误差界控制；相邻差小≠误差小</text>
+<rect x="650" y="278" width="322" height="90" rx="14" fill="#fffefa" stroke="#c9c4b6" stroke-width="1.4" style="fill:var(--paper);stroke:var(--line-2)"></rect>
+<circle class="mm-num" cx="673" cy="301" r="14" fill="#e6edf0" style="fill:var(--accent-soft)"></circle>
+<text class="mm-num-text" x="673" y="305.5" text-anchor="middle" fill="#2c4b5a" style="fill:var(--accent-2)">06</text>
+<text class="mm-title" x="695" y="306.5" fill="#23313a" style="fill:var(--ink)">误差界与停机</text>
+<text class="mm-note" x="699" y="336" fill="#46535a" style="fill:var(--ink-2)">用误差界控制；相邻差小≠误差小</text>
 </a>
 </svg></div><p class="mindmap-tip">点任一分支可跳转到对应小节；手机上可左右滑动看图。</p></details><h3 id="sec-1" data-group="sec-1">§3.1 基本概念</h3><p class="exam-keywords"><strong>题面常见：</strong>方程组大而稀疏、迭代格式、写成 x=Mx+g。</p><div class="formula"><math display="block"><mtext>Ax=b ⇔ x=Mx+g； x⁽ᵏ⁺¹⁾=Mx⁽ᵏ⁾+g</mtext></math></div><p>M 为迭代矩阵，g 为常向量，x⁽⁰⁾ 为初值。向量看每个分量，矩阵看每个元素；收敛时极限满足原方程。</p><h3 id="sec-2" data-group="sec-2" data-priority="hot">§3.2.1 Jacobi 迭代法</h3><p class="exam-keywords"><strong>题面常见：</strong>右端全是 x⁽ᵏ⁾、写 Jacobi 迭代式或迭代矩阵。</p><div class="formula"><math display="block"><mrow><mtext>xᵢ⁽ᵏ⁺¹⁾</mtext><mtext> = </mtext><mfrac><mrow><mtext>(</mtext><mrow><mtext>bᵢ</mtext><mtext> − </mtext><mtext>Σⱼ</mtext><mtext> ≠ </mtext><mtext>ᵢ aᵢⱼxⱼ⁽ᵏ⁾</mtext></mrow><mtext>)</mtext></mrow><mtext>aᵢᵢ</mtext></mfrac></mrow></math></div><div class="formula"><math display="block"><mtext>M=I−D⁻¹A；g=D⁻¹b</mtext></math></div><p>对角留下，其余移项，整行除对角；右边全用旧值。直接提取系数，不另背矩阵口诀。</p><h4 id="sec-2-1" data-group="sec-2">迭代矩阵的直接写法（不用矩阵乘法）</h4><section class="exam-card example-card">
 <div class="exam-card-head"><span class="exam-badge example-badge">例题</span><span class="exam-source">原方程组的 Jacobi 迭代矩阵（直接写法）</span></div>
@@ -169,7 +169,7 @@
 <div class="exam-answer" hidden><p><strong>解：</strong>取 ω=1.5，按 SOR 迭代：旧值乘 (1−ω)，GS 右端乘 ω；前面已经更新的分量使用本轮新值。</p>
 <p>第一步：先写 GS 形式。</p><div class="formula"><math display="block"><mrow><mo>{</mo><mtable columnalign="left" rowspacing="0.4em"><mtr><mtd><mtext>x₁⁽ᵏ⁺¹⁾=½x₂⁽ᵏ⁾+2</mtext></mtd></mtr><mtr><mtd><mtext>x₂⁽ᵏ⁺¹⁾=½x₁⁽ᵏ⁺¹⁾+1</mtext></mtd></mtr></mtable></mrow></math></div><p>第二步：旧值乘 (1−ω)，GS 右端乘 ω。</p><div class="formula"><math display="block"><mtext>x₁⁽ᵏ⁺¹⁾=−0.5x₁⁽ᵏ⁾+1.5(0.5x₂⁽ᵏ⁾+2)=−0.5x₁⁽ᵏ⁾+0.75x₂⁽ᵏ⁾+3</mtext></math></div><div class="formula"><math display="block"><mtext>x₂⁽ᵏ⁺¹⁾=−0.5x₂⁽ᵏ⁾+1.5(0.5x₁⁽ᵏ⁺¹⁾+1)</mtext></math></div><p>第三步：把第一行代入第二行。</p><div class="formula"><math display="block"><mtext>x₂⁽ᵏ⁺¹⁾=−0.375x₁⁽ᵏ⁾+0.0625x₂⁽ᵏ⁾+3.75</mtext></math></div><p>第四步：提取第 k 轮变量的系数，得到迭代矩阵：</p><div class="formula"><math display="block"><mrow><mi>M</mi><mo>=</mo><mo>(</mo><mtable columnalign="center" rowspacing="0.35em"><mtr><mtd><mn>−0.5</mn></mtd><mtd><mn>0.75</mn></mtd></mtr><mtr><mtd><mn>−0.375</mn></mtd><mtd><mn>0.0625</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div><p class="tip">先加权，再逐行代入，最后提取第 k 轮变量的系数。只求 M 时，常数项可以省略。</p><p>取初值 x⁽⁰⁾=0，则 g=(3,3.75)ᵀ，第一轮 x⁽¹⁾=g。</p>
 </div>
-</section><p>ω=1 为 GS；0&lt;ω&lt;1 欠松弛；1&lt;ω&lt;2 超松弛。</p><p>正定三对角矩阵的最优松弛因子（B 为 Jacobi 迭代矩阵）：</p><div class="formula"><math display="block"><msub><mi>ω</mi><mtext>opt</mtext></msub><mo>=</mo><mfrac><mn>2</mn><mrow><mn>1</mn><mo>+</mo><msqrt><mn>1</mn><mo>−</mo><msup><mrow><mi>ρ</mi><mo>(</mo><mi>B</mi><mo>)</mo></mrow><mn>2</mn></msup></msqrt></mrow></mfrac></math></div><h3 id="sec-5" data-group="sec-5" data-priority="hot">§3.3 迭代法的收敛条件</h3>
+</section><p>ω=1 为 GS；0&lt;ω&lt;1 欠松弛；1&lt;ω&lt;2 超松弛。</p><p>正定三对角矩阵的最优松弛因子（B 为 Jacobi 迭代矩阵）：</p><div class="formula"><mjx-container class="MathJax" jax="SVG" display="true"><svg style="vertical-align: -4.118ex;" xmlns="http://www.w3.org/2000/svg" width="23.656ex" height="7.154ex" role="img" focusable="false" viewbox="0 -1342 10455.8 3162" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="MJX-21-TEX-I-1D714" d="M495 384Q495 406 514 424T555 443Q574 443 589 425T604 364Q604 334 592 278T555 155T483 38T377 -11Q297 -11 267 66Q266 68 260 61Q201 -11 125 -11Q15 -11 15 139Q15 230 56 325T123 434Q135 441 147 436Q160 429 160 418Q160 406 140 379T94 306T62 208Q61 202 61 187Q61 124 85 100T143 76Q201 76 245 129L253 137V156Q258 297 317 297Q348 297 348 261Q348 243 338 213T318 158L308 135Q309 133 310 129T318 115T334 97T358 83T393 76Q456 76 501 148T546 274Q546 305 533 325T508 357T495 384Z"></path><path id="MJX-21-TEX-N-6F" d="M28 214Q28 309 93 378T250 448Q340 448 405 380T471 215Q471 120 407 55T250 -10Q153 -10 91 57T28 214ZM250 30Q372 30 372 193V225V250Q372 272 371 288T364 326T348 362T317 390T268 410Q263 411 252 411Q222 411 195 399Q152 377 139 338T126 246V226Q126 130 145 91Q177 30 250 30Z"></path><path id="MJX-21-TEX-N-70" d="M36 -148H50Q89 -148 97 -134V-126Q97 -119 97 -107T97 -77T98 -38T98 6T98 55T98 106Q98 140 98 177T98 243T98 296T97 335T97 351Q94 370 83 376T38 385H20V408Q20 431 22 431L32 432Q42 433 61 434T98 436Q115 437 135 438T165 441T176 442H179V416L180 390L188 397Q247 441 326 441Q407 441 464 377T522 216Q522 115 457 52T310 -11Q242 -11 190 33L182 40V-45V-101Q182 -128 184 -134T195 -145Q216 -148 244 -148H260V-194H252L228 -193Q205 -192 178 -192T140 -191Q37 -191 28 -194H20V-148H36ZM424 218Q424 292 390 347T305 402Q234 402 182 337V98Q222 26 294 26Q345 26 384 80T424 218Z"></path><path id="MJX-21-TEX-N-74" d="M27 422Q80 426 109 478T141 600V615H181V431H316V385H181V241Q182 116 182 100T189 68Q203 29 238 29Q282 29 292 100Q293 108 293 146V181H333V146V134Q333 57 291 17Q264 -10 221 -10Q187 -10 162 2T124 33T105 68T98 100Q97 107 97 248V385H18V422H27Z"></path><path id="MJX-21-TEX-N-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path id="MJX-21-TEX-N-32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path><path id="MJX-21-TEX-N-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path id="MJX-21-TEX-N-2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path><path id="MJX-21-TEX-LO-221A" d="M1001 1150Q1017 1150 1020 1132Q1020 1127 741 244L460 -643Q453 -650 436 -650H424Q423 -647 423 -645T421 -640T419 -631T415 -617T408 -594T399 -560T385 -512T367 -448T343 -364T312 -259L203 119L138 41L111 67L212 188L264 248L472 -474L983 1140Q988 1150 1001 1150Z"></path><path id="MJX-21-TEX-N-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path><path id="MJX-21-TEX-I-1D70C" d="M58 -216Q25 -216 23 -186Q23 -176 73 26T127 234Q143 289 182 341Q252 427 341 441Q343 441 349 441T359 442Q432 442 471 394T510 276Q510 219 486 165T425 74T345 13T266 -10H255H248Q197 -10 165 35L160 41L133 -71Q108 -168 104 -181T92 -202Q76 -216 58 -216ZM424 322Q424 359 407 382T357 405Q322 405 287 376T231 300Q217 269 193 170L176 102Q193 26 260 26Q298 26 334 62Q367 92 389 158T418 266T424 322Z"></path><path id="MJX-21-TEX-N-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path id="MJX-21-TEX-I-1D435" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path id="MJX-21-TEX-N-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><use data-c="1D714" xlink:href="#MJX-21-TEX-I-1D714"></use></g><g data-mml-node="mtext" transform="translate(655,-150) scale(0.707)"><use data-c="6F" xlink:href="#MJX-21-TEX-N-6F"></use><use data-c="70" xlink:href="#MJX-21-TEX-N-70" transform="translate(500,0)"></use><use data-c="74" xlink:href="#MJX-21-TEX-N-74" transform="translate(1056,0)"></use></g></g><g data-mml-node="mo" transform="translate(2004.5,0)"><use data-c="3D" xlink:href="#MJX-21-TEX-N-3D"></use></g><g data-mml-node="mfrac" transform="translate(3060.3,0)"><g data-mml-node="mn" transform="translate(3447.7,676)"><use data-c="32" xlink:href="#MJX-21-TEX-N-32"></use></g><g data-mml-node="mrow" transform="translate(220,-1336.5)"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-21-TEX-N-31"></use></g><g data-mml-node="mo" transform="translate(722.2,0)"><use data-c="2B" xlink:href="#MJX-21-TEX-N-2B"></use></g><g data-mml-node="msqrt" transform="translate(1722.4,0)"><g transform="translate(1020,0)"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-21-TEX-N-31"></use></g><g data-mml-node="mo" transform="translate(722.2,0)"><use data-c="2212" xlink:href="#MJX-21-TEX-N-2212"></use></g><g data-mml-node="msup" transform="translate(1722.4,0)"><g data-mml-node="mrow"><g data-mml-node="mi"><use data-c="1D70C" xlink:href="#MJX-21-TEX-I-1D70C"></use></g><g data-mml-node="mo" transform="translate(517,0)"><use data-c="28" xlink:href="#MJX-21-TEX-N-28"></use></g><g data-mml-node="mi" transform="translate(906,0)"><use data-c="1D435" xlink:href="#MJX-21-TEX-I-1D435"></use></g><g data-mml-node="mo" transform="translate(1665,0)"><use data-c="29" xlink:href="#MJX-21-TEX-N-29"></use></g></g><g data-mml-node="mn" transform="translate(2087,477.1) scale(0.707)"><use data-c="32" xlink:href="#MJX-21-TEX-N-32"></use></g></g></g><g data-mml-node="mo" transform="translate(0,166.5)"><use data-c="221A" xlink:href="#MJX-21-TEX-LO-221A"></use></g><rect width="4213" height="60" x="1020" y="1256.5"></rect></g></g><rect width="7155.4" height="60" x="120" y="220"></rect></g></g></g></svg></mjx-container></div><h3 id="sec-5" data-group="sec-5" data-priority="hot">§3.3 迭代法的收敛条件</h3>
 <p class="exam-keywords"><strong>题面常见：</strong>给 A 判 Jacobi／GS／SOR 收敛性，给 M 求谱半径。</p><p>判断收敛性，先检查系数矩阵 A 的性质；无法直接判断时，再求对应迭代矩阵 M。</p>
 <h4 id="sec-5-1" data-group="sec-5">一、判断系数矩阵 A 的性质</h4>
 <div class="study-grid"><div class="study-card"><strong>严格对角占优</strong><div class="formula"><math display="block"><mrow><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>aᵢᵢ</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext> &gt; Σⱼ≠ᵢ </mtext><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>aᵢⱼ</mtext><mo stretchy="true">|</mo></mrow></mrow></mrow></math></div><p>每一行的对角元绝对值，都大于同行其他元素绝对值之和。</p></div><div class="study-card"><strong>弱对角占优</strong><div class="formula"><math display="block"><mrow><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>aᵢᵢ</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext> ≥ Σⱼ≠ᵢ </mtext><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>aᵢⱼ</mtext><mo stretchy="true">|</mo></mrow></mrow></mrow></math></div><p>每行都不小于，至少一行严格大于；再检查不可约。</p></div></div>
@@ -232,6 +232,6 @@
   </nav>
 </main>
 <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
-<script src="assets/js/site.js" defer></script>
-<script src="assets/js/labs.js" defer></script></body>
+<script src="assets/js/site.js?v=83755f036c" defer></script>
+<script src="assets/js/labs.js?v=419095eda8" defer></script></body>
 </html>
