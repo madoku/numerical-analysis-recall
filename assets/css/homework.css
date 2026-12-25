@@ -1,0 +1,85 @@
+/* Classroom homework: one calm page, answers hidden until requested. */
+.homework-shell { max-width: 940px; margin: 0 auto; padding: 26px 20px 72px; }
+.homework-hero { margin: 0 0 22px; padding: 26px 28px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; }
+.homework-kicker { margin: 0 0 7px; color: var(--accent-2); font-size: 12px; font-weight: 800; letter-spacing: .08em; }
+.homework-hero h1 { margin: 0 0 8px; color: var(--ink); font-size: clamp(25px, 3.4vw, 34px); font-weight: 850; line-height: 1.35; letter-spacing: -.025em; }
+.homework-intro { max-width: 740px; margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.85; }
+.homework-intro strong { color: var(--ink); }
+.hw-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 19px; padding-top: 16px; border-top: 1px solid var(--line); }
+.hw-summary-label { color: var(--ink-2); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.hw-summary-label strong { color: var(--accent-2); font-size: 19px; font-weight: 850; font-variant-numeric: tabular-nums; }
+.hw-progress { flex: 1 1 180px; height: 7px; overflow: hidden; background: var(--paper-2); border-radius: 99px; }
+.hw-progress span { display: block; width: 0; height: 100%; background: var(--accent); border-radius: inherit; transition: width .22s ease; }
+.hw-reset, .hw-reveal { min-height: 36px; padding: 8px 14px; color: var(--accent-2); background: var(--paper); border: 1px solid var(--line-2); border-radius: 9px; font: inherit; font-size: 13px; font-weight: 750; line-height: 1.4; cursor: pointer; }
+.hw-reset { min-height: 30px; padding: 5px 10px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.hw-reset:disabled { opacity: .4; cursor: default; }
+.hw-reveal:hover { background: var(--accent-soft); border-color: var(--accent); }
+.hw-reveal:focus-visible, .hw-reset:focus-visible, .hw-chapter-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hw-reveal[aria-expanded="true"] { color: var(--on-solid); background: var(--accent); border-color: var(--accent); }
+.hw-notice { margin: 13px 0 0; padding: 9px 12px; color: var(--ink-2); background: var(--paper-2); border-radius: 9px; font-size: 12.5px; line-height: 1.75; }
+.hw-chapter-nav { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 24px; }
+.hw-chapter-nav a { display: inline-flex; align-items: center; gap: 5px; min-height: 35px; padding: 6px 11px; color: var(--ink-2); background: var(--paper); border: 1px solid var(--line); border-radius: 9px; font-size: 12.5px; font-weight: 700; line-height: 1.4; text-decoration: none; }
+.hw-chapter-nav a:hover { color: var(--accent-2); border-color: var(--accent); background: var(--accent-soft); }
+.hw-chapter-nav b { color: var(--accent-2); font-weight: 850; }
+.hw-chapter { margin: 0 0 26px; padding: 0 0 28px; border-bottom: 1px solid var(--line); scroll-margin-top: 82px; }
+.hw-chapter:last-child { border-bottom: 0; }
+.hw-chapter-head { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 12px; margin: 0 0 5px; }
+.hw-chapter-head h2 { margin: 0; color: var(--ink); font-size: 23px; font-weight: 850; line-height: 1.45; letter-spacing: -.02em; }
+.hw-ch-num { display: inline-grid; place-items: center; min-width: 40px; height: 33px; padding: 0 7px; color: var(--accent-2); background: var(--accent-soft); border-radius: 9px; font-size: 12.5px; font-weight: 850; }
+.hw-ch-done { margin-left: auto; color: var(--muted); font-size: 12.5px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hw-chapter-source { margin: 0 0 19px 52px; color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+.hw-group-title { display: flex; align-items: center; gap: 8px; margin: 23px 0 11px; color: var(--accent-2); font-size: 14px; font-weight: 800; line-height: 1.6; }
+.hw-group-title::before { content: ""; display: block; width: 3px; height: 15px; background: var(--accent); border-radius: 2px; }
+.hw-card { margin: 0 0 13px; padding: 16px 20px 15px; background: var(--paper); border: 1px solid var(--line); border-radius: 15px; scroll-margin-top: 78px; }
+.hw-card.is-done { border-color: var(--accent); }
+.hw-card-head { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 10px; margin: 0 0 7px; }
+.hw-num { color: var(--ink); font-size: 15px; font-weight: 850; line-height: 1.5; }
+.hw-source { padding: 2px 8px; color: var(--accent-2); background: var(--accent-soft); border-radius: 99px; font-size: 11px; font-weight: 700; line-height: 1.7; }
+.hw-check { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 650; white-space: nowrap; cursor: pointer; }
+.hw-check input { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+.hw-check-box { display: inline-grid; place-items: center; width: 18px; height: 18px; color: transparent; background: var(--paper); border: 1.5px solid var(--line-2); border-radius: 6px; font-size: 12px; font-weight: 850; line-height: 1; }
+.hw-check input:checked + .hw-check-box { color: var(--on-solid); background: var(--accent); border-color: var(--accent); }
+.hw-check input:checked + .hw-check-box::after { content: "✓"; }
+.hw-check input:focus-visible + .hw-check-box { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hw-question { color: var(--ink); font-size: 15px; line-height: 1.95; overflow-wrap: anywhere; }
+.hw-question > :first-child { margin-top: 0; }
+.hw-question > :last-child { margin-bottom: 0; }
+.hw-question p { margin: 7px 0; }
+.hw-question ol, .hw-question ul { margin: 6px 0; padding-left: 1.75em; }
+.hw-question li { margin: 3px 0; }
+.hw-question table, .hw-answer table { width: auto; max-width: 100%; margin: 10px 0; border-collapse: collapse; border-spacing: 0; color: var(--ink); font-size: .93em; line-height: 1.55; }
+.hw-table-scroll { max-width: 100%; margin: 9px 0; overflow-x: auto; }
+.hw-table-scroll table { display: table; width: auto; min-width: 60%; margin: 0 auto; }
+.hw-question th, .hw-question td, .hw-answer th, .hw-answer td { padding: 4px 11px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.hw-question thead th, .hw-answer thead th { color: var(--accent-2); font-weight: 750; }
+.hw-reveal { display: block; margin-top: 11px; }
+.hw-answer { margin-top: 12px; padding: 13px 16px 12px; color: var(--ink); background: var(--accent-tint); border-left: 3px solid var(--accent); border-radius: 3px 11px 11px 3px; font-size: 14.5px; line-height: 1.95; overflow-wrap: anywhere; }
+.hw-answer[hidden] { display: none; }
+.hw-answer-label { margin-bottom: 5px; color: var(--accent-2); font-size: 12px; font-weight: 850; letter-spacing: .05em; }
+.hw-answer > :first-child { margin-top: 0; }
+.hw-answer > :last-child { margin-bottom: 0; }
+.hw-answer p { margin: 7px 0; }
+.hw-answer ol, .hw-answer ul { margin: 6px 0; padding-left: 1.8em; }
+.hw-answer li { margin: 4px 0; }
+.hw-answer strong { color: var(--ink); font-weight: 800; }
+.hw-answer code { padding: .1em .35em; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; }
+.hw-answer pre { margin: 10px 0; padding: 11px 13px; overflow-x: auto; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 9px; font-size: 12.5px; line-height: 1.65; white-space: pre; tab-size: 2; }
+.hw-answer pre code { padding: 0; background: transparent; border: 0; font-size: inherit; }
+.homework-foot { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.8; text-align: center; }
+.hw-chapter-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 18px; padding: 10px 14px; color: var(--ink-2); background: var(--paper); border: 1px solid var(--line); border-radius: 11px; font-size: 13px; font-weight: 700; line-height: 1.7; text-decoration: none; }
+.hw-chapter-link span:last-child { color: var(--accent); white-space: nowrap; font-weight: 800; }
+.hw-chapter-link:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-2); }
+@media (max-width: 680px) {
+  .homework-shell { padding: 15px 11px 58px; }
+  .homework-hero { padding: 19px 16px 16px; border-radius: 16px; }
+  .homework-hero h1 { font-size: 25px; }
+  .homework-intro { font-size: 13.5px; }
+  .hw-chapter-head h2 { font-size: 20px; }
+  .hw-chapter-source { margin-left: 0; }
+  .hw-card { padding: 13px 13px 12px; border-radius: 13px; }
+  .hw-question { font-size: 14.5px; }
+  .hw-answer { padding: 11px 11px 10px; font-size: 14px; }
+  .hw-reveal { width: 100%; }
+  .hw-reset { min-height: 36px; }
+  .hw-chapter-link { padding: 9px 11px; font-size: 12.5px; }
+}

@@ -950,3 +950,9 @@ mjx-container.MathJax > svg { display: inline; max-width: 100%; height: auto; ov
   mjx-container.MathJax[display="true"] { text-align: left; }
   mjx-container.MathJax[display="true"] > svg { max-width: none; }
 }
+
+/* Link from each chapter to its classroom homework set. */
+.hw-chapter-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 18px; padding: 10px 14px; color: var(--ink-2); background: var(--paper); border: 1px solid var(--line); border-radius: 11px; font-size: 13px; font-weight: 700; line-height: 1.7; text-decoration: none; }
+.hw-chapter-link span:last-child { color: var(--accent); white-space: nowrap; font-weight: 800; }
+.hw-chapter-link:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-2); }
+@media (max-width: 680px) { .hw-chapter-link { padding: 9px 11px; font-size: 12.5px; } }
