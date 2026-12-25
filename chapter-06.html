@@ -388,36 +388,37 @@
 <p>已知数据：</p>
 <table><tr><th>xᵢ</th><td>−1</td><td>0</td><td>1</td></tr><tr><th>yᵢ</th><td>3.1</td><td>0.9</td><td>2.9</td></tr></table>
 <p>求形如 y=ax²+b 的最小二乘拟合函数。</p></div><div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div><div class="exam-answer" hidden>
-<p><strong>① 选基函数：</strong>φ₀(x)=1，φ₁(x)=x²。设 φ(x)=b+ax²。</p>
-<p><strong>② 建立正则方程组：</strong></p>
+<p><strong>解：</strong>按题设形式 y=ax²+b，取基函数 φ₀(x)=1、φ₁(x)=x²，并设拟合函数 φ(x)=b+ax²，待定系数按 [b,a] 排列。</p>
+<p><strong>建立正则方程组。</strong>最小二乘准则为 min F(b,a)=Σ_{i=1}^{3}[yᵢ−(b+axᵢ²)]²。分别对 b、a 求偏导并令其为 0，得正则方程组：</p>
 <div class="formula"><math display="block"><mrow><mo>[</mo><mtable><mtr><mtd><mi>n</mi></mtd><mtd><mo>∑</mo><msup><mi>x</mi><mn>2</mn></msup></mtd></mtr><mtr><mtd><mo>∑</mo><msup><mi>x</mi><mn>2</mn></msup></mtd><mtd><mo>∑</mo><msup><mi>x</mi><mn>4</mn></msup></mtd></mtr></mtable><mo>]</mo><mo>[</mo><mtable><mtr><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>a</mi></mtd></mtr></mtable><mo>]</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mo>∑</mo><mi>y</mi></mtd></mtr><mtr><mtd><mo>∑</mo><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi></mtd></mtr></mtable><mo>]</mo></mrow></math></div>
-<p><strong>③ 计算统计量：</strong></p>
+<p><strong>第一步：列统计量。</strong>由数据点 (−1,3.1)、(0,0.9)、(1,2.9)，逐项计算并求和：</p>
 <table><tr><th>统计量</th><th>计算</th><th>结果</th></tr>
 <tr><td>n</td><td>数据点个数</td><td>3</td></tr>
 <tr><td>∑xᵢ²</td><td>1+0+1</td><td>2</td></tr>
 <tr><td>∑xᵢ⁴</td><td>1+0+1</td><td>2</td></tr>
 <tr><td>∑yᵢ</td><td>3.1+0.9+2.9</td><td>6.9</td></tr>
 <tr><td>∑xᵢ²yᵢ</td><td>3.1+0+2.9</td><td>6</td></tr></table>
-<p><strong>④ 代入并求解：</strong></p>
+<p><strong>第二步：代入法方程。</strong>把 n=3、Σxᵢ²=2、Σxᵢ⁴=2、Σyᵢ=6.9、Σxᵢ²yᵢ=6 代入，得到</p>
 <div class="formula"><math display="block"><mrow><mo>{</mo><mtable><mtr><mtd><mn>3</mn><mi>b</mi><mo>+</mo><mn>2</mn><mi>a</mi><mo>=</mo><mn>6.9</mn></mtd></mtr><mtr><mtd><mn>2</mn><mi>b</mi><mo>+</mo><mn>2</mn><mi>a</mi><mo>=</mo><mn>6</mn></mtd></mtr></mtable></mrow></math></div>
-<p>解得 b=0.9，a=2.1。</p>
+<p><strong>第三步：回代求解。</strong>两式相减得 b=0.9；代回第二式得 2a=6−2×0.9=4.2，故 a=2.1。</p>
 <div class="formula"><math display="block"><mrow><mi>y</mi><mo>=</mo><mn>2.1</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>0.9</mn></mrow></math></div>
-<p class="tip">记忆：看清题目缺少哪一项。y=ax²+b 只选 1、x² 两个基函数，因此只需求两个系数，不能照搬完整的 a₀+a₁x+a₂x² 三元方程组。</p></div></section>
+</div></section>
 <section class="exam-card"><div class="exam-card-head"><span class="exam-badge">真题</span><h4 id="sec-10-2" data-group="sec-10" class="exam-source">2022秋第五题（10分）：利用正交条件求参数</h4></div><div class="exam-question">
 <p>已知 g(x)=x²+ax+b，且对任意常数 c₀、c₁ 都有：</p>
 <div class="formula"><math display="block"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>(</mo><msub><mi>c</mi><mn>0</mn></msub><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math></div></div><div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div><div class="exam-answer" hidden>
-<p><strong>① 展开：</strong></p>
+<p><strong>解：</strong>第一步：展开积分条件。</p>
 <div class="formula"><math display="block"><mrow><msub><mi>c</mi><mn>0</mn></msub><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>x</mi><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math></div>
-<p>因为 c₀、c₁ 任意，所以两个积分分别为 0：</p>
+<p>由于 c₀、c₁ 可任意取值，分别取 (c₀,c₁)=(1,0)、(0,1)，可知两个积分分别为 0，即 g 与 1、x 都正交：</p>
 <div class="formula"><math display="block"><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>x</mi><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math></div>
-<p><strong>② 代入 g(x)=x²+ax+b，计算积分：</strong></p>
+<p><strong>第二步：代入 g(x)=x²+ax+b 逐项积分。</strong>由 ∫₀¹xᵏdx=1/(k+1)，得 ∫₀¹g(x)dx=1/3+a/2+b，∫₀¹x g(x)dx=1/4+a/3+b/2。分别令其为 0：</p>
 <div class="formula"><math display="block"><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>+</mo><mfrac><mi>a</mi><mn>2</mn></mfrac><mo>+</mo><mi>b</mi><mo>=</mo><mn>0</mn></mrow></math></div>
 <div class="formula"><math display="block"><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mi>a</mi><mn>3</mn></mfrac><mo>+</mo><mfrac><mi>b</mi><mn>2</mn></mfrac><mo>=</mo><mn>0</mn></mrow></math></div>
-<p><strong>③ 解二元一次方程组：</strong></p>
+<p><strong>第三步：解方程组并回代。</strong>第一式乘 6 得 2+3a+6b=0；第二式乘 12 得 3+4a+6b=0。两式相减得 1+a=0，所以 a=−1；代回第一式得 2−3+6b=0，即 b=1/6。</p>
 <div class="formula"><math display="block"><mrow><mi>a</mi><mo>=</mo><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><mi>b</mi><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac></mrow></math></div>
-<p class="tip">记忆：题目说“对任意 c₀、c₁ 成立”，就分别令 c₀、c₁ 的系数为 0；本质是 g(x) 与 1、x 都正交。</p></div></section>
+</div></section>
 
-    <section class="exam-card"><div class="exam-card-head"><span class="exam-badge">真题</span><h4 id="sec-10-3" data-group="sec-10" class="exam-source">2024秋第六题：饱和式 y=x/(ax+b) 的拟合</h4></div><div class="exam-question"><p>已知一组数据：</p><table><tr><th>x</th><td>1</td><td>1/2</td><td>1/3</td><td>1/4</td></tr><tr><th>y</th><td>1/4</td><td>1/10</td><td>1/18</td><td>1/26</td></tr></table><p>求形如 y=x/(ax+b) 的拟合函数。</p></div><div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div><div class="exam-answer" hidden><p><strong>① 线性化。</strong>注意这里是 y=x/(ax+b)，不是 y=1/(ax+b)。取倒数得 1/y=a+b/x；令 X=1/x，Y=1/y，化为关于 X 的一次拟合：</p><div class="formula"><math display="block"><mrow><mi>Y</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>X</mi><mo>,</mo><mspace width="1em"></mspace><mi>X</mi><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>Y</mi><mo>=</mo><mfrac><mn>1</mn><mi>y</mi></mfrac></mrow></math></div><p><strong>② 变换数据。</strong>原数据变为 X=1,2,3,4；Y=4,10,18,26。</p><table><tr><th>X</th><td>1</td><td>2</td><td>3</td><td>4</td><td>求和</td></tr><tr><th>Y</th><td>4</td><td>10</td><td>18</td><td>26</td><td>58</td></tr><tr><th>X²</th><td>1</td><td>4</td><td>9</td><td>16</td><td>30</td></tr><tr><th>XY</th><td>4</td><td>20</td><td>54</td><td>104</td><td>182</td></tr></table><p><strong>③ 列关于 a、b 的正则方程组。</strong>n=4，ΣX=10，ΣY=58，ΣX²=30，ΣXY=182：</p><div class="formula"><math display="block"><mrow><mo>{</mo><mtable><mtr><mtd><mn>4</mn><mi>a</mi><mo>+</mo><mn>10</mn><mi>b</mi><mo>=</mo><mn>58</mn></mtd></mtr><mtr><mtd><mn>10</mn><mi>a</mi><mo>+</mo><mn>30</mn><mi>b</mi><mo>=</mo><mn>182</mn></mtd></mtr></mtable></mrow></math></div><p><strong>④ 求解并还原。</strong>解得 a=−4，b=7.4。原式为 y=x/(ax+b)，所以：</p><div class="formula"><math display="block"><mrow><mi>y</mi><mo>=</mo><mfrac><mi>x</mi><mrow><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>7.4</mn></mrow></mfrac></mrow></math></div><p class="tip">易错：本题的斜率是 b、截距是 a；若误当成 y=1/(ax+b)，就会把 1/y 对 x 回归，得到另一道题。</p></div></section></article>
+    <section class="exam-card"><div class="exam-card-head"><span class="exam-badge">真题</span><h4 id="sec-10-3" data-group="sec-10" class="exam-source">2024秋第六题：饱和式 y=x/(ax+b) 的拟合</h4></div><div class="exam-question"><p>已知一组数据：</p><table><tr><th>x</th><td>1</td><td>1/2</td><td>1/3</td><td>1/4</td></tr><tr><th>y</th><td>1/4</td><td>1/10</td><td>1/18</td><td>1/26</td></tr></table><p>求形如 y=x/(ax+b) 的拟合函数。</p></div><div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div><div class="exam-answer" hidden><p><strong>解：</strong>这是饱和式 y=x/(ax+b)，不是 y=1/(ax+b)。两边取倒数得 1/y=a+b/x；令 X=1/x，Y=1/y，则化为关于 X 的一次拟合：</p><div class="formula"><math display="block"><mrow><mi>Y</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>X</mi><mo>,</mo><mspace width="1em"></mspace><mi>X</mi><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>Y</mi><mo>=</mo><mfrac><mn>1</mn><mi>y</mi></mfrac></mrow></math></div><p><strong>第一步：变换数据。</strong>由 xᵢ=1,1/2,1/3,1/4 得 Xᵢ=1/xᵢ=1,2,3,4；由 yᵢ=1/4,1/10,1/18,1/26 得 Yᵢ=1/yᵢ=4,10,18,26。逐项计算并求和：</p><table><tr><th>X</th><td>1</td><td>2</td><td>3</td><td>4</td><td>求和</td></tr><tr><th>Y</th><td>4</td><td>10</td><td>18</td><td>26</td><td>58</td></tr><tr><th>X²</th><td>1</td><td>4</td><td>9</td><td>16</td><td>30</td></tr><tr><th>XY</th><td>4</td><td>20</td><td>54</td><td>104</td><td>182</td></tr></table><p><strong>第二步：列正则方程组。</strong>拟合函数为 Y=a+bX，待定系数为 a、b。由 n=4、ΣX=10、ΣY=58、ΣX²=30、ΣXY=182，正则方程组的系数矩阵为 [[4,10],[10,30]]、右端为 [58,182]ᵀ，即：</p><div class="formula"><math display="block"><mrow><mo>{</mo><mtable><mtr><mtd><mn>4</mn><mi>a</mi><mo>+</mo><mn>10</mn><mi>b</mi><mo>=</mo><mn>58</mn></mtd></mtr><mtr><mtd><mn>10</mn><mi>a</mi><mo>+</mo><mn>30</mn><mi>b</mi><mo>=</mo><mn>182</mn></mtd></mtr></mtable></mrow></math></div><p><strong>第三步：回代求解。</strong>第一式乘 2.5 得 10a+25b=145；与第二式 10a+30b=182 相减得 5b=37，故 b=7.4。代回第一式得 4a+74=58，所以 a=−4。</p>
+<p><strong>第四步：还原原函数。</strong>a、b 正是题设 y=x/(ax+b) 的系数，代回得：</p><div class="formula"><math display="block"><mrow><mi>y</mi><mo>=</mo><mfrac><mi>x</mi><mrow><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>7.4</mn></mrow></mfrac></mrow></math></div></div></section></article>
   </div>
   <nav class="chapter-pager" aria-label="章节切换">
     <a class="pager-link prev" href="chapter-05.html"><span class="pager-label">← 上一章</span><span class="pager-title">第五章 插值法</span></a>

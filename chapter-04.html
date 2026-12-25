@@ -91,7 +91,7 @@
 <h4 id="sec-1-1" data-group="sec-1">基本概念</h4>
 <div class="study-grid">
 <div class="study-card"><strong>特征值与特征向量</strong><div class="formula"><math display="block"><mrow><mi>A</mi><mi>u</mi><mo>=</mo><mi>λ</mi><mi>u</mi></mrow></math></div><p>矩阵 A 乘以非零向量 u，结果等于 λ 倍的 u：</p><p>λ 是特征值，u 是对应的特征向量。</p></div>
-<div class="study-card"><strong>主特征值</strong><div class="formula"><math display="block"><mrow><mo>|</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>|</mo><mo>=</mo><msub><mi>max</mi><mi>i</mi></msub><mo>|</mo><msub><mi>λ</mi><mi>i</mi></msub><mo>|</mo></mrow></math></div><p>按模最大的特征值。</p><p>例如：5、−3、1 中，主特征值是 5。</p></div>
+<div class="study-card"><strong>主特征值</strong><div class="formula"><math display="block"><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><msub><mi>λ</mi><mn>1</mn></msub><mo stretchy="true">|</mo></mrow><mo>=</mo><msub><mi>max</mi><mi>i</mi></msub><mrow data-bar-group="true"><mo stretchy="true">|</mo><msub><mi>λ</mi><mi>i</mi></msub><mo stretchy="true">|</mo></mrow></mrow></math></div><p>按模最大的特征值。</p><p>例如：5、−3、1 中，主特征值是 5。</p></div>
 <div class="study-card"><strong>幂法的目标</strong><p>反复进行矩阵乘法与标准化，逐步逼近：</p><div class="formula"><math display="block"><mtext>主特征值 + 对应特征向量</mtext></math></div></div>
 </div>
 <p class="tip">符号说明：推导与例题用 v、u；标准化算法用 x、y。</p>
@@ -101,7 +101,7 @@
 <p><strong>② 矩阵乘法</strong></p>
 <div class="formula"><math display="block"><mrow><msub><mi>v</mi><mi>k</mi></msub><mo>=</mo><mi>A</mi><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math></div>
 <p><strong>③ 取最大绝对分量</strong></p>
-<div class="formula"><math display="block"><mrow><mo>|</mo><msub><mi>v</mi><mrow><mi>k</mi><mo>,</mo><mi>r</mi></mrow></msub><mo>|</mo><mo>=</mo><msub><mi>max</mi><mi>i</mi></msub><mo>|</mo><msub><mi>v</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>|</mo></mrow></math></div>
+<div class="formula"><math display="block"><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><msub><mi>v</mi><mrow><mi>k</mi><mo>,</mo><mi>r</mi></mrow></msub><mo stretchy="true">|</mo></mrow><mo>=</mo><msub><mi>max</mi><mi>i</mi></msub><mrow data-bar-group="true"><mo stretchy="true">|</mo><msub><mi>v</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo stretchy="true">|</mo></mrow></mrow></math></div>
 <div class="formula"><math display="block"><mrow><msub><mi>μ</mi><mi>k</mi></msub><mo>=</mo><msub><mi>v</mi><mrow><mi>k</mi><mo>,</mo><mi>r</mi></mrow></msub></mrow></math></div>
 <p>μₖ 保留该最大模分量的正负号，不能只取绝对值；否则可能把负主特征值误写成正数。</p>
 <p><strong>④ 标准化</strong></p>
@@ -109,7 +109,7 @@
 <p><strong>⑤ 得到特征值近似</strong></p>
 <div class="formula"><math display="block"><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>≈</mo><msub><mi>μ</mi><mi>k</mi></msub></mrow></math></div>
 <p><strong>⑥ 检查停止条件</strong></p>
-<div class="formula"><math display="block"><mrow><mo>|</mo><msub><mi>μ</mi><mi>k</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>|</mo><mo>&lt;</mo><mi>ε</mi></mrow></math></div>
+<div class="formula"><math display="block"><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><msub><mi>μ</mi><mi>k</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true">|</mo></mrow><mo>&lt;</mo><mi>ε</mi></mrow></math></div>
 <p class="tip">未达到精度：令 k 增加1，继续从②开始；达到精度：停止。</p>
 </div>
 <div class="study-card"><strong>易错：未归一化近似向量的一步估计</strong>
@@ -145,7 +145,7 @@
 <li>初始向量在主特征向量方向上的分量不为零。</li>
 </ul>
 <p><strong>2. 收敛速度（记公式）</strong></p>
-<div class="formula"><math display="block"><mrow><mo>|</mo><mfrac><msub><mi>λ</mi><mn>2</mn></msub><msub><mi>λ</mi><mn>1</mn></msub></mfrac><mo>|</mo></mrow></math></div>
+<div class="formula"><math display="block"><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mfrac><msub><mi>λ</mi><mn>2</mn></msub><msub><mi>λ</mi><mn>1</mn></msub></mfrac><mo stretchy="true">|</mo></mrow></mrow></math></div>
 <p>越接近 1，收敛越慢；越接近 0，收敛越快。</p>
 <p><strong>3. 初始向量</strong></p>
 <p>如果初始向量恰好是非主特征值对应的特征向量，就无法得到主特征值。</p>
@@ -186,7 +186,7 @@
 <ol start="4"><li>再解上三角方程组：</li></ol>
 <div class="formula"><math display="block"><mrow><mi>U</mi><msup><mi>x</mi><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>=</mo><mi>z</mi></mrow></math></div>
 <ol start="5"><li>取最大绝对分量并标准化：</li></ol>
-<div class="formula"><math display="block"><mrow><mo>|</mo><msub><mi>x</mi><mrow><mi>r</mi></mrow></msub><mo>⁽ᵏ⁺¹⁾</mo><mo>|</mo><mo>=</mo><msub><mi>max</mi><mi>i</mi></msub><mo>|</mo><msub><mi>x</mi><mi>i</mi></msub><mo>⁽ᵏ⁺¹⁾</mo><mo>|</mo></mrow></math></div>
+<div class="formula"><math display="block"><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><msub><mi>x</mi><mrow><mi>r</mi></mrow></msub><mo>⁽ᵏ⁺¹⁾</mo><mo stretchy="true">|</mo></mrow><mo>=</mo><msub><mi>max</mi><mi>i</mi></msub><mrow data-bar-group="true"><mo stretchy="true">|</mo><msub><mi>x</mi><mi>i</mi></msub><mo>⁽ᵏ⁺¹⁾</mo><mo stretchy="true">|</mo></mrow></mrow></math></div>
 <div class="formula"><math display="block"><mrow><msub><mi>μ</mi><mi>k</mi></msub><mo>=</mo><msub><mi>x</mi><mi>r</mi></msub><mo>⁽ᵏ⁺¹⁾</mo></mrow></math></div>
 <p>μₖ 取最大模分量的带符号原值，标准化和特征值近似都要保留这个符号。</p>
 <div class="formula"><math display="block"><mrow><msup><mi>y</mi><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>=</mo><mfrac><msup><mi>x</mi><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><msub><mi>μ</mi><mi>k</mi></msub></mfrac></mrow></math></div>

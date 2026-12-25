@@ -90,10 +90,10 @@
 </details><p class="muted">第一章主线：先认识误差、衡量误差，再掌握减少计算误差的原则。</p>
 <h3 id="sec-1" data-group="sec-1" data-priority="hot">1. 绝对误差与相对误差</h3><p>设 <i>x*</i> 为准确值，<i>x</i> 为近似值。</p>
 <p>误差：</p><div class="formula"><math display="block"><mi>e</mi><mo>=</mo><msup><mi>x</mi><mo>*</mo></msup><mo>−</mo><mi>x</mi></math></div>
-<p>绝对误差限：</p><div class="formula"><math display="block"><mo>|</mo><msup><mi>x</mi><mo>*</mo></msup><mo>−</mo><mi>x</mi><mo>|</mo><mo>≤</mo><mi>ε</mi></math></div>
-<p>相对误差及相对误差限的常用估计：</p><div class="formula"><math display="block"><msub><mi>e</mi><mi>r</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mo>*</mo></msup><mo>−</mo><mi>x</mi></mrow><msup><mi>x</mi><mo>*</mo></msup></mfrac><mo>，</mo><msub><mi>ε</mi><mi>r</mi></msub><mo>≈</mo><mfrac><mi>ε</mi><mrow><mo>|</mo><mi>x</mi><mo>|</mo></mrow></mfrac></math></div>
+<p>绝对误差限：</p><div class="formula"><math display="block"><mrow data-bar-group="true"><mo stretchy="true">|</mo><msup><mi>x</mi><mo>*</mo></msup><mo>−</mo><mi>x</mi><mo stretchy="true">|</mo></mrow><mo>≤</mo><mi>ε</mi></math></div>
+<p>相对误差及相对误差限的常用估计：</p><div class="formula"><math display="block"><msub><mi>e</mi><mi>r</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mo>*</mo></msup><mo>−</mo><mi>x</mi></mrow><msup><mi>x</mi><mo>*</mo></msup></mfrac><mo>，</mo><msub><mi>ε</mi><mi>r</mi></msub><mo>≈</mo><mfrac><mi>ε</mi><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mi>x</mi><mo stretchy="true">|</mo></mrow></mrow></mfrac></math></div>
 <h3 id="sec-2" data-group="sec-2" data-priority="hot">2. 有效数字</h3><p>标准形式（首位数字不为零）：</p><div class="formula"><math display="block"><mi>x</mi><mo>=</mo><mo>±</mo><mn>0.</mn><msub><mi>a</mi><mn>1</mn></msub><msub><mi>a</mi><mn>2</mn></msub><mo>⋯</mo><msub><mi>a</mi><mi>n</mi></msub><mo>×</mo><msup><mn>10</mn><mi>m</mi></msup></math></div>
-<p>至少具有 n 位有效数字的条件：</p><div class="formula"><math display="block"><mo>|</mo><msup><mi>x</mi><mo>*</mo></msup><mo>−</mo><mi>x</mi><mo>|</mo><mo>≤</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><msup><mn>10</mn><mrow><mi>m</mi><mo>−</mo><mi>n</mi></mrow></msup></math></div>
+<p>至少具有 n 位有效数字的条件：</p><div class="formula"><math display="block"><mrow data-bar-group="true"><mo stretchy="true">|</mo><msup><mi>x</mi><mo>*</mo></msup><mo>−</mo><mi>x</mi><mo stretchy="true">|</mo></mrow><mo>≤</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><msup><mn>10</mn><mrow><mi>m</mi><mo>−</mo><mi>n</mi></mrow></msup></math></div>
 <p class="tip">记忆方法：最后一位有效数字的半个单位。</p><p>从第一个非零数字开始数，找到第 n 位，取该数位单位的一半。标准形式中第 n 位的单位为 10<sup>−n</sup>，乘上 10<sup>m</sup> 后得到 10<sup>m−n</sup>。</p>
 <div class="lab-slot" data-lab="sig-digits"></div>
 <p><strong>相对误差限与有效数字：</strong>设近似数已写成上面的标准形式，a₁ 是首位有效数字。</p>
@@ -104,11 +104,11 @@
 <p>则近似数至少有 n 位有效数字。</p>
 <h3 id="sec-3" data-group="sec-3" data-priority="hot">3. 误差传播</h3><p>一元函数：</p><div class="formula"><math display="block"><mi>Δ</mi><mi>f</mi><mo>≈</mo><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mi>Δ</mi><mi>x</mi></math></div>
 <p>多元函数：</p><div class="formula"><math display="block"><mi>Δ</mi><mi>f</mi><mo>≈</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mrow><mo>∂</mo><mi>f</mi></mrow><mrow><mo>∂</mo><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mi>Δ</mi><msub><mi>x</mi><mi>i</mi></msub></math></div>
-<p>一阶误差限估计：</p><div class="formula"><math display="block"><msub><mi>ε</mi><mi>f</mi></msub><mo>≈</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo>|</mo><mfrac><mrow><mo>∂</mo><mi>f</mi></mrow><mrow><mo>∂</mo><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mo>|</mo><msub><mi>ε</mi><mi>i</mi></msub></math></div>
+<p>一阶误差限估计：</p><div class="formula"><math display="block"><msub><mi>ε</mi><mi>f</mi></msub><mo>≈</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow data-bar-group="true"><mo stretchy="true">|</mo><mfrac><mrow><mo>∂</mo><mi>f</mi></mrow><mrow><mo>∂</mo><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mo stretchy="true">|</mo></mrow><msub><mi>ε</mi><mi>i</mi></msub></math></div>
 <p class="tip">记忆方法：各偏导数的绝对值乘对应误差限，再相加。</p>
 <p><strong>四则运算与幂的误差传播（一阶近似）：</strong></p>
 <div class="formula"><math display="block"><mtext>e(x₁±x₂)=e(x₁)±e(x₂)，　ε(x₁±x₂)≤ε₁+ε₂</mtext></math></div>
-<div class="formula"><math display="block"><mtext>e(x₁x₂)≈x₂e(x₁)+x₁e(x₂)，　ε(x₁x₂)≈|x₂|ε₁+|x₁|ε₂</mtext></math></div>
+<div class="formula"><math display="block"><mrow><mtext>e(x₁x₂)≈x₂e(x₁)+x₁e(x₂)，　ε(x₁x₂)≈</mtext><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>x₂</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext>ε₁+</mtext><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>x₁</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext>ε₂</mtext></mrow></math></div>
 <div class="formula"><math display="block"><mtext>eᵣ(x₁x₂)≈eᵣ(x₁)+eᵣ(x₂)，　eᵣ(x₁/x₂)≈eᵣ(x₁)−eᵣ(x₂)，　eᵣ(xⁿ)≈n eᵣ(x)</mtext></math></div>
 <p>乘积、商的相对误差限均不超过各自相对误差限之和。</p>
 <h3 id="sec-4" data-group="sec-4">4. 数值计算原则</h3><p>数值计算时注意控制误差、减少不必要的运算。</p>

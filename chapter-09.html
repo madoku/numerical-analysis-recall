@@ -38,7 +38,7 @@
       </label>
     </div>
     <p class="chapter-lead">给定初值和步长向前推进：Euler 用当前斜率走一步，改进 Euler 先预测一次再校正。</p>
-    <div class="chapter-meta-row"><span class="fact-chip">5 个小节</span><span class="fact-chip">42 个公式</span></div>
+    <div class="chapter-meta-row"><span class="fact-chip">5 个小节</span><span class="fact-chip">110 个公式</span></div>
     <p class="study-hint">整章可随时翻阅。用目录跳转，想自测时点“遮住公式”；记住哪节就勾哪节。</p>
   </header>
   <div class="chapter-layout">
@@ -74,13 +74,32 @@
 </div>
 <div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div>
 <div class="exam-answer" hidden>
-<p>记 U=(x,y)ᵀ，F(t,U)=(y,−x+2y+t²)ᵀ，则 U₀=(6,4)ᵀ，t₀=0，h=0.1。</p>
-<p><strong>Euler 法：</strong></p>
-<div class="formula"><math display="block"><mtext>K₁=F(0,(6,4))=(4,−6+8+0)=(4,2)</mtext></math></div><div class="formula"><math display="block"><mtext>U₁=U₀+hK₁=(6,4)+0.1(4,2)=(6.4,4.2)</mtext></math></div>
-<p>故 x₁≈6.4，y₁≈4.2。</p>
-<p><strong>改进 Euler 法：</strong>先算 K₁=(4,2)，预测 U₀+hK₁=(6.4,4.2)，再算</p>
-<div class="formula"><math display="block"><mtext>K₂=F(0.1,(6.4,4.2))=(4.2,−6.4+2×4.2+0.01)=(4.2,2.01)</mtext></math></div><div class="formula"><math display="block"><mtext>U₁=U₀+(h/2)(K₁+K₂)=(6,4)+0.05[(4,2)+(4.2,2.01)]=(6.41,4.2005)</mtext></math></div>
-<p>故 x₁≈6.41，y₁≈4.2005。</p>
+<p><strong>解：</strong>记 U(t)=(x(t),y(t))ᵀ，F(t,U)=(f₁,f₂)ᵀ=(y,−x+2y+t²)ᵀ，则方程组写成 U′=F(t,U)，初值 U(0)=(x(0),y(0))ᵀ=(6,4)ᵀ。取 t₀=0，h=0.1，t₁=0.1，下面逐分量计算。</p>
+<p><strong>（1）Euler 法。</strong>对向量形式的 Euler 公式 Uₙ₊₁=Uₙ+hF(tₙ,Uₙ)，写成分量即</p>
+<div class="formula"><math display="block"><mtext>xₙ₊₁=xₙ+h f₁(tₙ,xₙ,yₙ)=xₙ+h yₙ</mtext></math></div>
+<div class="formula"><math display="block"><mtext>yₙ₊₁=yₙ+h f₂(tₙ,xₙ,yₙ)=yₙ+h(−xₙ+2yₙ+tₙ²)</mtext></math></div>
+<p>在 t₀=0，x₀=6，y₀=4 处，先算右端的两个分量：</p>
+<div class="formula"><math display="block"><mtext>f₁(t₀,x₀,y₀)=y₀=4</mtext></math></div>
+<div class="formula"><math display="block"><mtext>f₂(t₀,x₀,y₀)=−x₀+2y₀+t₀²=−6+2×4+0²=−6+8+0=2</mtext></math></div>
+<p>代入 Euler 公式：</p>
+<div class="formula"><math display="block"><mtext>x₁=x₀+h f₁(t₀,x₀,y₀)=6+0.1×4=6+0.4=6.4</mtext></math></div>
+<div class="formula"><math display="block"><mtext>y₁=y₀+h f₂(t₀,x₀,y₀)=4+0.1×2=4+0.2=4.2</mtext></math></div>
+<p>所以 Euler 法求得 x(0.1)≈x₁=6.4，y(0.1)≈y₁=4.2。</p>
+<p><strong>（2）改进 Euler 法。</strong>向量形式的公式为：先预测 Uₚ=Uₙ+hF(tₙ,Uₙ)，再校正 U_q=Uₙ+hF(tₙ₊₁,Uₚ)，最后取平均 Uₙ₊₁=(Uₚ+U_q)/2。下面按 x、y 两个分量分别计算。</p>
+<p>先预测。由 F(t₀,U₀)=(4,2)，得</p>
+<div class="formula"><math display="block"><mtext>xₚ=x₀+h f₁(t₀,x₀,y₀)=6+0.1×4=6+0.4=6.4</mtext></math></div>
+<div class="formula"><math display="block"><mtext>yₚ=y₀+h f₂(t₀,x₀,y₀)=4+0.1×2=4+0.2=4.2</mtext></math></div>
+<p>再在预测点 (t₁,xₚ,yₚ)=(0.1,6.4,4.2) 处计算右端：</p>
+<div class="formula"><math display="block"><mtext>f₁(t₁,xₚ,yₚ)=yₚ=4.2</mtext></math></div>
+<div class="formula"><math display="block"><mtext>f₂(t₁,xₚ,yₚ)=−xₚ+2yₚ+t₁²=−6.4+2×4.2+0.1²=−6.4+8.4+0.01=2.01</mtext></math></div>
+<p>然后用 t₁ 处的右端值校正（校正从旧值 x₀=6，y₀=4 出发）：</p>
+<div class="formula"><math display="block"><mtext>x_q=x₀+h f₁(t₁,xₚ,yₚ)=6+0.1×4.2=6+0.42=6.42</mtext></math></div>
+<div class="formula"><math display="block"><mtext>y_q=y₀+h f₂(t₁,xₚ,yₚ)=4+0.1×2.01=4+0.201=4.201</mtext></math></div>
+<p>最后取预测值与校正值的平均：</p>
+<div class="formula"><math display="block"><mtext>x₁=(xₚ+x_q)/2=(6.4+6.42)/2=12.82/2=6.41</mtext></math></div>
+<div class="formula"><math display="block"><mtext>y₁=(yₚ+y_q)/2=(4.2+4.201)/2=8.401/2=4.2005</mtext></math></div>
+<p>所以改进 Euler 法求得 x(0.1)≈x₁=6.41，y(0.1)≈y₁=4.2005。</p>
+<p><strong>结论：</strong>在 t=0.1 处，Euler 法得 (x₁,y₁)≈(6.4,4.2)；改进 Euler 法得 (x₁,y₁)≈(6.41,4.2005)。</p>
 </div>
 </section><p class="tip">这里只把 Euler / 改进 Euler 用于方程组，不引入向后 Euler 等新格式。</p><h3 id="sec-4" data-group="sec-4" data-priority="hot">§9.1.5 误差估计</h3><p>局部截断误差：假设本步起点是准确值，只考虑一步产生的误差。整体误差：从初值逐步计算至当前节点的累计误差。</p><div class="formula"><math display="block"><mrow><mtext>Euler 局部截断误差 Rₙ₊₁=</mtext><mfrac><mtext>h²</mtext><mtext>2</mtext></mfrac><mtext> y″(ξ)</mtext></mrow></math></div><div class="tablewrap"><table><tr><th>方法</th><th>局部截断误差</th><th>整体误差</th><th>阶数</th></tr><tr><td>Euler</td><td>O(h²)</td><td>O(h)</td><td>1</td></tr><tr><td>改进 Euler</td><td>O(h³)</td><td>O(h²)</td><td>2</td></tr></table></div><h3 id="sec-5" data-group="sec-5">真题补充</h3><section class="exam-card">
 <div class="exam-card-head"><span class="exam-badge">真题</span><h4 id="sec-5-1" data-group="sec-5" class="exam-source">2025年6月第十题：Euler 法与改进 Euler 法（至 x=0.1）</h4></div>
@@ -90,14 +109,28 @@
 </div>
 <div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div>
 <div class="exam-answer" hidden>
-<p>Euler 法：yₙ₊₁=yₙ+h f(xₙ,yₙ)。</p>
-<p>改进 Euler 法：yₚ=yₙ+h f(xₙ,yₙ)，y_q=yₙ+h f(xₙ₊₁,yₚ)，yₙ₊₁=(yₚ+y_q)/2。</p>
-<p>本题 f(x,y)=y−2x/y，y₀=1，h=0.1，只算一步到 x=0.1。</p>
-<p><strong>Euler 法：</strong></p>
-<div class="formula"><math display="block"><mtext>y₁=1+(1/10)(1−0)=11/10</mtext></math></div>
-<p><strong>改进 Euler 法：</strong></p>
-<div class="formula"><math display="block"><mtext>yₚ=1+(1/10)(1−0)=11/10</mtext></math></div><div class="formula"><math display="block"><mtext>y_q=1+(1/10)[11/10−2(1/10)/(11/10)]=1+(1/10)(11/10−2/11)=1201/1100</mtext></math></div><div class="formula"><math display="block"><mtext>y₁=(yₚ+y_q)/2=(11/10+1201/1100)/2=2411/2200</mtext></math></div>
-<p>故 x=0.1 处，Euler 解为 11/10，改进 Euler 解为 2411/2200。</p>
+<p><strong>解：</strong>令 f(x,y)=y−2x/y。初值 x₀=0，y₀=1，步长 h=0.1=1/10，故 x₁=x₀+h=1/10，只需计算从 x₀ 到 x₁ 的一步。题目要求结果用分数表示，以下均用分数运算。</p>
+<p><strong>（1）Euler 法。</strong>求解公式为</p>
+<div class="formula"><math display="block"><mtext>yₙ₊₁=yₙ+h f(xₙ,yₙ)（n=0,1,…）</mtext></math></div>
+<p>先算起点处的右端：</p>
+<div class="formula"><math display="block"><mtext>f(x₀,y₀)=y₀−2x₀/y₀=1−2×0/1=1−0=1</mtext></math></div>
+<p>代入公式：</p>
+<div class="formula"><math display="block"><mtext>y₁=y₀+h f(x₀,y₀)=1+(1/10)×1=1+1/10=11/10</mtext></math></div>
+<p>所以 Euler 法在 x=0.1 处的近似值为 y₁=11/10。</p>
+<p><strong>（2）改进 Euler 法。</strong>求解公式为</p>
+<div class="formula"><math display="block"><mtext>yₚ=yₙ+h f(xₙ,yₙ)</mtext></math></div>
+<div class="formula"><math display="block"><mtext>y_q=yₙ+h f(xₙ₊₁,yₚ)</mtext></math></div>
+<div class="formula"><math display="block"><mtext>yₙ₊₁=(yₚ+y_q)/2（n=0,1,…）</mtext></math></div>
+<p>预测：</p>
+<div class="formula"><math display="block"><mtext>yₚ=y₀+h f(x₀,y₀)=1+(1/10)×1=11/10</mtext></math></div>
+<p>在 x₁=1/10、预测值 yₚ=11/10 处计算右端：</p>
+<div class="formula"><math display="block"><mtext>f(x₁,yₚ)=yₚ−2x₁/yₚ=11/10−2×(1/10)/(11/10)=11/10−2/11=(121−20)/110=101/110</mtext></math></div>
+<p>校正（从旧值 y₀=1 出发）：</p>
+<div class="formula"><math display="block"><mtext>y_q=y₀+h f(x₁,yₚ)=1+(1/10)×(101/110)=1+101/1100=1100/1100+101/1100=1201/1100</mtext></math></div>
+<p>取平均：</p>
+<div class="formula"><math display="block"><mtext>y₁=(yₚ+y_q)/2=(11/10+1201/1100)/2=(1210/1100+1201/1100)/2=(2411/1100)/2=2411/2200</mtext></math></div>
+<p>所以改进 Euler 法在 x=0.1 处的近似值为 y₁=2411/2200。</p>
+<p><strong>结论：</strong>在 x=0.1 处，Euler 法得 y₁=11/10，改进 Euler 法得 y₁=2411/2200。</p>
 </div>
 </section>
 <section class="exam-card">
@@ -108,12 +141,42 @@
 </div>
 <div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div>
 <div class="exam-answer" hidden>
-<p>仍取 f(x,y)=y−2x/y；Euler 法 yₙ₊₁=yₙ+h f(xₙ,yₙ)，改进 Euler 法同上一题的预测—校正式。</p>
-<p><strong>Euler 法：</strong></p>
-<div class="formula"><math display="block"><mtext>y₁=1+(1/10)(1−0)=11/10=1.1</mtext></math></div><div class="formula"><math display="block"><mtext>y₂=11/10+(1/10)(11/10−2/11)=1311/1100≈1.191818</mtext></math></div>
-<p><strong>改进 Euler 法：</strong></p>
-<div class="formula"><math display="block"><mtext>yₚ=11/10， y_q=1+(1/10)(11/10−2/11)=1201/1100， y₁=(11/10+1201/1100)/2=2411/2200≈1.095909</mtext></math></div><div class="formula"><math display="block"><mtext>yₚ≈1.187250， y_q≈1.180943， y₂≈1.184097</mtext></math></div>
-<p>故 x=0.2 处，Euler 解为 1311/1100≈1.191818，改进 Euler 解约为 1.184097。</p>
+<p><strong>解：</strong>令 f(x,y)=y−2x/y。初值 x₀=0，y₀=1，步长 h=0.1=1/10，节点为 x₁=0.1，x₂=0.2，共计算两步。下面分数为精确值，小数取六位。</p>
+<p><strong>（1）Euler 法。</strong>求解公式为</p>
+<div class="formula"><math display="block"><mtext>yₙ₊₁=yₙ+h f(xₙ,yₙ)（n=0,1）</mtext></math></div>
+<p>第一步（x₀=0，y₀=1）：</p>
+<div class="formula"><math display="block"><mtext>f(x₀,y₀)=y₀−2x₀/y₀=1−2×0/1=1</mtext></math></div>
+<div class="formula"><math display="block"><mtext>y₁=y₀+h f(x₀,y₀)=1+(1/10)×1=11/10=1.1</mtext></math></div>
+<p>第二步（x₁=1/10，y₁=11/10）：</p>
+<div class="formula"><math display="block"><mtext>f(x₁,y₁)=y₁−2x₁/y₁=11/10−2×(1/10)/(11/10)=11/10−2/11=101/110</mtext></math></div>
+<div class="formula"><math display="block"><mtext>y₂=y₁+h f(x₁,y₁)=11/10+(1/10)×(101/110)=1210/1100+101/1100=1311/1100≈1.191818</mtext></math></div>
+<p>所以 Euler 法在 x=0.1、0.2 处的近似值分别为 y₁=11/10=1.1、y₂=1311/1100≈1.191818。</p>
+<p><strong>（2）改进 Euler 法。</strong>求解公式为</p>
+<div class="formula"><math display="block"><mtext>yₚ=yₙ+h f(xₙ,yₙ)</mtext></math></div>
+<div class="formula"><math display="block"><mtext>y_q=yₙ+h f(xₙ₊₁,yₚ)</mtext></math></div>
+<div class="formula"><math display="block"><mtext>yₙ₊₁=(yₚ+y_q)/2（n=0,1）</mtext></math></div>
+<p><strong>第一步（x₀=0 到 x₁=0.1）。</strong></p>
+<p>预测：</p>
+<div class="formula"><math display="block"><mtext>yₚ=y₀+h f(x₀,y₀)=1+(1/10)×(1−2×0/1)=1+1/10=11/10</mtext></math></div>
+<p>在 x₁=1/10、预测值 yₚ=11/10 处计算右端：</p>
+<div class="formula"><math display="block"><mtext>f(x₁,yₚ)=yₚ−2x₁/yₚ=11/10−2×(1/10)/(11/10)=11/10−2/11=101/110</mtext></math></div>
+<p>校正（从旧值 y₀=1 出发）：</p>
+<div class="formula"><math display="block"><mtext>y_q=y₀+h f(x₁,yₚ)=1+(1/10)×(101/110)=1+101/1100=1201/1100</mtext></math></div>
+<p>取平均：</p>
+<div class="formula"><math display="block"><mtext>y₁=(yₚ+y_q)/2=(11/10+1201/1100)/2=(1210/1100+1201/1100)/2=(2411/1100)/2=2411/2200≈1.095909</mtext></math></div>
+<p>故 x=0.1 处改进 Euler 法的近似值为 y₁=2411/2200≈1.095909。</p>
+<p><strong>第二步（x₁=0.1 到 x₂=0.2，从 y₁=2411/2200 出发）。</strong>先算起点右端：</p>
+<div class="formula"><math display="block"><mtext>f(x₁,y₁)=y₁−2x₁/y₁=2411/2200−2×(1/10)/(2411/2200)=2411/2200−440/2411=4844921/5304200≈0.913412</mtext></math></div>
+<p>预测：</p>
+<div class="formula"><math display="block"><mtext>yₚ=y₁+h f(x₁,y₁)=2411/2200+(1/10)×(4844921/5304200)=5724921/4822000≈1.187250</mtext></math></div>
+<p>在 x₂=0.2、预测值 yₚ≈1.187250 处计算右端：</p>
+<div class="formula"><math display="block"><mtext>f(x₂,yₚ)=yₚ−2x₂/yₚ≈1.187250−0.4/1.187250≈1.187250−0.336913=0.850337</mtext></math></div>
+<p>校正（仍从旧值 y₁ 出发）：</p>
+<div class="formula"><math display="block"><mtext>y_q=y₁+h f(x₂,yₚ)≈1.095909+0.1×0.850337≈1.095909+0.085034=1.180943</mtext></math></div>
+<p>取平均：</p>
+<div class="formula"><math display="block"><mtext>y₂=(yₚ+y_q)/2≈(1.187250+1.180943)/2=2.368193/2=1.1840965≈1.184097</mtext></math></div>
+<p>故 x=0.2 处改进 Euler 法的近似值为 y₂≈1.184097。</p>
+<p><strong>结论：</strong>x=0.1 处，Euler 法得 y₁=11/10=1.1，改进 Euler 法得 y₁=2411/2200≈1.095909；x=0.2 处，Euler 法得 y₂=1311/1100≈1.191818，改进 Euler 法得 y₂≈1.184097。</p>
 </div>
 </section>
 <div class="lab-slot" data-lab="heun-2025"></div>
@@ -125,9 +188,44 @@
 </div>
 <div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div>
 <div class="exam-answer" hidden>
-<p>Euler 法：yₙ₊₁=yₙ+h f(xₙ,yₙ)；改进 Euler 法：yₚ=yₙ+h f(xₙ,yₙ)，y_q=yₙ+h f(xₙ₊₁,yₚ)，yₙ₊₁=(yₚ+y_q)/2。</p>
+<p><strong>解：</strong>令 f(x,y)=3y/(1+x)。初值 x₀=0，y₀=1.0000，步长 h=0.5，节点 x₁=0.5，x₂=1.0，共计算两步；按题目要求，计算过程保留四位小数。</p>
+<p><strong>（1）Euler 法。</strong>求解公式为</p>
+<div class="formula"><math display="block"><mtext>yₙ₊₁=yₙ+h f(xₙ,yₙ)（n=0,1）</mtext></math></div>
+<p>第一步（x₀=0，y₀=1.0000）：</p>
+<div class="formula"><math display="block"><mtext>f(x₀,y₀)=3y₀/(1+x₀)=3×1.0000/(1+0)=3.0000</mtext></math></div>
+<div class="formula"><math display="block"><mtext>y₁=y₀+h f(x₀,y₀)=1.0000+0.5×3.0000=1.0000+1.5000=2.5000</mtext></math></div>
+<p>第二步（x₁=0.5，y₁=2.5000）：</p>
+<div class="formula"><math display="block"><mtext>f(x₁,y₁)=3y₁/(1+x₁)=3×2.5000/(1+0.5000)=7.5000/1.5000=5.0000</mtext></math></div>
+<div class="formula"><math display="block"><mtext>y₂=y₁+h f(x₁,y₁)=2.5000+0.5×5.0000=2.5000+2.5000=5.0000</mtext></math></div>
+<p>所以 Euler 法得 y(0.5)≈y₁=2.5000，y(1.0)≈y₂=5.0000。</p>
+<p><strong>（2）改进 Euler 法。</strong>求解公式为</p>
+<div class="formula"><math display="block"><mtext>yₚ=yₙ+h f(xₙ,yₙ)</mtext></math></div>
+<div class="formula"><math display="block"><mtext>y_q=yₙ+h f(xₙ₊₁,yₚ)</mtext></math></div>
+<div class="formula"><math display="block"><mtext>yₙ₊₁=(yₚ+y_q)/2（n=0,1）</mtext></math></div>
+<p><strong>第一步（x₀=0 到 x₁=0.5）。</strong></p>
+<div class="formula"><math display="block"><mtext>f(x₀,y₀)=3y₀/(1+x₀)=3×1.0000/(1+0)=3.0000</mtext></math></div>
+<div class="formula"><math display="block"><mtext>yₚ=y₀+h f(x₀,y₀)=1.0000+0.5×3.0000=1.0000+1.5000=2.5000</mtext></math></div>
+<p>在 x₁=0.5、预测值 yₚ=2.5000 处计算右端：</p>
+<div class="formula"><math display="block"><mtext>f(x₁,yₚ)=3yₚ/(1+x₁)=3×2.5000/(1+0.5000)=7.5000/1.5000=5.0000</mtext></math></div>
+<p>校正（从旧值 y₀=1.0000 出发）：</p>
+<div class="formula"><math display="block"><mtext>y_q=y₀+h f(x₁,yₚ)=1.0000+0.5×5.0000=1.0000+2.5000=3.5000</mtext></math></div>
+<p>取平均：</p>
+<div class="formula"><math display="block"><mtext>y₁=(yₚ+y_q)/2=(2.5000+3.5000)/2=6.0000/2=3.0000</mtext></math></div>
+<p>所以 x=0.5 处改进 Euler 法的近似值为 y₁=3.0000。</p>
+<p><strong>第二步（x₁=0.5 到 x₂=1.0，从 y₁=3.0000 出发）。</strong></p>
+<div class="formula"><math display="block"><mtext>f(x₁,y₁)=3y₁/(1+x₁)=3×3.0000/(1+0.5000)=9.0000/1.5000=6.0000</mtext></math></div>
+<p>预测：</p>
+<div class="formula"><math display="block"><mtext>yₚ=y₁+h f(x₁,y₁)=3.0000+0.5×6.0000=3.0000+3.0000=6.0000</mtext></math></div>
+<p>在 x₂=1.0、预测值 yₚ=6.0000 处计算右端：</p>
+<div class="formula"><math display="block"><mtext>f(x₂,yₚ)=3yₚ/(1+x₂)=3×6.0000/(1+1.0000)=18.0000/2.0000=9.0000</mtext></math></div>
+<p>校正（仍从旧值 y₁=3.0000 出发）：</p>
+<div class="formula"><math display="block"><mtext>y_q=y₁+h f(x₂,yₚ)=3.0000+0.5×9.0000=3.0000+4.5000=7.5000</mtext></math></div>
+<p>取平均：</p>
+<div class="formula"><math display="block"><mtext>y₂=(yₚ+y_q)/2=(6.0000+7.5000)/2=13.5000/2=6.7500</mtext></math></div>
+<p>所以 x=1.0 处改进 Euler 法的近似值为 y₂=6.7500。</p>
+<p><strong>结论：</strong>x=0.5 处，Euler 法得 y₁=2.5000，改进 Euler 法得 y₁=3.0000；x=1.0 处，Euler 法得 y₂=5.0000，改进 Euler 法得 y₂=6.7500。</p>
+<p><strong>结果汇总：</strong></p>
 <div class="tablewrap"><table><tr><th>x</th><th>Euler</th><th>改进 Euler 预测</th><th>校正</th><th>平均</th></tr><tr><td>0.5</td><td>2.5000</td><td>2.5000</td><td>3.5000</td><td>3.0000</td></tr><tr><td>1</td><td>5.0000</td><td>6.0000</td><td>7.5000</td><td>6.7500</td></tr></table></div>
-<p>例如第一步：Euler 得 y₁=1+0.5×3×1/(1+0)=2.5；改进 Euler 中 yₚ=2.5，y_q=1+0.5×3×2.5/(1+0.5)=3.5，故 y₁=(2.5+3.5)/2=3。第二步同理得 Euler y₂=5，改进 Euler y₂=6.75。</p>
 </div>
 </section>
 <section class="exam-card">
@@ -138,12 +236,42 @@
 </div>
 <div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div>
 <div class="exam-answer" hidden>
-<p>Euler 法：yₙ₊₁=yₙ+h f(xₙ,yₙ)；改进 Euler 法：yₚ=yₙ+h f(xₙ,yₙ)，y_q=yₙ+h f(xₙ₊₁,yₚ)，yₙ₊₁=(yₚ+y_q)/2。</p>
-<p><strong>Euler 法：</strong></p>
-<div class="formula"><math display="block"><mtext>y₁=1+0.2(−1−0)=0.8000</mtext></math></div><div class="formula"><math display="block"><mtext>y₂=0.8+0.2[−0.8−0.2(0.8)²]=0.6144</mtext></math></div>
-<p><strong>改进 Euler 法：</strong></p>
-<div class="formula"><math display="block"><mtext>yₚ=0.8， y_q=1+0.2[−0.8−0.2(0.8)²]=0.8144， y₁=(0.8+0.8144)/2=0.8072</mtext></math></div><div class="formula"><math display="block"><mtext>yₚ≈0.619697， y_q≈0.652539， y₂=(yₚ+y_q)/2≈0.636118</mtext></math></div>
-<p>保留 4 位小数：Euler 解为 0.8000、0.6144；改进 Euler 解为 0.8072、0.6361。</p>
+<p><strong>解：</strong>令 f(x,y)=−y−xy²。初值 x₀=0，y₀=1，步长 h=0.2，节点 x₁=0.2，x₂=0.4，共计算两步；按题目要求，计算过程保留四位小数。</p>
+<p><strong>（1）Euler 法。</strong>求解公式为</p>
+<div class="formula"><math display="block"><mtext>yₙ₊₁=yₙ+h f(xₙ,yₙ)（n=0,1）</mtext></math></div>
+<p>第一步（x₀=0，y₀=1.0000）：</p>
+<div class="formula"><math display="block"><mtext>f(x₀,y₀)=−y₀−x₀y₀²=−1.0000−0×1.0000²=−1.0000</mtext></math></div>
+<div class="formula"><math display="block"><mtext>y₁=y₀+h f(x₀,y₀)=1.0000+0.2×(−1.0000)=1.0000−0.2000=0.8000</mtext></math></div>
+<p>第二步（x₁=0.2000，y₁=0.8000）：</p>
+<div class="formula"><math display="block"><mtext>f(x₁,y₁)=−y₁−x₁y₁²=−0.8000−0.2000×(0.8000)²=−0.8000−0.2000×0.6400=−0.8000−0.1280=−0.9280</mtext></math></div>
+<div class="formula"><math display="block"><mtext>y₂=y₁+h f(x₁,y₁)=0.8000+0.2×(−0.9280)=0.8000−0.1856=0.6144</mtext></math></div>
+<p>所以 Euler 法得 y(0.2)≈y₁=0.8000，y(0.4)≈y₂=0.6144。</p>
+<p><strong>（2）改进 Euler 法。</strong>求解公式为</p>
+<div class="formula"><math display="block"><mtext>yₚ=yₙ+h f(xₙ,yₙ)</mtext></math></div>
+<div class="formula"><math display="block"><mtext>y_q=yₙ+h f(xₙ₊₁,yₚ)</mtext></math></div>
+<div class="formula"><math display="block"><mtext>yₙ₊₁=(yₚ+y_q)/2（n=0,1）</mtext></math></div>
+<p><strong>第一步（x₀=0 到 x₁=0.2）。</strong></p>
+<div class="formula"><math display="block"><mtext>f(x₀,y₀)=−y₀−x₀y₀²=−1.0000−0×1.0000²=−1.0000</mtext></math></div>
+<div class="formula"><math display="block"><mtext>yₚ=y₀+h f(x₀,y₀)=1.0000+0.2×(−1.0000)=1.0000−0.2000=0.8000</mtext></math></div>
+<p>在 x₁=0.2、预测值 yₚ=0.8000 处计算右端：</p>
+<div class="formula"><math display="block"><mtext>f(x₁,yₚ)=−yₚ−x₁yₚ²=−0.8000−0.2000×(0.8000)²=−0.8000−0.2000×0.6400=−0.8000−0.1280=−0.9280</mtext></math></div>
+<p>校正（从旧值 y₀=1.0000 出发）：</p>
+<div class="formula"><math display="block"><mtext>y_q=y₀+h f(x₁,yₚ)=1.0000+0.2×(−0.9280)=1.0000−0.1856=0.8144</mtext></math></div>
+<p>取平均：</p>
+<div class="formula"><math display="block"><mtext>y₁=(yₚ+y_q)/2=(0.8000+0.8144)/2=1.6144/2=0.8072</mtext></math></div>
+<p>所以 x=0.2 处改进 Euler 法的近似值为 y₁=0.8072。</p>
+<p><strong>第二步（x₁=0.2 到 x₂=0.4，从 y₁=0.8072 出发）。</strong>先算起点右端：</p>
+<div class="formula"><math display="block"><mtext>f(x₁,y₁)=−y₁−x₁y₁²=−0.8072−0.2000×(0.8072)²≈−0.8072−0.2000×0.6516≈−0.8072−0.1303=−0.9375</mtext></math></div>
+<p>预测：</p>
+<div class="formula"><math display="block"><mtext>yₚ=y₁+h f(x₁,y₁)=0.8072+0.2×(−0.9375)=0.8072−0.1875=0.6197</mtext></math></div>
+<p>在 x₂=0.4、预测值 yₚ=0.6197 处计算右端：</p>
+<div class="formula"><math display="block"><mtext>f(x₂,yₚ)=−yₚ−x₂yₚ²=−0.6197−0.4000×(0.6197)²≈−0.6197−0.4000×0.3840≈−0.6197−0.1536=−0.7733</mtext></math></div>
+<p>校正（仍从旧值 y₁=0.8072 出发）：</p>
+<div class="formula"><math display="block"><mtext>y_q=y₁+h f(x₂,yₚ)=0.8072+0.2×(−0.7733)≈0.8072−0.1547=0.6525</mtext></math></div>
+<p>取平均：</p>
+<div class="formula"><math display="block"><mtext>y₂=(yₚ+y_q)/2=(0.6197+0.6525)/2=1.2722/2=0.6361</mtext></math></div>
+<p>所以 x=0.4 处改进 Euler 法的近似值为 y₂=0.6361。</p>
+<p><strong>结论：</strong>x=0.2 处，Euler 法得 y₁=0.8000，改进 Euler 法得 y₁=0.8072；x=0.4 处，Euler 法得 y₂=0.6144，改进 Euler 法得 y₂=0.6361。</p>
 </div>
 </section>
 <section class="exam-card">
@@ -155,13 +283,31 @@
 </div>
 <div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div>
 <div class="exam-answer" hidden>
-<p>（1）Euler 法：yₙ₊₁=yₙ+h f(xₙ,yₙ)；改进 Euler 法：yₚ=yₙ+h f(xₙ,yₙ)，y_q=yₙ+h f(xₙ₊₁,yₚ)，yₙ₊₁=(yₚ+y_q)/2。</p>
-<p>（2）由变上限积分，y′(x)=cos(x²)，y(0)=0，所以 f(x,y)=cos(x²)。取 h=0.2，只算一步到 x=0.2。</p>
-<p><strong>Euler 法：</strong></p>
-<div class="formula"><math display="block"><mtext>y₁=0+0.2·cos(0²)=0.2=0.2000</mtext></math></div>
+<p><strong>解：</strong>（1）取步长 h=(b−a)/N，节点 xₙ=a+nh（n=0,1,…,N）。Euler 法的计算公式为</p>
+<div class="formula"><math display="block"><mtext>yₙ₊₁=yₙ+h f(xₙ,yₙ)， n=0,1,…,N−1</mtext></math></div>
+<p>改进 Euler 法先预测、再校正、最后取平均，计算公式为</p>
+<div class="formula"><math display="block"><mtext>yₚ=yₙ+h f(xₙ,yₙ)</mtext></math></div>
+<div class="formula"><math display="block"><mtext>y_q=yₙ+h f(xₙ₊₁,yₚ)</mtext></math></div>
+<div class="formula"><math display="block"><mtext>yₙ₊₁=(yₚ+y_q)/2， n=0,1,…,N−1</mtext></math></div>
+<p><strong>（2）先化为初值问题。</strong>y(x)=∫₀ˣ cos(t²)dt 是变上限积分，被积函数 cos(t²) 连续。由变上限积分求导定理，两边对 x 求导得</p>
+<div class="formula"><math display="block"><mtext>y′(x)=[∫₀ˣ cos(t²)dt]′=cos(x²)</mtext></math></div>
+<p>又 y(0)=∫₀⁰ cos(t²)dt=0，所以原积分计算等价于求解初值问题</p>
+<div class="formula"><math display="block"><mtext>y′=cos(x²)， y(0)=0</mtext></math></div>
+<p>这里右端 f(x,y)=cos(x²)，与 y 无关。积分下限 0 对应初值点 x₀=0；取步长 h=0.2，从 x₀=0 到 x₁=0.2 的步数为 (0.2−0)/0.2=1，故只需计算一步。</p>
+<p><strong>Euler 法：</strong>先算 f(x₀,y₀)=cos(0²)=cos0=1，再代入公式：</p>
+<div class="formula"><math display="block"><mtext>y₁=y₀+h f(x₀,y₀)=0+0.2×cos(0²)=0+0.2×1=0.2=0.2000</mtext></math></div>
 <p><strong>改进 Euler 法：</strong></p>
-<div class="formula"><math display="block"><mtext>yₚ=0+0.2·cos(0²)=0.2</mtext></math></div><div class="formula"><math display="block"><mtext>y_q=0+0.2·cos((0.2)²)=0.2 cos 0.04≈0.1998400</mtext></math></div><div class="formula"><math display="block"><mtext>y₁=(yₚ+y_q)/2≈0.1999200→0.1999</mtext></math></div>
-<p>故 x=0.2 处，Euler 近似值为 0.2000，改进 Euler 近似值为 0.1999。后者正是对 ∫₀⁰·² cos(t²)dt 用一个梯形公式的结果。</p>
+<p>预测：</p>
+<div class="formula"><math display="block"><mtext>yₚ=y₀+h f(x₀,y₀)=0+0.2×cos(0²)=0+0.2×1=0.2000</mtext></math></div>
+<p>在终点 x₁=0.2、预测值 yₚ=0.2000 处计算右端：</p>
+<div class="formula"><math display="block"><mtext>f(x₁,yₚ)=cos(x₁²)=cos(0.2²)=cos0.04≈0.9992001</mtext></math></div>
+<p>校正（从旧值 y₀=0 出发）：</p>
+<div class="formula"><math display="block"><mtext>y_q=y₀+h f(x₁,yₚ)=0+0.2×cos0.04≈0.2×0.9992001=0.19984002≈0.1998400</mtext></math></div>
+<p>取平均：</p>
+<div class="formula"><math display="block"><mtext>y₁=(yₚ+y_q)/2≈(0.2000000+0.1998400)/2=0.3998400/2=0.1999200</mtext></math></div>
+<p>保留四位小数，得 y₁≈0.1999。</p>
+<p>所以 x=0.2 处，Euler 法的近似值为 y₁=0.2000，改进 Euler 法的近似值为 y₁≈0.1999。</p>
+<p><strong>验证：</strong>改进 Euler 法在这一步正是对原积分应用梯形公式：y₁≈(h/2)[cos(0²)+cos(0.2²)]=0.1×(1+cos0.04)≈0.1999200，与上面的平均结果一致。</p>
 </div>
 </section>
 </article>
