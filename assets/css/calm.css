@@ -956,3 +956,47 @@ mjx-container.MathJax > svg { display: inline; max-width: 100%; height: auto; ov
 .hw-chapter-link span:last-child { color: var(--accent); white-space: nowrap; font-weight: 800; }
 .hw-chapter-link:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-2); }
 @media (max-width: 680px) { .hw-chapter-link { padding: 9px 11px; font-size: 12.5px; } }
+
+/* Homepage: make the classroom homework entry a full-width, unmissable part of the main flow. */
+.homework-cta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 19px;
+  padding: 19px 22px;
+  color: var(--on-solid);
+  background: var(--accent-solid);
+  border: 1px solid var(--accent-solid);
+  border-radius: 19px;
+  box-shadow: none;
+  text-decoration: none;
+  transition: background .16s ease;
+}
+.homework-cta:hover { color: var(--on-solid); background: var(--accent-solid-2); }
+.homework-cta:focus-visible { outline: 3px solid var(--ink-2); outline-offset: 3px; }
+.homework-cta-badge { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; justify-content: center; width: 72px; height: 72px; color: var(--on-solid); background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.25); border-radius: 18px; line-height: 1; }
+.homework-cta-badge strong { font-size: 30px; font-weight: 850; letter-spacing: -.03em; }
+.homework-cta-badge small { margin-top: 5px; font-size: 11.5px; font-weight: 700; opacity: .86; }
+.homework-cta-copy { display: flex; flex-direction: column; min-width: 0; }
+.homework-cta-kicker { margin-bottom: 4px; color: var(--on-solid); font-size: 11.5px; font-weight: 800; line-height: 1.5; letter-spacing: .08em; opacity: .82; }
+.homework-cta-title { color: var(--on-solid); font-size: 21px; font-weight: 850; line-height: 1.45; letter-spacing: -.01em; }
+.homework-cta-sub { margin-top: 3px; color: var(--on-solid); font-size: 13px; font-weight: 500; line-height: 1.7; opacity: .88; }
+.homework-cta-side { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-end; gap: 8px; margin-left: auto; }
+.homework-cta-count { padding: 4px 11px; color: var(--on-solid); background: rgba(255,255,255,.12); border-radius: 99px; font-size: 12px; font-weight: 650; line-height: 1.6; white-space: nowrap; }
+.homework-cta-count strong { margin: 0 1px; font-size: 16px; font-weight: 850; font-variant-numeric: tabular-nums; }
+.homework-cta-go { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; color: var(--accent-solid); background: var(--on-solid); border-radius: 10px; font-size: 13px; font-weight: 850; line-height: 1.4; white-space: nowrap; }
+.homework-cta:hover .homework-cta-go span { transform: translateX(2px); }
+.homework-cta-go span { transition: transform .16s ease; }
+.topbar .top-actions > a.top-index-link[href^="homework.html"] { color: var(--on-solid); background: var(--accent-solid); border-color: var(--accent-solid); font-weight: 800; }
+.topbar .top-actions > a.top-index-link[href^="homework.html"]:hover { color: var(--on-solid); background: var(--accent-solid-2); border-color: var(--accent-solid-2); }
+@media (max-width: 680px) {
+  .homework-cta { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 13px; margin-bottom: 15px; padding: 16px; border-radius: 17px; }
+  .homework-cta-badge { width: 58px; height: 58px; border-radius: 15px; }
+  .homework-cta-badge strong { font-size: 26px; }
+  .homework-cta-badge small { margin-top: 3px; font-size: 10.5px; }
+  .homework-cta-kicker { margin-bottom: 2px; font-size: 11px; }
+  .homework-cta-title { font-size: 18.5px; line-height: 1.5; }
+  .homework-cta-sub { margin-top: 4px; font-size: 12.5px; line-height: 1.75; }
+  .homework-cta-side { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; width: 100%; margin-left: 0; padding-top: 11px; border-top: 1px solid rgba(255,255,255,.2); }
+  .homework-cta-go { padding: 7px 12px; font-size: 12.5px; }
+}

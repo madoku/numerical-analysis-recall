@@ -167,6 +167,14 @@
     });
   }
 
+  function paintHomeworkEntry() {
+    const saved = readJSON('naHomeworkMasteryV1', {});
+    const count = saved && typeof saved === 'object' && !Array.isArray(saved)
+      ? Object.keys(saved).filter(key => saved[key] === true).length
+      : 0;
+    document.querySelectorAll('[data-homework-done]').forEach(node => { node.textContent = String(count); });
+  }
+
   const chapterId = body.dataset.chapter;
   const masteryToggle = document.getElementById('masteryToggle');
   if (page === 'chapter' && chapterId) {
@@ -182,11 +190,12 @@
     });
   } else {
     paintHomeProgress();
-    window.addEventListener('pageshow', paintHomeProgress);
+    paintHomeworkEntry();
+    window.addEventListener('pageshow', () => { paintHomeProgress(); paintHomeworkEntry(); });
   }
 
   /* Continue-reading link on the home page. */
-  const pageVersion = '20261225-12';
+  const pageVersion = '20261225-13';
   const resumeLink = document.getElementById('resumeLink');
   if (resumeLink) {
     const last = readJSON(lastPositionKey, null);
