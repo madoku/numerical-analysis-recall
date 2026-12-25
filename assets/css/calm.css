@@ -1000,3 +1000,27 @@ mjx-container.MathJax > svg { display: inline; max-width: 100%; height: auto; ov
   .homework-cta-side { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; width: 100%; margin-left: 0; padding-top: 11px; border-top: 1px solid rgba(255,255,255,.2); }
   .homework-cta-go { padding: 7px 12px; font-size: 12.5px; }
 }
+
+/* Homepage secondary column entry: past exam papers. */
+.pastpapers-entry { display: flex; align-items: center; gap: 14px; margin: 0 0 19px; padding: 13px 20px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: none; text-decoration: none; transition: border-color .16s ease, background .16s ease; }
+.pastpapers-entry:hover { color: var(--ink); border-color: var(--accent); background: var(--accent-soft); }
+.pastpapers-entry:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pastpapers-entry-badge { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; justify-content: center; width: 56px; height: 56px; color: var(--accent-2); background: var(--accent-soft); border: 1px solid var(--line); border-radius: 14px; line-height: 1; }
+.pastpapers-entry:hover .pastpapers-entry-badge { background: var(--paper); }
+.pastpapers-entry-badge strong { font-size: 23px; font-weight: 850; letter-spacing: -.03em; }
+.pastpapers-entry-badge small { margin-top: 4px; font-size: 10.5px; font-weight: 700; }
+.pastpapers-entry-copy { display: flex; flex-direction: column; min-width: 0; }
+.pastpapers-entry-copy small { margin-bottom: 2px; color: var(--accent-2); font-size: 11px; font-weight: 800; line-height: 1.5; letter-spacing: .06em; }
+.pastpapers-entry-copy strong { color: var(--ink); font-size: 17.5px; font-weight: 850; line-height: 1.45; }
+.pastpapers-entry-copy > span { margin-top: 2px; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+.pastpapers-entry-go { margin-left: auto; color: var(--accent); font-size: 13px; font-weight: 800; line-height: 1.5; white-space: nowrap; }
+.pastpapers-entry:hover .pastpapers-entry-go span { transform: translateX(2px); }
+.pastpapers-entry-go span { display: inline-block; transition: transform .16s ease; }
+@media (max-width: 680px) {
+  .pastpapers-entry { flex-wrap: wrap; gap: 10px 12px; margin-bottom: 15px; padding: 13px 14px; border-radius: 15px; }
+  .pastpapers-entry-badge { width: 50px; height: 50px; border-radius: 12px; }
+  .pastpapers-entry-badge strong { font-size: 21px; }
+  .pastpapers-entry-copy { flex: 1 1 200px; }
+  .pastpapers-entry-copy strong { font-size: 16.5px; }
+  .pastpapers-entry-go { flex: 1 1 100%; margin-left: 0; padding-top: 7px; border-top: 1px solid var(--line); text-align: right; }
+}
