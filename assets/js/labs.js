@@ -260,64 +260,79 @@
     },
     'romberg': {
       kind: 'table',
-      title: 'Romberg 表：一列一列往上外推',
+      title: 'Romberg 表：逐行算，沿新行向右外推',
       columns: ['n', 'T', 'S', 'C', 'R'],
       rows: 4,
       cells: [
         { id: 'r0c0', row: 0, col: 0, value: '1', show: 0 },
         { id: 'r0c1', row: 0, col: 1, value: '0.9207355', show: 0 },
-        { id: 'r1c0', row: 1, col: 0, value: '2', show: 0 },
-        { id: 'r1c1', row: 1, col: 1, value: '0.9397933', show: 0 },
-        { id: 'r1c2', row: 1, col: 2, value: '0.9461459', show: 1 },
-        { id: 'r2c0', row: 2, col: 0, value: '4', show: 0 },
-        { id: 'r2c1', row: 2, col: 1, value: '0.9445135', show: 0 },
-        { id: 'r2c2', row: 2, col: 2, value: '0.9460869', show: 2 },
-        { id: 'r2c3', row: 2, col: 3, value: '0.9460830', show: 4 },
-        { id: 'r3c0', row: 3, col: 0, value: '8', show: 0 },
-        { id: 'r3c1', row: 3, col: 1, value: '0.9456909', show: 0 },
-        { id: 'r3c2', row: 3, col: 2, value: '0.9460833', show: 3 },
-        { id: 'r3c3', row: 3, col: 3, value: '0.9460831', show: 5 },
-        { id: 'r3c4', row: 3, col: 4, value: '0.9460831', show: 6 }
+        { id: 'r1c0', row: 1, col: 0, value: '2', show: 1 },
+        { id: 'r1c1', row: 1, col: 1, value: '0.9397933', show: 1 },
+        { id: 'r1c2', row: 1, col: 2, value: '0.9461459', show: 2 },
+        { id: 'r2c0', row: 2, col: 0, value: '4', show: 3 },
+        { id: 'r2c1', row: 2, col: 1, value: '0.9445135', show: 3 },
+        { id: 'r2c2', row: 2, col: 2, value: '0.9460869', show: 4 },
+        { id: 'r2c3', row: 2, col: 3, value: '0.9460830', show: 5 },
+        { id: 'r3c0', row: 3, col: 0, value: '8', show: 6 },
+        { id: 'r3c1', row: 3, col: 1, value: '0.9456909', show: 6 },
+        { id: 'r3c2', row: 3, col: 2, value: '0.9460833', show: 7 },
+        { id: 'r3c3', row: 3, col: 3, value: '0.9460831', show: 8 },
+        { id: 'r3c4', row: 3, col: 4, value: '0.9460831', show: 9 }
       ],
       steps: [
         {
-          title: '先写出梯形值 T₁、T₂、T₄、T₈',
-          html: '每一列都只做一件事：用“本行新值、上一行旧值”外推。先看 T 列，接着一列一列往右。',
+          title: '先只有 T₁：还不能外推，继续分半',
+          html: '先算一个区间的梯形值 T₁≈0.9207355。Romberg 表按行填：先得到一行的 T 值，再在本行从左向右外推；这一行填完，才去算下一行的 T 值。',
           operands: [], targets: []
         },
         {
-          title: 'S₂：4 倍新 T 减旧 T，再除以 3',
-          html: '(4T₂ − T₁) / 3 = (4×0.9397933 − 0.9207355) / 3 ≈ 0.9461459。',
-          operands: ['r0c1', 'r1c1'], targets: ['r1c2']
+          title: '① 步长减半：得到新一行 T₂',
+          html: '把区间二等分，算得 T₂≈0.9397933。现在相邻两行有了 T₁、T₂，才可以在第 2 行外推 S₂。',
+          operands: [], targets: ['r1c1']
         },
         {
-          title: 'S₄：同样用相邻两行',
-          html: '(4T₄ − T₂) / 3 ≈ (4×0.9445135 − 0.9397933) / 3 ≈ 0.9460869。',
-          operands: ['r1c1', 'r2c1'], targets: ['r2c2']
+          title: '② 第 2 行向右外推：S₂',
+          html: '用“本行新值 T₂、上一行旧值 T₁”：S₂=(4T₂−T₁)/3=(4×0.9397933−0.9207355)/3≈0.9461459。',
+          operands: ['r1c1', 'r0c1'], targets: ['r1c2']
         },
         {
-          title: 'S₈：完成 S 列',
-          html: '(4T₈ − T₄) / 3 ≈ 0.9460833（按表内舍入）。',
-          operands: ['r2c1', 'r3c1'], targets: ['r3c2']
+          title: '③ 再分半：得到新一行 T₄',
+          html: '第 2 行已经填完，继续把步长减半，算得 T₄≈0.9445135。',
+          operands: [], targets: ['r2c1']
         },
         {
-          title: 'C₄：分母变成 15',
-          html: '(16S₄ − S₂) / 15 ≈ 0.9460830。分子同样是“下边的新值 − 上边的旧值”。',
-          operands: ['r1c2', 'r2c2'], targets: ['r2c3']
+          title: '④ 第 4 行向右：先算 S₄',
+          html: 'S₄=(4T₄−T₂)/3≈(4×0.9445135−0.9397933)/3≈0.9460869。',
+          operands: ['r2c1', 'r1c1'], targets: ['r2c2']
         },
         {
-          title: 'C₈：下一行',
-          html: '(16S₈ − S₄) / 15 ≈ 0.9460831。',
-          operands: ['r2c2', 'r3c2'], targets: ['r3c3']
+          title: '⑤ 同一行继续向右：C₄',
+          html: '用本行刚算出的 S₄ 和上一行的 S₂：C₄=(16S₄−S₂)/15≈0.9460830。',
+          operands: ['r2c2', 'r1c2'], targets: ['r2c3']
         },
         {
-          title: 'R₈：分母 63',
-          html: '(64C₈ − C₄) / 63 ≈ 0.9460831。',
-          operands: ['r2c3', 'r3c3'], targets: ['r3c4']
+          title: '⑥ 第 4 行填完，再分半：T₈',
+          html: '本行 T₄、S₄、C₄ 都齐了，再得到下一行的 T₈≈0.9456909。',
+          operands: [], targets: ['r3c1']
         },
         {
-          title: '右下角就是最终答案',
-          html: 'R₈ ≈ 0.9460831。分母 3、15、63 分别对应分子系数 4、16、64。',
+          title: '⑦ 第 8 行向右：S₈',
+          html: 'S₈=(4T₈−T₄)/3≈(4×0.9456909−0.9445135)/3≈0.9460833（按表内舍入）。',
+          operands: ['r3c1', 'r2c1'], targets: ['r3c2']
+        },
+        {
+          title: '⑧ 同一行继续向右：C₈',
+          html: 'C₈=(16S₈−S₄)/15≈(16×0.9460833−0.9460869)/15≈0.9460831。',
+          operands: ['r3c2', 'r2c2'], targets: ['r3c3']
+        },
+        {
+          title: '⑨ 最后向右外推：R₈',
+          html: 'R₈=(64C₈−C₄)/63≈(64×0.9460831−0.9460830)/63≈0.9460831。',
+          operands: ['r3c3', 'r2c3'], targets: ['r3c4']
+        },
+        {
+          title: '一行填满再开下一行，右下角是最终答案',
+          html: '顺序：T₁ → T₂ → S₂ → T₄ → S₄ → C₄ → T₈ → S₈ → C₈ → R₈。I≈R₈≈0.9460831；外推分母依次是 3、15、63。',
           operands: [], targets: ['r3c4']
         }
       ]
