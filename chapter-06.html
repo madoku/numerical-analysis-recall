@@ -69,42 +69,51 @@
     </aside>
     <button class="toc-backdrop" id="tocBackdrop" type="button" aria-label="关闭本章目录" tabindex="-1"></button>
     <article class="notes-card">
-<details class="map-fold" id="chapter-map" open="" style="--map-ratio:1.060606"><summary><span>本章知识导图</span></summary><svg aria-label="第六章函数逼近知识导图" role="img" style="width:100%;max-width:500px" viewbox="0 0 350 330">
-<rect fill="#3984d5" fill-opacity=".13" height="38" rx="7" stroke="#3984d5" width="160" x="95" y="8"></rect>
-<text fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle" x="175" y="32">函数逼近</text>
-<path d="M175 46 V65 H58 V84 M175 65 V84 M175 65 H292 V84" fill="none" opacity=".5" stroke="currentColor"></path>
-<rect fill="#3984d5" fill-opacity=".09" height="38" rx="6" stroke="#3984d5" width="110" x="3" y="84"></rect>
-<text fill="currentColor" font-size="13" text-anchor="middle" x="58" y="108">数据拟合</text>
-<rect fill="#269780" fill-opacity=".09" height="38" rx="6" stroke="#269780" width="110" x="120" y="84"></rect>
-<text fill="currentColor" font-size="13" text-anchor="middle" x="175" y="108">正交多项式</text>
-<rect fill="#D97706" fill-opacity=".09" height="38" rx="6" stroke="#D97706" width="110" x="237" y="84"></rect>
-<text fill="currentColor" font-size="13" text-anchor="middle" x="292" y="108">最佳平方逼近</text>
-<path d="M58 122 V140 M175 122 V140 M292 122 V140" fill="none" opacity=".45" stroke="currentColor"></path>
-<rect fill="#3984d5" fill-opacity=".045" height="170" rx="6" stroke="#3984d5" stroke-opacity=".4" width="110" x="3" y="140"></rect>
-<text fill="currentColor" font-size="11.5" text-anchor="middle" x="58" y="161">§6.1</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="58" y="184">多项式拟合</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="58" y="204">指数拟合</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="58" y="224">非线性线性化</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="58" y="244">加权最小二乘</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="58" y="264">正则方程组</text>
-<text fill="currentColor" font-size="10" text-anchor="middle" x="58" y="289">求拟合系数</text>
-<rect fill="#269780" fill-opacity=".045" height="170" rx="6" stroke="#269780" stroke-opacity=".4" width="110" x="120" y="140"></rect>
-<text fill="currentColor" font-size="11.5" text-anchor="middle" x="175" y="161">§6.2</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="175" y="184">正交函数系</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="175" y="204">Gram–Schmidt</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="175" y="224">Legendre</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="175" y="244">Chebyshev</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="175" y="264">Laguerre</text>
-<text fill="currentColor" font-size="10" text-anchor="middle" x="175" y="289">构造正交基</text>
-<rect fill="#D97706" fill-opacity=".045" height="170" rx="6" stroke="#D97706" stroke-opacity=".4" width="110" x="237" y="140"></rect>
-<text fill="currentColor" font-size="11.5" text-anchor="middle" x="292" y="161">§6.3</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="292" y="184">最佳平方逼近</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="292" y="204">误差正交条件</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="292" y="224">正则方程组</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="292" y="244">正交基求系数</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="292" y="264">Legendre 变换</text>
-<text fill="currentColor" font-size="10" text-anchor="middle" x="292" y="289">求连续函数逼近</text>
-</svg>
+<details class="map-fold chapter-map" id="chapter-map" open="">
+  <summary><span>本章知识脉络</span><small>顺着正文走一遍</small></summary>
+  <div class="kmap">
+    <div class="kmap-head">
+      <span class="kmap-label">本章主线</span>
+      <h3>从数据拟合到连续最佳平方逼近</h3>
+      <p>观测有噪声，要求曲线逐点全过反而不现实，于是用最小二乘让残差平方和最小并导出正则方程组。非线性模型先线性化，再借正交函数系简化方程，最后把求和换成积分，走向连续函数的最佳平方逼近。</p>
+    </div>
+    <div class="kmap-thread">
+      <h4 class="kmap-caption">顺着正文走一遍</h4>
+      <ol class="kmap-flow">
+        <li>
+          <strong><a href="#sec-1-4">离散最小二乘与正则方程</a></strong>
+          <p>插值要求每个点都过，有噪声时既做不到也不必要；改令残差平方和 Σ[yᵢ−φ(xᵢ)]² 最小，对各系数求偏导就得到正则方程组。</p>
+          <span class="kmap-cue">题面常见：拟合（不要求全过）、一次/二次拟合、法方程组。</span>
+        </li>
+        <li>
+          <strong><a href="#sec-3">非线性拟合：先线性化</a></strong>
+          <p>正则方程组的简洁公式只对“系数线性”的模型直接可用；指数、幂、分式模型先取对数或倒数化成一次关系，套完最小二乘再还原参数。</p>
+          <span class="kmap-cue">题面常见：y=beᵃˣ、y=axᵇ、饱和式 y=x/(ax+b)、有理式拟合。</span>
+        </li>
+        <li>
+          <strong><a href="#sec-5">一般最小二乘：换一组基函数</a></strong>
+          <p>只用 1,x,x² 这组基不够灵活；把拟合函数写成一般基 φₖ 的线性组合，残差平方和最小仍导出同一形式的正则方程组，加权时把权放进内积。</p>
+          <span class="kmap-cue">题面常见：给定 φ₀,φ₁,…、权 ωᵢ，求法方程或拟合系数。</span>
+        </li>
+        <li>
+          <strong><a href="#sec-6">正交函数系：让内积为零</a></strong>
+          <p>一般基的方程组稠密难解；若基函数在区间上关于给定权两两正交，内积交叉项全为 0，正则方程组的系数矩阵立刻变成对角阵。</p>
+          <span class="kmap-cue">题面常见：是否正交、带权内积 (φⱼ,φₖ)、正交函数系。</span>
+        </li>
+        <li>
+          <strong><a href="#sec-7-1">Gram–Schmidt 与 Legendre：构造正交基</a></strong>
+          <p>题目不会总送一组现成正交基；Gram–Schmidt 用三项递推把 1,x,x² 正交化，标准区间上成为 Legendre 多项式，其他区间先作变换，课程算到二次即可。</p>
+          <span class="kmap-cue">题面常见：构造正交多项式、三项递推、P₀、P₁、P₂、区间变换。</span>
+        </li>
+        <li>
+          <strong><a href="#sec-9">连续函数最佳平方逼近：求和变积分</a></strong>
+          <p>有限数据点的求和不能直接用于整个区间上的连续函数；把 Σ 换成带权积分，一般基仍列正则方程组，选正交基时系数直接为 aₖ=(f,φₖ)/(φₖ,φₖ)。</p>
+          <span class="kmap-cue">题面常见：连续函数最佳平方逼近、二次逼近、普通基/正交基/Legendre 三法对照。</span>
+        </li>
+      </ol>
+    </div>
+    <p class="kmap-rule"><strong>串起来｜</strong>数据全过不现实，才转向残差平方和与正则方程组；非线性先换元，方程难解就造正交基，最后求和换成积分，走向连续最佳平方逼近。</p>
+  </div>
 </details><p class="tip">主线：离散数据拟合 → 构造正交多项式 → 连续函数最佳平方逼近。</p>
 <h3 id="sec-1" data-group="sec-1" data-priority="hot">§6.1.1 多项式拟合</h3>
 <h4 id="sec-1-1" data-group="sec-1">一、插值与函数逼近的区别</h4>

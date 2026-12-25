@@ -71,26 +71,51 @@
     </aside>
     <button class="toc-backdrop" id="tocBackdrop" type="button" aria-label="关闭本章目录" tabindex="-1"></button>
     <article class="notes-card">
-<details class="map-fold" id="chapter-map" open="" style="--map-ratio:1.228070"><summary><span>本章知识导图</span></summary><svg aria-label="第五章插值法知识导图" role="img" style="width:100%;max-width:500px" viewbox="0 0 350 285">
-<rect fill="#3984d5" fill-opacity=".13" height="38" rx="7" stroke="#3984d5" width="140" x="105" y="8"></rect>
-<text fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle" x="175" y="32">插值法</text>
-<path d="M175 46 V64 H82 V83 M175 64 H268 V83" fill="none" opacity=".5" stroke="currentColor"></path>
-<rect fill="#3984d5" fill-opacity=".09" height="36" rx="6" stroke="#3984d5" width="148" x="8" y="83"></rect>
-<text fill="currentColor" font-size="13" text-anchor="middle" x="82" y="106">多项式插值</text>
-<rect fill="#269780" fill-opacity=".09" height="36" rx="6" stroke="#269780" width="148" x="194" y="83"></rect>
-<text fill="currentColor" font-size="13" text-anchor="middle" x="268" y="106">Hermite 插值</text>
-<path d="M82 119 V138 M268 119 V138" opacity=".4" stroke="currentColor"></path>
-<rect fill="#3984d5" fill-opacity=".045" height="125" rx="6" stroke="#3984d5" stroke-opacity=".4" width="148" x="8" y="138"></rect>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="82" y="161">§5.1 Lagrange</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="82" y="185">§5.2 Newton</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="82" y="209">§5.3 分段线性</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="82" y="237">插值多项式与余项</text>
-<rect fill="#269780" fill-opacity=".045" height="125" rx="6" stroke="#269780" stroke-opacity=".4" width="148" x="194" y="138"></rect>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="268" y="161">§5.4 Hermite</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="268" y="185">基函数法</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="268" y="209">降阶法</text>
-<text fill="currentColor" font-size="11" text-anchor="middle" x="268" y="237">导数条件与误差</text>
-</svg>
+<details class="map-fold chapter-map" id="chapter-map" open="">
+  <summary><span>本章知识脉络</span><small>顺着正文走一遍</small></summary>
+  <div class="kmap">
+    <div class="kmap-head">
+      <span class="kmap-label">本章主线</span>
+      <h3>用多项式穿过节点，再控制误差</h3>
+      <p>只知道有限个节点的函数值，却想估计别处的 f(x)，于是用插值多项式去近似。先确认它存在且唯一，再解决“怎么算、怎么估误差”；高次振荡促使分段，导数条件催生 Hermite。</p>
+    </div>
+    <div class="kmap-thread">
+      <h4 class="kmap-caption">顺着正文走一遍</h4>
+      <ol class="kmap-flow">
+        <li>
+          <strong><a href="#sec-1-2">插值问题与唯一性</a></strong>
+          <p>知道若干点的函数值，想求别处的 f(x)，自然先问“过一个点的多项式是否存在”；n+1 个互异节点恰好保证次数≤n 的插值多项式唯一。</p>
+          <span class="kmap-cue">题面常见：节点表求 f(x)、“唯一”、“次数不超过 n”。</span>
+        </li>
+        <li>
+          <strong><a href="#sec-3">Lagrange：基函数叠加</a></strong>
+          <p>唯一性只说明多项式存在，却没给现成算法；Lagrange 给每个节点配一个“只在自身取 1”的基函数，把各点函数值直接拼成显式公式。</p>
+          <span class="kmap-cue">题面常见：lᵢ(x)、Lₙ(x)、基函数恒等式。</span>
+        </li>
+        <li>
+          <strong><a href="#sec-4">差商与 Newton：逐项追加</a></strong>
+          <p>Lagrange 每加一个节点就要重算全部基函数；差商把新增节点变成 Newton 式末尾的一项，而两者其实是同一个插值多项式。</p>
+          <span class="kmap-cue">题面常见：差商表、逐次增加节点、Nₙ(x)。</span>
+        </li>
+        <li>
+          <strong><a href="#sec-6">分段线性：用低次防振荡</a></strong>
+          <p>次数升高并不能保证更准，等距高次插值还可能在端点振荡；于是把区间切小，每段只用相邻两点作一次插值，以局部低次换稳定。</p>
+          <span class="kmap-cue">题面常见：等距高次、端点振荡、分段线性。</span>
+        </li>
+        <li>
+          <strong><a href="#sec-7">Hermite：连导数也满足</a></strong>
+          <p>只让函数值相等，还没有用上题目给的导数值；把 f′(xᵢ) 也作为插值条件，就得到同时贴合函数值与切线斜率的 Hermite 多项式。</p>
+          <span class="kmap-cue">题面常见：给 f(xᵢ)、f′(xᵢ)，求 H(x) 或最高次数。</span>
+        </li>
+        <li>
+          <strong><a href="#sec-8">Hermite 余项：条件数定阶</a></strong>
+          <p>多项式算出来还要能估误差；Hermite 的条件数比节点数多，因此余项的导数阶与阶乘由总条件数决定，同一节点给了导数值，因子就出现两次。</p>
+          <span class="kmap-cue">题面常见：余项表达式、误差界、最高次数。</span>
+        </li>
+      </ol>
+    </div>
+    <p class="kmap-rule"><strong>串起来｜</strong>过点多项式的存在唯一，引出 Lagrange 与差商 Newton 两种算法；余项暴露高次振荡才需要分段，导数条件催生 Hermite，并让条件数决定误差阶。</p>
+  </div>
 </details><h3 id="sec-1" data-group="sec-1">§5.1.1 多项式插值</h3>
 <h4 id="sec-1-1" data-group="sec-1">一、基本概念</h4>
 <p>已知有限个互异节点及其函数值，用一个多项式通过这些节点，近似表示原函数。</p>

@@ -31,7 +31,7 @@
     <div>
       <p class="eyebrow">2026 秋 · 数值分析期末</p>
       <h1 id="pageTitle"><span>数值分析</span><span class="title-sub">考前背诵笔记</span></h1>
-      <p class="hero-sub">九章分册，整章可随时翻阅；想自测时遮住公式，记住哪节就勾哪节。</p>
+      <p class="hero-sub">先用总图看懂九章的来龙去脉，再沿每章正文顺序梳理知识；想自测时遮住公式，记住哪节就勾哪节。</p>
     </div>
     <div class="exam-panel" aria-label="考试关键信息">
       <div class="exam-date"><small>考试日期</small><strong>12.27</strong><em>18:30–20:30</em></div>
@@ -57,6 +57,85 @@
     <span class="resume-copy"><strong id="resumeTitle">从第一章开始</strong><small id="resumeMeta">第一章 绪论 · 4 个小节</small></span>
     <span class="resume-arrow" aria-hidden="true">→</span>
   </a>
+  <section class="master-map" id="knowledge-map" aria-labelledby="masterMapTitle">
+    <header class="master-head">
+      <span class="master-kicker">全站知识脉络</span>
+      <h2 id="masterMapTitle">九章不是九个孤岛：顺着教材看它们在讲什么</h2>
+      <p class="master-intro">先在这里看懂每一章的位置和前后关系，再进入该章。每章开头都有一张顺着正文顺序展开的脉络图，用短提示告诉你“这一步解决什么、题面里常怎么出现”。</p>
+    </header>
+    <div class="master-root"><strong>数值分析</strong><span>用有限步可算的近似，回答数学问题；主线始终是“怎样近似”和“误差是否可控”。</span></div>
+    <div class="master-stem" aria-hidden="true"></div>
+    <div class="master-foundation">
+      <strong><a href="chapter-01.html">第一章 误差｜先学会衡量“近似有多好”</a></strong>
+      <span>绝对／相对误差与有效数字是尺子；误差传播说明计算过程为何会放大误差，数值计算原则教你避开它。后面各章的收敛、截断误差和精度要求都回到这把尺子。</span>
+    </div>
+    <div class="master-lanes">
+      <article class="master-lane">
+        <div class="master-lane-head"><span class="master-lane-no">第一部分</span><h3>方程与矩阵（第2—4章）</h3></div>
+        <p class="master-lane-note">从未知量出发：解线性方程组，或求矩阵的特征值。</p>
+        <div class="master-cards">
+          <article class="master-card">
+            <div class="master-card-top"><span class="master-no">02</span><h4><a href="chapter-02.html">解线性方程组的直接法</a></h4></div>
+            <p class="master-role">要把 Ax=b 变简单再回代。高斯消元是起点；把消元过程记下来就是 LU，同一矩阵换右端不用重算。</p>
+            <p class="master-cue">题面常见：解 Ax=b、求 L／U、追赶法、平方根法、范数、条件数、扰动误差。</p>
+          </article>
+          <span class="master-arrow" aria-hidden="true">↓</span>
+          <article class="master-card">
+            <div class="master-card-top"><span class="master-no">03</span><h4><a href="chapter-03.html">解线性方程组的迭代法</a></h4></div>
+            <p class="master-role">方程太大、直接分解不划算时，改用一轮轮近似：每轮只做乘加或逐行代入，让误差逐渐缩小。</p>
+            <p class="master-cue">题面常见：Jacobi／Gauss–Seidel／SOR、迭代矩阵、初值与前几步、收敛判断、误差估计。</p>
+          </article>
+          <span class="master-arrow" aria-hidden="true">↓</span>
+          <article class="master-card">
+            <div class="master-card-top"><span class="master-no">04</span><h4><a href="chapter-04.html">矩阵特征值与特征向量</a></h4></div>
+            <p class="master-role">未知量从向量 x 换成特征值 λ。幂法用 A 反复乘向量放大主方向；反幂法倒过来找按模最小的，移位后可找离指定值最近的。</p>
+            <p class="master-cue">题面常见：幂法、反幂法、原点移位、Aitken 加速、按模最大／最小特征值。</p>
+          </article>
+        </div>
+      </article>
+      <article class="master-lane">
+        <div class="master-lane-head"><span class="master-lane-no">第二部分</span><h3>用简单函数近似（第5—6章）</h3></div>
+        <p class="master-lane-note">两条路的分界：一个必须逐点通过，一个只要求整体最接近。</p>
+        <div class="master-cards">
+          <article class="master-card">
+            <div class="master-card-top"><span class="master-no">05</span><h4><a href="chapter-05.html">插值法</a></h4></div>
+            <p class="master-role">给离散节点，要找一个必须经过每个点的多项式，用它估中间值。Lagrange 与 Newton 是同一插值多项式的两种写法；节点多、还要求导数，就发展出分段与 Hermite。</p>
+            <p class="master-cue">题面常见：求插值多项式、估函数值、余项与截断误差、根据精度定次数、带导数条件。</p>
+          </article>
+          <span class="master-arrow" aria-hidden="true">↓</span>
+          <article class="master-card">
+            <div class="master-card-top"><span class="master-no">06</span><h4><a href="chapter-06.html">函数逼近</a></h4></div>
+            <p class="master-role">数据有误差或点数很多，不要求全过，只让整体误差最小。最小二乘用残差平方和；连续函数用积分平方误差；选正交基可省去解大方程组。</p>
+            <p class="master-cue">题面常见：拟合直线／二次曲线、非线性线性化、正则方程组、正交多项式、最佳平方逼近。</p>
+          </article>
+        </div>
+      </article>
+      <article class="master-lane">
+        <div class="master-lane-head"><span class="master-lane-no">第三部分</span><h3>连续问题的数值计算（第7—9章）</h3></div>
+        <p class="master-lane-note">函数表达式不好用：用函数值、方程或变化率来算。</p>
+        <div class="master-cards">
+          <article class="master-card">
+            <div class="master-card-top"><span class="master-no">07</span><h4><a href="chapter-07.html">数值微分与数值积分</a></h4></div>
+            <p class="master-role">用节点函数值的组合近似导数或积分。从梯形、Simpson 到复化公式提高精度；逐次分半复用旧节点，Romberg 再用 T 外推出更准的 S、C、R。</p>
+            <p class="master-cue">题面常见：差商求导、三点公式、梯形／Simpson、复化、误差限、代数精度、T-S-C-R 表。</p>
+          </article>
+          <span class="master-arrow" aria-hidden="true">↓</span>
+          <article class="master-card">
+            <div class="master-card-top"><span class="master-no">08</span><h4><a href="chapter-08.html">非线性方程求根</a></h4></div>
+            <p class="master-role">f(x)=0 直接解不了，就不断逼近根：二分法靠连续与异号，稳但慢；迭代法改写成 x=φ(x)；Newton 用切线，是更快的特殊迭代。</p>
+            <p class="master-cue">题面常见：有根区间、迭代函数 φ、收敛条件与阶、达到精度、迭代序列、重根问题。</p>
+          </article>
+          <span class="master-arrow" aria-hidden="true">↓</span>
+          <article class="master-card">
+            <div class="master-card-top"><span class="master-no">09</span><h4><a href="chapter-09.html">常微分方程初值问题</a></h4></div>
+            <p class="master-role">知道 y′ 和初值，但不知道 y 本身：从初值出发，沿已知斜率一小步一小步推出后面的近似值。改进 Euler 多估一次终点斜率再平均。</p>
+            <p class="master-cue">题面常见：Euler 法、改进 Euler、预测—校正、步长 h、给初值求后一个节点近似值。</p>
+          </article>
+        </div>
+      </article>
+    </div>
+    <p class="master-footer"><strong>怎么用：</strong>先在总图找到这道题落在哪一章、为什么需要这个方法；进章后看开头按正文顺序排列的“本章脉络”；最后用真题／例题卡片自测。章节卡片仍在下方，可直接进入。</p>
+  </section>
   <section aria-labelledby="directoryTitle">
     <div class="directory-head">
       <div><h2 id="directoryTitle">九章目录</h2></div>

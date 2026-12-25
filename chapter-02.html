@@ -70,38 +70,20 @@
     </aside>
     <button class="toc-backdrop" id="tocBackdrop" type="button" aria-label="关闭本章目录" tabindex="-1"></button>
     <article class="notes-card">
-<details class="map-fold" id="chapter-map" open="" style="--map-ratio:0.769231"><summary><span>本章知识导图</span></summary><svg aria-label="第二章知识导图" role="img" style="width:100%;max-width:500px" viewbox="0 0 350 455">
-<rect fill="#3984d5" fill-opacity=".13" height="43" rx="8" stroke="#3984d5" width="220" x="65" y="8"></rect>
-<text fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" x="175" y="26">第二章：解线性方程组</text><text fill="currentColor" font-size="12" text-anchor="middle" x="175" y="42">Ax = b</text>
-<path d="M175 51 V70 H88 V88 M175 70 H262 V88" fill="none" opacity=".55" stroke="currentColor"></path>
-<rect fill="#269780" fill-opacity=".1" height="42" rx="7" stroke="#269780" width="160" x="8" y="88"></rect>
-<text fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" x="88" y="105">直接求解方法</text><text fill="currentColor" font-size="11" text-anchor="middle" x="88" y="121">怎样求出 x？</text>
-<rect fill="#D97706" fill-opacity=".1" height="42" rx="7" stroke="#D97706" width="160" x="182" y="88"></rect>
-<text fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" x="262" y="105">误差分析 §2.4</text><text fill="currentColor" font-size="11" text-anchor="middle" x="262" y="121">解有多可靠？</text>
-<path d="M88 130 V145 M262 130 V145" opacity=".5" stroke="currentColor"></path>
-<rect fill="#269780" fill-opacity=".055" height="47" rx="6" stroke="#269780" stroke-opacity=".6" width="160" x="8" y="145"></rect>
-<text fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle" x="88" y="164">§2.1 消去法</text><text fill="currentColor" font-size="11" text-anchor="middle" x="88" y="180">Gauss、列主元</text>
-<path d="M88 192 V204" opacity=".5" stroke="currentColor"></path>
-<rect fill="#3984d5" fill-opacity=".055" height="47" rx="6" stroke="#3984d5" stroke-opacity=".6" width="160" x="8" y="204"></rect>
-<text fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle" x="88" y="223">§2.2 三角分解</text><text fill="currentColor" font-size="11" text-anchor="middle" x="88" y="239">LU / Doolittle</text>
-<path d="M88 251 V263" opacity=".5" stroke="currentColor"></path>
-<rect fill="#D97706" fill-opacity=".055" height="47" rx="6" stroke="#D97706" stroke-opacity=".6" width="160" x="8" y="263"></rect>
-<text fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle" x="88" y="282">§2.3 特殊矩阵分解</text><text fill="currentColor" font-size="11" text-anchor="middle" x="88" y="298">追赶法 / LLᵀ / LDLᵀ</text>
-<path d="M262 145 V157" opacity=".5" stroke="currentColor"></path>
-<rect fill="#D97706" fill-opacity=".055" height="47" rx="6" stroke="#D97706" stroke-opacity=".6" width="160" x="182" y="157"></rect>
-<text fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle" x="262" y="176">向量、矩阵范数</text><text fill="currentColor" font-size="11" text-anchor="middle" x="262" y="192">衡量大小</text>
-<path d="M262 204 V216" opacity=".5" stroke="currentColor"></path>
-<rect fill="#D97706" fill-opacity=".055" height="47" rx="6" stroke="#D97706" stroke-opacity=".6" width="160" x="182" y="216"></rect>
-<text fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle" x="262" y="235">条件数</text><text fill="currentColor" font-size="11" text-anchor="middle" x="262" y="251">衡量敏感程度</text>
-<path d="M262 263 V275" opacity=".5" stroke="currentColor"></path>
-<rect fill="#D97706" fill-opacity=".055" height="47" rx="6" stroke="#D97706" stroke-opacity=".6" width="160" x="182" y="275"></rect>
-<text fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle" x="262" y="294">误差估计</text><text fill="currentColor" font-size="11" text-anchor="middle" x="262" y="310">残量、迭代改进</text>
-<path d="M88 310 V340 H175 V354" fill="none" opacity=".5" stroke="currentColor"></path>
-<rect fill="#3984d5" fill-opacity=".1" height="47" rx="7" stroke="#3984d5" width="220" x="65" y="354"></rect>
-<text fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle" x="175" y="373">分解后求解</text><text fill="currentColor" font-size="11" text-anchor="middle" x="175" y="389">前代、回代，得到 x</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="175" y="432">§2.5 最小二乘法：见第6章</text>
-</svg>
-</details><p class="muted">按章节顺序：先消去法，再一般矩阵的 LU 分解，再特殊矩阵的分解，最后误差分析。</p>
+<details class="map-fold chapter-map" id="chapter-map" open="">
+<summary><span>本章知识脉络</span><small>顺着正文走一遍</small></summary>
+<div class="kmap">
+<div class="kmap-head"><span class="kmap-label">本章主线</span><h3>解出 Ax=b，还要知道结果有多可靠</h3><p>直接法先消元把一般方程组化为三角形，并记录为 LU；三对角、对称正定等结构可进一步省算。算完后用范数度量误差、用条件数判断病态，确认为什么结果可信。</p></div>
+<div class="kmap-thread"><h4 class="kmap-caption">顺着正文走一遍</h4><ol class="kmap-flow">
+<li><strong><a href="#sec-2">高斯消元</a></strong><p>方程组含多个未知数，直接求解困难，于是逐次消元化为上三角再回代；但主元太小会放大误差，因此还要列主元或全主元。</p><span class="kmap-cue">题面常见：给线性方程组，用高斯消元、列主元或全主元求解；主元为 0 或很小时怎么选。</span></li>
+<li><strong><a href="#sec-3">Doolittle LU</a></strong><p>高斯消元每换一个右端就要重做，乘子也没保存；把乘子记成单位下三角 L、消元结果记成上三角 U，就得到可复用的 A=LU。</p><span class="kmap-cue">题面常见：给矩阵 A 求 L、U，作 Doolittle 紧凑分解；或给 A、b 用 LU 分解求解。</span></li>
+<li><strong><a href="#sec-4">追赶法</a></strong><p>三对角矩阵只有三条对角线非零，照一般 LU 满算太浪费；只保留两条带的 L、U 与前代回代，就是追赶法。</p><span class="kmap-cue">题面常见：系数矩阵三对角，给主对角线、次对角线，求追赶因子并解 Ax=d。</span></li>
+<li><strong><a href="#sec-5">平方根与改进平方根</a></strong><p>普通 LU 没利用对称性，实对称正定矩阵可先写成 A=LLᵀ 用平方根法；若想避免开方，就把对角部分提出，改用 A=LDLᵀ。</p><span class="kmap-cue">题面常见：实对称正定矩阵作 Cholesky 分解、求 L 或 Lᵀ；或作 LDLᵀ 分解、求 L 和 D。</span></li>
+<li><strong><a href="#sec-8">范数</a></strong><p>得到近似解后还要度量误差与残量，但单个数字不便于统一比较，因此引入向量、矩阵范数给大小和距离定尺度。</p><span class="kmap-cue">题面常见：给向量或矩阵求 1-、2-、∞-、F-范数，比较范数或估计误差界。</span></li>
+<li><strong><a href="#sec-9">条件数与误差分析</a></strong><p>范数只能量偏差大小，不能直接说明小扰动会被放大多少，因此用条件数刻画敏感度；病态时残量小也未必解准，还要靠残量误差估计与迭代改进。</p><span class="kmap-cue">题面常见：求 cond(A,1)、cond(A,∞)，给 b 或 A 的扰动估计解的相对误差；判断残量是否可信或做迭代改进。</span></li>
+</ol></div>
+<p class="kmap-rule"><strong>串起来｜</strong>高斯消元把方程变易解，LU 保存消元过程，特殊结构省算；最后用范数和条件数判断结果有多可靠。</p>
+</div></details><p class="muted">按章节顺序：先消去法，再一般矩阵的 LU 分解，再特殊矩阵的分解，最后误差分析。</p>
 <h3 id="sec-1" data-group="sec-1">章节基础：矩阵类型与分解方法的关系</h3>
 <p class="tip">实对称矩阵正定，当且仅当各阶顺序主子式 Δ₁,…,Δₙ 全部大于0。</p>
 <svg style="width:100%;max-width:480px" viewbox="0 0 340 270"><rect fill="#3984d5" fill-opacity=".08" height="260" rx="12" stroke="#3984d5" width="330" x="5" y="5"></rect><text fill="#3984d5" font-size="19" text-anchor="middle" x="170" y="32">LU</text><text fill="currentColor" font-size="13" text-anchor="middle" x="170" y="55">各阶顺序主子式 ≠ 0</text><rect fill="#269780" fill-opacity=".09" height="175" rx="10" stroke="#269780" width="286" x="27" y="72"></rect><text fill="#269780" font-size="19" text-anchor="middle" x="170" y="99">LDLᵀ</text><text fill="currentColor" font-size="13" text-anchor="middle" x="170" y="122">实对称 + 各阶顺序主子式 ≠ 0</text><rect fill="#D97706" fill-opacity=".12" height="91" rx="8" stroke="#D97706" width="242" x="49" y="139"></rect><text fill="#D97706" font-size="19" text-anchor="middle" x="170" y="169">LLᵀ</text><text fill="currentColor" font-size="14" text-anchor="middle" x="170" y="192">实对称正定</text><text fill="currentColor" font-size="13" text-anchor="middle" x="170" y="215">各阶顺序主子式 &gt; 0</text></svg>

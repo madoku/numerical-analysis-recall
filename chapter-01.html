@@ -64,30 +64,18 @@
     </aside>
     <button class="toc-backdrop" id="tocBackdrop" type="button" aria-label="关闭本章目录" tabindex="-1"></button>
     <article class="notes-card">
-<details class="map-fold" id="chapter-map" open="" style="--map-ratio:1.060606"><summary><span>本章知识导图</span></summary><svg aria-label="第一章绪论知识导图" role="img" style="width:100%;max-width:500px" viewbox="0 0 350 330">
-<rect fill="#3984d5" fill-opacity=".13" height="45" rx="8" stroke="#3984d5" width="220" x="65" y="8"></rect>
-<text fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle" x="175" y="27">第一章：绪论</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="175" y="44">数值误差的衡量与估计</text>
-<path d="M175 53 V73 H88 V91 M175 73 H262 V91" fill="none" opacity=".55" stroke="currentColor"></path>
-<rect fill="#269780" fill-opacity=".1" height="48" rx="7" stroke="#269780" width="160" x="8" y="91"></rect>
-<text fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" x="88" y="110">误差分析</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="127">误差有多大？</text>
-<rect fill="#D97706" fill-opacity=".1" height="48" rx="7" stroke="#D97706" width="160" x="182" y="91"></rect>
-<text fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" x="262" y="110">计算原则</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="262" y="127">减少误差与运算量</text>
-<path d="M88 139 V158 M262 139 V158" opacity=".5" stroke="currentColor"></path>
-<rect fill="#269780" fill-opacity=".055" height="145" rx="7" stroke="#269780" stroke-opacity=".65" width="160" x="8" y="158"></rect>
-<text fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" x="88" y="181">误差分析内容</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="207">绝对误差 / 误差限</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="232">相对误差</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="257">有效数字</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="282">误差传播</text>
-<rect fill="#D97706" fill-opacity=".055" height="145" rx="7" stroke="#D97706" stroke-opacity=".65" width="160" x="182" y="158"></rect>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="262" y="207">减少误差</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="262" y="239">减少运算量</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="262" y="271">秦九韶算法</text>
-</svg>
-</details><p class="muted">第一章主线：先认识误差、衡量误差，再掌握减少计算误差的原则。</p>
+<details class="map-fold chapter-map" id="chapter-map" open="">
+<summary><span>本章知识脉络</span><small>顺着正文走一遍</small></summary>
+<div class="kmap">
+<div class="kmap-head"><span class="kmap-label">本章主线</span><h3>先量清误差，再让计算少丢精度</h3><p>计算得到的常是近似值，先要说明它离准确值多远、相对自身规模有多大；再把有效数字、误差传播讲清，最后落实到少丢精度的算法设计。</p></div>
+<div class="kmap-thread"><h4 class="kmap-caption">顺着正文走一遍</h4><ol class="kmap-flow">
+<li><strong><a href="#sec-1">绝对误差与相对误差</a></strong><p>实际值未知，单看绝对误差又难比较不同量级的精度，所以既用误差限给偏差定上界，又用相对误差看偏差占本身多大。</p><span class="kmap-cue">题面常见：已知准确值、近似值或测量范围，求绝对误差、相对误差或误差限。</span></li>
+<li><strong><a href="#sec-2">有效数字</a></strong><p>误差限只说明偏差范围，还不便说可靠到哪一位，于是把近似数写成标准形式，用末位半个单位或相对误差限来确定有效数字。</p><span class="kmap-cue">题面常见：问近似值有几位有效数字、至少取几位，或由相对误差限反推位数、精确到哪一位。</span></li>
+<li><strong><a href="#sec-3">误差传播</a></strong><p>单个量的误差已知，但结果常由多个量经函数或四则运算得到，输入偏差会传到输出；一阶传播给出误差估计，也揭示相近数相减的危险。</p><span class="kmap-cue">题面常见：给 f(x₁,…,xₙ) 或 a±b、a×b、a/b、xⁿ，求误差限或相对误差。</span></li>
+<li><strong><a href="#sec-4">数值计算原则</a></strong><p>传播分析暴露了相近数相消和误差积累，于是先恒等变形避免危险运算，再用秦九韶嵌套等稳定算法减少运算与舍入。</p><span class="kmap-cue">题面常见：改写 10−√99、√(x+1)−√x，或要求把多项式写成嵌套形式、减少乘法次数、判断数值稳定性。</span></li>
+</ol></div>
+<p class="kmap-rule"><strong>串起来｜</strong>先量误差→用有效数字统一精度语言→追踪误差传播→据此改进算法与运算，让结果更可靠。</p>
+</div></details><p class="muted">第一章主线：先认识误差、衡量误差，再掌握减少计算误差的原则。</p>
 <h3 id="sec-1" data-group="sec-1" data-priority="hot">1. 绝对误差与相对误差</h3><p>设 <i>x*</i> 为准确值，<i>x</i> 为近似值。</p>
 <p>误差：</p><div class="formula"><math display="block"><mi>e</mi><mo>=</mo><msup><mi>x</mi><mo>*</mo></msup><mo>−</mo><mi>x</mi></math></div>
 <p>绝对误差限：</p><div class="formula"><math display="block"><mrow data-bar-group="true"><mo stretchy="true">|</mo><msup><mi>x</mi><mo>*</mo></msup><mo>−</mo><mi>x</mi><mo stretchy="true">|</mo></mrow><mo>≤</mo><mi>ε</mi></math></div>

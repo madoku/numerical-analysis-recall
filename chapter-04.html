@@ -64,30 +64,19 @@
     </aside>
     <button class="toc-backdrop" id="tocBackdrop" type="button" aria-label="关闭本章目录" tabindex="-1"></button>
     <article class="notes-card">
-<details class="map-fold" id="chapter-map" open="" style="--map-ratio:1.090909"><summary><span>本章知识导图</span></summary><svg aria-label="第四章知识导图：幂法与反幂法两条主线" role="img" style="width:100%;max-width:520px" viewbox="0 0 360 330">
-<rect fill="#3984d5" fill-opacity=".13" height="42" rx="7" stroke="#3984d5" width="230" x="65" y="8"></rect>
-<text fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle" x="180" y="34">矩阵特征值与特征向量的计算</text>
-<path d="M180 50 V72 H88 V96 M180 72 H272 V96" fill="none" opacity=".55" stroke="currentColor"></path>
-<rect fill="#269780" fill-opacity=".12" height="40" rx="6" stroke="#269780" width="140" x="18" y="96"></rect>
-<text fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" x="88" y="121">幂法</text>
-<rect fill="#D97706" fill-opacity=".12" height="40" rx="6" stroke="#D97706" width="140" x="202" y="96"></rect>
-<text fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle" x="272" y="121">反幂法</text>
-<path d="M88 136 V158 M272 136 V158" opacity=".45" stroke="currentColor"></path>
-<rect fill="#269780" fill-opacity=".07" height="42" rx="5" stroke="#269780" stroke-opacity=".5" width="140" x="18" y="158"></rect>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="184">求按模最大特征值</text>
-<rect fill="#D97706" fill-opacity=".07" height="42" rx="5" stroke="#D97706" stroke-opacity=".5" width="140" x="202" y="158"></rect>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="272" y="184">求按模最小特征值</text>
-<path d="M88 200 V220 M272 200 V220" opacity=".45" stroke="currentColor"></path>
-<rect fill="#269780" fill-opacity=".05" height="86" rx="5" stroke="#269780" stroke-opacity=".4" width="140" x="18" y="220"></rect>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="242">标准化与收敛条件</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="263">原点移位法</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="88" y="284">Aitken 加速法</text>
-<rect fill="#D97706" fill-opacity=".05" height="86" rx="5" stroke="#D97706" stroke-opacity=".4" width="140" x="202" y="220"></rect>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="272" y="242">LU 分解与方程组求解</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="272" y="263">标准化与特征向量</text>
-<text fill="currentColor" font-size="12" text-anchor="middle" x="272" y="284">带原点移位的反幂法</text>
-</svg>
-</details><h3 id="sec-1" data-group="sec-1" data-priority="hot">§4.1.1 幂法</h3>
+<details class="map-fold chapter-map" id="chapter-map" open="">
+<summary><span>本章知识脉络</span><small>顺着正文走一遍</small></summary>
+<div class="kmap">
+<div class="kmap-head"><span class="kmap-label">本章主线</span><h3>不展开特征多项式：让矩阵反复筛出目标特征方向</h3><p>高阶矩阵的特征方程难展开、难求根，而问题常只关心按模最大、最小或某个近似值附近的特征对。于是让矩阵作用于向量，先让主特征方向占主导，再按需要加速度、换成逆矩阵或搬移原点。</p></div>
+<div class="kmap-thread"><h4 class="kmap-caption">顺着正文走一遍</h4><ol class="kmap-flow">
+<li><strong><a href="#sec-1">幂法：让主方向占主导</a></strong><p>主特征值按模严格最大且初值在主特征方向的分量不为零时，反复乘 A 会让非主分量按 (λᵢ/λ₁)ᵏ 相对衰减，主特征向量方向占主导。为防幂次溢出并读出 λ₁，每轮用最大模分量的带符号原值去除向量。</p><span class="kmap-cue">题面常见：求按模最大特征值及特征向量、给初值做幂迭代、标准化后读数。</span></li>
+<li><strong><a href="#sec-2-1">原点移位：嫌慢先挪谱</a></strong><p>幂法快慢由 |λ₂/λ₁| 决定，接近 1 就慢；改对 A−λ₀I 用幂法，特征值整体平移、特征向量不变，合适移位能拉开目标与次大者的相对差距。算出主特征值后要加回 λ₀；λ₀选不好会让别的特征值反占主导。</p><span class="kmap-cue">题面常见：给移位量 λ₀、求 A−λ₀I 的主特征值、用移位加速。</span></li>
+<li><strong><a href="#sec-2-2">Aitken：再推快一点</a></strong><p>幂法收敛时，特征值近似序列往往线性收敛，于是用连续三个近似值做外推，消去主要的几何误差。它只加速已线性收敛的序列，不改变幂法本身的收敛条件。</p><span class="kmap-cue">题面常见：给连续三个特征值近似求加速值、幂法序列外推。</span></li>
+<li><strong><a href="#sec-3">反幂法：要求最小怎么办</a></strong><p>幂法只能抓按模最大的特征值；若 A 可逆，A⁻¹ 的特征值恰为原特征值的倒数，最小的模就变成最大的模。计算时不显式求逆：LU 只做一次，每轮解 Ax=y，再归一化并用 μ 的倒数还原 λ。</p><span class="kmap-cue">题面常见：求按模最小特征值及特征向量、A⁻¹y 反复出现、LU 回代。</span></li>
+<li><strong><a href="#sec-4">移位反幂：只要 λ* 附近</a></strong><p>反幂法只能找按模最小的；若只关心某个近似值 λ* 附近的特征值，就对 B=A−λ*I 做反幂：离 λ* 最近的原特征值成为 B 按模最小的，倒数后占主导。λ*须接近目标且不等于特征值；每轮解 Bx=y，最后把 λ*加回去。</p><span class="kmap-cue">题面常见：求距 2.93 最近的特征值、已知近似值 λ* 精化特征对。</span></li>
+</ol></div>
+<p class="kmap-rule"><strong>串起来｜</strong>要求最大，就用幂法让主方向反复乘出来；嫌慢先移位改谱间距，或对收敛序列做 Aitken 外推；要求最小，就改看 A⁻¹做反幂；只要某个 λ* 附近，就把原点搬到 λ* 再反幂。</p>
+</div></details><h3 id="sec-1" data-group="sec-1" data-priority="hot">§4.1.1 幂法</h3>
 <h4 id="sec-1-1" data-group="sec-1">基本概念</h4>
 <div class="study-grid">
 <div class="study-card"><strong>特征值与特征向量</strong><div class="formula"><math display="block"><mrow><mi>A</mi><mi>u</mi><mo>=</mo><mi>λ</mi><mi>u</mi></mrow></math></div><p>矩阵 A 乘以非零向量 u，结果等于 λ 倍的 u：</p><p>λ 是特征值，u 是对应的特征向量。</p></div>
