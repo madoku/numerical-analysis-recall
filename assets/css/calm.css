@@ -843,3 +843,12 @@ body.recall .formula.is-quiz:not(.revealed) .recall-label::before { content: "æŠ
 mjx-container.MathJax { display: inline-block; position: relative; margin: 0; padding: 0; line-height: 0; text-indent: 0; text-align: left; direction: ltr; }
 mjx-container.MathJax[display="true"] { display: block; max-width: 100%; margin: 0.18em 0; overflow-x: auto; overflow-y: hidden; text-align: center; }
 mjx-container.MathJax > svg { display: inline; max-width: 100%; height: auto; overflow: visible; }
+.formula-multiline { padding-top: 12px; padding-bottom: 12px; }
+.formula-multiline > mjx-container.MathJax[display="true"] { overflow-x: auto; padding-bottom: 2px; }
+.formula-aside { display: block; margin-top: 2px; color: var(--accent-2); font-size: 13.5px; font-weight: 700; line-height: 1.7; text-align: center; }
+@media (max-width: 720px) {
+  /* Never shrink a whole display formula into unreadable tiny type.
+     A formula wider than the phone can be scrolled sideways at normal size. */
+  mjx-container.MathJax[display="true"] { text-align: left; }
+  mjx-container.MathJax[display="true"] > svg { max-width: none; }
+}
