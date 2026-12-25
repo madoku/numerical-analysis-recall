@@ -38,7 +38,7 @@
       </label>
     </div>
     <p class="chapter-lead">求特征值不必展开特征多项式：幂法反复乘矩阵找主特征值，反幂法找最小，移位可以找附近的值。</p>
-    <div class="chapter-meta-row"><span class="fact-chip">4 个小节</span><span class="fact-chip">54 个公式</span></div>
+    <div class="chapter-meta-row"><span class="fact-chip">4 个小节</span><span class="fact-chip">56 个公式</span></div>
     <p class="study-hint">整章可随时翻阅。用目录跳转，想自测时点“遮住公式”；记住哪节就勾哪节。</p>
   </header>
   <div class="chapter-layout">
@@ -49,7 +49,7 @@
       </div>
       <nav class="toc-nav" aria-label="本章小节导航">
         <ol class="toc-groups">
-<li class="toc-group active open" data-section="sec-1"><div class="toc-row"><a class="toc-link" href="#sec-1" data-target="sec-1"><span class="toc-num" aria-hidden="true">01</span><span class="toc-label">§4.1.1 幂法</span></a><button class="toc-expand" type="button" aria-expanded="true" aria-controls="toc-sub-sec-1" aria-label="展开或收起：§4.1.1 幂法"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-1"><li><a class="toc-sublink" href="#sec-1-1" data-target="sec-1-1">基本概念</a></li><li><a class="toc-sublink" href="#sec-1-2" data-target="sec-1-2">幂法计算流程</a></li><li><a class="toc-sublink" href="#sec-1-3" data-target="sec-1-3">5. 例题：完整计算</a></li><li><a class="toc-sublink" href="#sec-1-4" data-target="sec-1-4">6. 后续迭代结果</a></li><li><a class="toc-sublink" href="#sec-1-5" data-target="sec-1-5">§4.1.1 幂法适用条件与收敛速度</a></li></ul></li>
+<li class="toc-group active open" data-section="sec-1"><div class="toc-row"><a class="toc-link" href="#sec-1" data-target="sec-1"><span class="toc-num" aria-hidden="true">01</span><span class="toc-label">§4.1.1 幂法</span></a><button class="toc-expand" type="button" aria-expanded="true" aria-controls="toc-sub-sec-1" aria-label="展开或收起：§4.1.1 幂法"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-1"><li><a class="toc-sublink" href="#sec-1-1" data-target="sec-1-1">基本概念</a></li><li><a class="toc-sublink" href="#sec-1-2" data-target="sec-1-2">幂法计算流程</a></li><li><a class="toc-sublink" href="#sec-1-3" data-target="sec-1-3">5. 例题：完整计算</a></li><li><a class="toc-sublink" href="#sec-1-5" data-target="sec-1-5">§4.1.1 幂法适用条件与收敛速度</a></li></ul></li>
 <li class="toc-group" data-section="sec-2"><div class="toc-row"><a class="toc-link" href="#sec-2" data-target="sec-2"><span class="toc-num" aria-hidden="true">02</span><span class="toc-label">§4.1.2 幂法的加速</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-2" aria-label="展开或收起：§4.1.2 幂法的加速"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-2"><li><a class="toc-sublink" href="#sec-2-1" data-target="sec-2-1">1. 原点移位法</a></li><li><a class="toc-sublink" href="#sec-2-2" data-target="sec-2-2">2. Aitken（艾特肯）加速法</a></li></ul></li>
 <li class="toc-group" data-section="sec-3"><div class="toc-row"><a class="toc-link" href="#sec-3" data-target="sec-3"><span class="toc-num" aria-hidden="true">03</span><span class="toc-label">§4.1.3 反幂法</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-3" aria-label="展开或收起：§4.1.3 反幂法"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-3"><li><a class="toc-sublink" href="#sec-3-1" data-target="sec-3-1">一、基本原理</a></li><li><a class="toc-sublink" href="#sec-3-2" data-target="sec-3-2">二、反幂法计算流程</a></li><li><a class="toc-sublink" href="#sec-3-3" data-target="sec-3-3">三、例题：求按模最小的特征值</a></li></ul></li>
 <li class="toc-group" data-section="sec-4"><div class="toc-row"><a class="toc-link" href="#sec-4" data-target="sec-4"><span class="toc-num" aria-hidden="true">04</span><span class="toc-label">带原点移位的反幂法</span></a><button class="toc-expand" type="button" aria-expanded="false" aria-controls="toc-sub-sec-4" aria-label="展开或收起：带原点移位的反幂法"><span aria-hidden="true">⌄</span></button></div><ul class="toc-sub" id="toc-sub-sec-4"><li><a class="toc-sublink" href="#sec-4-1" data-target="sec-4-1">一、基本原理</a></li><li><a class="toc-sublink" href="#sec-4-2" data-target="sec-4-2">二、计算流程</a></li><li><a class="toc-sublink" href="#sec-4-3" data-target="sec-4-3">三、与普通反幂法对比</a></li><li><a class="toc-sublink" href="#sec-4-4" data-target="sec-4-4">四、例题</a></li></ul></li>
@@ -116,27 +116,41 @@
 <p>若题目给的是未归一化的近似特征向量 x（不是上面已经标准化的 uₖ₋₁），先算 y=Ax。取 |yᵣ|=maxᵢ|yᵢ|，用同一分量的比值估计 λ；不能把最大分量 yᵣ 直接当作 μₖ 或 λ。</p>
 <div class="formula"><math display="block"><mrow><mi>y</mi><mo>=</mo><mi>A</mi><mi>x</mi><mo>,</mo><mspace width="1em"></mspace><mi>λ</mi><mo>≈</mo><mfrac><msub><mi>y</mi><mi>r</mi></msub><msub><mi>x</mi><mi>r</mi></msub></mfrac></mrow></math></div>
 <p class="tip">对比：标准化后才有 λ≈μₖ（μₖ 是最大模分量的带符号原值）；未标准化时要用 yᵣ 除以对应的 xᵣ。</p></div>
-<h4 id="sec-1-3" data-group="sec-1">5. 例题：完整计算</h4>
+<section class="exam-card example-card">
+<div class="exam-card-head"><span class="exam-badge example-badge">例题</span><h4 class="exam-source" id="sec-1-3" data-group="sec-1">5. 例题：幂法完整计算（含后续迭代结果）</h4></div>
+<div class="exam-question">
 <p>用幂法求下列矩阵按模最大的特征值及对应特征向量：</p>
 <div class="formula"><math display="block"><mrow><mi>A</mi><mo>=</mo><mo>(</mo><mtable columnalign="center" rowspacing="0.35em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>10</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>6</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
 <p>初始向量：</p>
 <div class="formula"><math display="block"><mrow><msub><mi>u</mi><mn>0</mn></msub><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
-<div class="lab-slot" data-lab="power-ppt"></div><h4 id="sec-1-4" data-group="sec-1">6. 后续迭代结果</h4>
-<div class="tablewrap"><table><thead><tr><th>k</th><th>μₖ</th><th>uₖᵀ</th></tr></thead><tbody>
-<tr><td>1</td><td>4</td><td>(0.5, 1, 0.25)</td></tr>
-<tr><td>2</td><td>9</td><td>(0.5, 1, 0.8611)</td></tr>
-<tr><td>3</td><td>11.4444</td><td>(0.5, 1, 0.7306)</td></tr>
-<tr><td>4</td><td>10.9223</td><td>(0.5, 1, 0.7536)</td></tr>
-<tr><td>5</td><td>11.0142</td><td>(0.5, 1, 0.7494)</td></tr>
-<tr><td>6</td><td>10.9974</td><td>(0.5, 1, 0.7501)</td></tr>
-<tr><td>7</td><td>11.0005</td><td>(0.5, 1, 0.7500)</td></tr>
-<tr><td>8</td><td>10.9999</td><td>(0.5, 1, 0.7500)</td></tr>
-<tr><td>9</td><td>11.0000</td><td>(0.5, 1, 0.7500)</td></tr>
+</div>
+<div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div>
+<div class="exam-answer" hidden>
+<p><strong>解：</strong>幂法每轮先作矩阵乘向量 <math><msub><mi>v</mi><mi>k</mi></msub><mo>=</mo><mi>A</mi><msub><mi>u</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></math>；取绝对值最大的分量，把该分量的带符号原值记为 μₖ；再归一化 uₖ=vₖ/μₖ，并以 λ₁≈μₖ 作为主特征值的近似。</p>
+<p><strong>第 1 轮：</strong>v₁=Au₀=(2×0+3×0+2×1，10×0+3×0+4×1，3×0+6×0+1×1)ᵀ=(2，4，1)ᵀ。因为 |4| 最大，所以 μ₁=4；标准化得 u₁=v₁/μ₁=(2/4，4/4，1/4)ᵀ=(0.5，1，0.25)ᵀ，此时 λ₁≈μ₁=4。</p>
+<p><strong>第 2 轮：</strong>v₂=Au₁=(2×0.5+3×1+2×0.25，10×0.5+3×1+4×0.25，3×0.5+6×1+1×0.25)ᵀ=(4.5，9，7.75)ᵀ。因为 |9| 最大，所以 μ₂=9；标准化得 u₂=v₂/μ₂=(4.5/9，9/9，7.75/9)ᵀ=(0.5，1，0.861111…)ᵀ≈(0.5，1，0.8611)ᵀ，此时 λ₁≈μ₂=9。</p>
+<p>前两轮的“乘 A → 取最大模分量 → 归一化”可在下面交互重播中逐步核对：</p>
+<div class="lab-slot" data-lab="power-ppt"></div>
+<p><strong>后续迭代结果（原第 6 小节）：</strong>继续按 vₖ=Auₖ₋₁、μₖ=vₖᵣ（|vₖᵣ| 最大）、uₖ=vₖ/μₖ 递推。为避免舍入误差累积，按未舍入的向量计算，表中保留四位小数：</p>
+<div class="tablewrap"><table><thead><tr><th>k</th><th>vₖᵀ=Auₖ₋₁</th><th>μₖ</th><th>uₖᵀ</th></tr></thead><tbody>
+<tr><td>1</td><td>(2.0000, 4.0000, 1.0000)</td><td>4.0000</td><td>(0.5000, 1.0000, 0.2500)</td></tr>
+<tr><td>2</td><td>(4.5000, 9.0000, 7.7500)</td><td>9.0000</td><td>(0.5000, 1.0000, 0.8611)</td></tr>
+<tr><td>3</td><td>(5.7222, 11.4444, 8.3611)</td><td>11.4444</td><td>(0.5000, 1.0000, 0.7306)</td></tr>
+<tr><td>4</td><td>(5.4612, 10.9223, 8.2306)</td><td>10.9223</td><td>(0.5000, 1.0000, 0.7536)</td></tr>
+<tr><td>5</td><td>(5.5071, 11.0142, 8.2536)</td><td>11.0142</td><td>(0.5000, 1.0000, 0.7494)</td></tr>
+<tr><td>6</td><td>(5.4987, 10.9974, 8.2494)</td><td>10.9974</td><td>(0.5000, 1.0000, 0.7501)</td></tr>
+<tr><td>7</td><td>(5.5002, 11.0005, 8.2501)</td><td>11.0005</td><td>(0.5000, 1.0000, 0.7500)</td></tr>
+<tr><td>8</td><td>(5.5000, 10.9999, 8.2500)</td><td>10.9999</td><td>(0.5000, 1.0000, 0.7500)</td></tr>
+<tr><td>9</td><td>(5.5000, 11.0000, 8.2500)</td><td>11.0000</td><td>(0.5000, 1.0000, 0.7500)</td></tr>
 </tbody></table></div>
 <div class="study-card"><strong>最终近似结果</strong>
 <div class="formula"><math display="block"><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>≈</mo><mn>11</mn></mrow></math></div>
 <div class="formula"><math display="block"><mrow><mi>u</mi><mo>≈</mo><mo>(</mo><mtable><mtr><mtd><mn>0.5</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0.75</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div></div>
-<p>例题中持续比较相邻两次的特征值近似值，达到前面流程给出的精度要求后停止。</p><h4 id="sec-1-5" data-group="sec-1">§4.1.1 幂法适用条件与收敛速度</h4>
+<p>从表中可见，μₖ 逐步逼近 11，uₖ 逐步稳定到 (0.5，1，0.75)ᵀ。未舍入的相邻几次近似为 μ₇≈11.0004697、μ₈≈10.9999146、μ₉≈11.0000155，偏差迅速减小。题目未给具体停机精度，实际解题时比较相邻两次特征值近似，达到所给精度即可停止；本题极限结果为 λ₁≈11，对应特征向量 u≈(0.5，1，0.75)ᵀ。</p>
+<p><strong>核对：</strong>该矩阵的特征多项式为 (λ−11)(λ+2)(λ+3)，特征值为 11、−2、−3，按模最大的是 11（|11|&gt;|−3|&gt;|−2|）。又 A(0.5，1，0.75)ᵀ=(5.5，11，8.25)ᵀ=11(0.5，1，0.75)ᵀ，所以上述特征值与特征向量正确。</p>
+</div>
+</section>
+<h4 id="sec-1-5" data-group="sec-1">§4.1.1 幂法适用条件与收敛速度</h4>
 <p><strong>1. 收敛条件</strong></p>
 <p>记住三个条件：</p>
 <ul>
@@ -162,8 +176,20 @@
 <p>对线性收敛的数列，利用连续三个近似值 αₖ、αₖ₊₁、αₖ₊₂，计算更快收敛的近似值：</p>
 <div class="formula"><math display="block"><mrow><msub><mover><mi>α</mi><mo>^</mo></mover><mi>k</mi></msub><mo>=</mo><msub><mi>α</mi><mi>k</mi></msub><mo>−</mo><mfrac><msup><mrow><mo>(</mo><msub><mi>α</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>α</mi><mi>k</mi></msub><mo>)</mo></mrow><mn>2</mn></msup><mrow><msub><mi>α</mi><mrow><mi>k</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>−</mo><mn>2</mn><msub><mi>α</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>α</mi><mi>k</mi></msub></mrow></mfrac></mrow></math></div>
 <p><strong>口诀：</strong>前项减，差平方；后减二中加前。</p>
-<p>例：取 αₖ=10，αₖ₊₁=10.8，αₖ₊₂=10.96。</p>
-<div class="formula"><math display="block"><mrow><msub><mover><mi>α</mi><mo>^</mo></mover><mi>k</mi></msub><mo>=</mo><mn>10</mn><mo>−</mo><mfrac><msup><mrow><mo>(</mo><mn>10.8</mn><mo>−</mo><mn>10</mn><mo>)</mo></mrow><mn>2</mn></msup><mrow><mn>10.96</mn><mo>−</mo><mn>2</mn><mo>×</mo><mn>10.8</mn><mo>+</mo><mn>10</mn></mrow></mfrac><mo>=</mo><mn>11</mn></mrow></math></div>
+<section class="exam-card example-card">
+<div class="exam-card-head"><span class="exam-badge example-badge">例题</span><span class="exam-source">Aitken 加速小例：已知三个连续近似值，求加速值</span></div>
+<div class="exam-question">
+<p>对线性收敛数列，已知连续三个近似值 αₖ=10，αₖ₊₁=10.8，αₖ₊₂=10.96，求 Aitken（艾特肯）加速值 α̂ₖ。</p>
+</div>
+<div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div>
+<div class="exam-answer" hidden>
+<p><strong>解：</strong>线性收敛数列的三个连续近似值为 αₖ、αₖ₊₁、αₖ₊₂ 时，Aitken 加速公式为</p>
+<div class="formula"><math display="block"><mrow><msub><mover><mi>α</mi><mo>^</mo></mover><mi>k</mi></msub><mo>=</mo><msub><mi>α</mi><mi>k</mi></msub><mo>−</mo><mfrac><msup><mrow><mo>(</mo><msub><mi>α</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>α</mi><mi>k</mi></msub><mo>)</mo></mrow><mn>2</mn></msup><mrow><msub><mi>α</mi><mrow><mi>k</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>−</mo><mn>2</mn><msub><mi>α</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>α</mi><mi>k</mi></msub></mrow></mfrac></mrow></math></div>
+<p>先分别算分子、分母：αₖ₊₁−αₖ=10.8−10=0.8，故 (αₖ₊₁−αₖ)²=0.8²=0.64；分母为 αₖ₊₂−2αₖ₊₁+αₖ=10.96−2×10.8+10=10.96−21.6+10=−0.64。代入得：</p>
+<div class="formula"><math display="block"><mrow><msub><mover><mi>α</mi><mo>^</mo></mover><mi>k</mi></msub><mo>=</mo><mn>10</mn><mo>−</mo><mfrac><msup><mrow><mo>(</mo><mn>10.8</mn><mo>−</mo><mn>10</mn><mo>)</mo></mrow><mn>2</mn></msup><mrow><mn>10.96</mn><mo>−</mo><mn>2</mn><mo>×</mo><mn>10.8</mn><mo>+</mo><mn>10</mn></mrow></mfrac><mo>=</mo><mn>10</mn><mo>−</mo><mfrac><mn>0.64</mn><mrow><mo>−</mo><mn>0.64</mn></mrow></mfrac><mo>=</mo><mn>11</mn></mrow></math></div>
+<p>因此加速后的近似值为 α̂ₖ=11。计算时分母不能为 0；Aitken 加速要求原数列线性收敛。</p>
+</div>
+</section>
 <p>注意：Aitken 加速要求原数列线性收敛；幂法的 Aitken 算法就是不断更新三个连续近似值，再计算加速值。</p>
 <h3 id="sec-3" data-group="sec-3" data-priority="hot">§4.1.3 反幂法</h3>
 <h4 id="sec-3-1" data-group="sec-3">一、基本原理</h4>
@@ -195,32 +221,50 @@
 <div class="formula"><math display="block"><mrow><msub><mi>λ</mi><mi>k</mi></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>μ</mi><mi>k</mi></msub></mfrac></mrow></math></div>
 <p>比较相邻两次特征值近似，满足精度要求就停止。</p>
 <p class="tip">LU 分解只做一次；每轮重复解 Lz=y，再解 Ux=z。不要显式求 A⁻¹。</p>
-<h4 id="sec-3-3" data-group="sec-3">三、例题：求按模最小的特征值</h4>
-<p>给定</p>
+<section class="exam-card example-card">
+<div class="exam-card-head"><span class="exam-badge example-badge">例题</span><h4 class="exam-source" id="sec-3-3" data-group="sec-3">三、例题：求按模最小的特征值</h4></div>
+<div class="exam-question">
+<p>用反幂法求下列矩阵按模最小的特征值及对应特征向量：</p>
 <div class="formula"><math display="block"><mrow><mi>A</mi><mo>=</mo><mo>(</mo><mtable columnalign="center" rowspacing="0.35em"><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
-<p>初始向量：</p>
+<p>取初始向量：</p>
 <div class="formula"><math display="block"><mrow><msup><mi>y</mi><mn>0</mn></msup><mo>=</mo><msup><mi>x</mi><mn>0</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
-<p>LU 分解结果：</p>
+</div>
+<div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div>
+<div class="exam-answer" hidden>
+<p><strong>解：</strong>若 Au=λu 且 A 可逆，则 A⁻¹u=λ⁻¹u。因此对 A⁻¹ 作幂法，其按模最大的特征值就是 A 按模最小特征值的倒数，特征向量不变。实际计算不显式求逆，而解 A x⁽ᵏ⁾=y⁽ᵏ⁻¹⁾：每轮先解 Lz=y⁽ᵏ⁻¹⁾，再解 Ux⁽ᵏ⁾=z；取 x⁽ᵏ⁾ 的最大模分量（保留符号）为 μₖ，则 λₖ=1/μₖ，并归一化 y⁽ᵏ⁾=x⁽ᵏ⁾/μₖ。LU 分解只需做一次。</p>
+<p><strong>LU 分解：</strong>对 A 作 Doolittle 分解，l₃₂=(−1)/2=−1/2，u₃₃=2−(−1/2)(−1)=3/2，得</p>
 <div class="formula"><math display="block"><mrow><mi>L</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mfrac><mrow><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo><mspace width="1.5em"></mspace><mi>U</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mfrac><mn>3</mn><mn>2</mn></mfrac></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
-<strong>第一次迭代</strong>
-<p>先解 <math><mi>L</mi><mi>z</mi><mo>=</mo><msup><mi>y</mi><mn>0</mn></msup></math>，得到：</p>
+<p><strong>第 1 轮：</strong>先解 <math><mi>L</mi><mi>z</mi><mo>=</mo><msup><mi>y</mi><mn>0</mn></msup></math>。前代得 z₁=0，z₂=0，z₃=1−(−1/2)×0=1，即</p>
 <div class="formula"><math display="block"><mrow><mi>z</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
-<p>再解 <math><mi>U</mi><msup><mi>x</mi><mn>1</mn></msup><mo>=</mo><mi>z</mi></math>，得到：</p>
+<p>再回代 <math><mi>U</mi><msup><mi>x</mi><mn>1</mn></msup><mo>=</mo><mi>z</mi></math>：由 (3/2)x₃=1 得 x₃=2/3；由 2x₂−x₃=0 得 x₂=1/3；由 2x₁−x₂=0 得 x₁=1/6。因此</p>
 <div class="formula"><math display="block"><mrow><msup><mi>x</mi><mn>1</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mfrac><mn>1</mn><mn>6</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>2</mn><mn>3</mn></mfrac></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
 <p>取最大绝对分量：</p>
 <div class="formula"><math display="block"><mrow><msub><mi>μ</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>λ</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>μ</mi><mn>1</mn></msub></mfrac><mo>=</mo><mn>1.5</mn></mrow></math></div>
 <p>标准化：</p>
 <div class="formula"><math display="block"><mrow><msup><mi>y</mi><mn>1</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mfrac><mn>1</mn><mn>4</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
-<strong>第二次迭代</strong>
-<p>重复解 <math><mi>L</mi><mi>z</mi><mo>=</mo><msup><mi>y</mi><mn>1</mn></msup></math>，得到：</p>
+<p><strong>第 2 轮：</strong>解 <math><mi>L</mi><mi>z</mi><mo>=</mo><msup><mi>y</mi><mn>1</mn></msup></math>，前代得 z₁=1/4，z₂=1/2，z₃=1−(−1/2)(1/2)=5/4，即</p>
 <div class="formula"><math display="block"><mrow><mi>z</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mfrac><mn>1</mn><mn>4</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>5</mn><mn>4</mn></mfrac></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
-<p>再解 <math><mi>U</mi><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mi>z</mi></math>，得到：</p>
+<p>再回代 <math><mi>U</mi><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mi>z</mi></math>：由 (3/2)x₃=5/4 得 x₃=5/6；由 2x₂−x₃=1/2 得 2x₂=1/2+5/6=4/3，x₂=2/3；由 2x₁−x₂=1/4 得 2x₁=1/4+2/3=11/12，x₁=11/24。因此</p>
 <div class="formula"><math display="block"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mfrac><mn>11</mn><mn>24</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>2</mn><mn>3</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>5</mn><mn>6</mn></mfrac></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
 <div class="formula"><math display="block"><mrow><msub><mi>μ</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>5</mn><mn>6</mn></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>λ</mi><mn>2</mn></msub><mo>=</mo><mn>1.2</mn></mrow></math></div>
 <div class="formula"><math display="block"><mrow><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mfrac><mn>11</mn><mn>20</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>4</mn><mn>5</mn></mfrac></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
-<p>后续继续迭代，特征值近似依次趋近于 1。</p>
-<div class="tablewrap"><table><thead><tr><th>k</th><th>特征值近似 λₖ</th></tr></thead><tbody><tr><td>1</td><td>1.5000</td></tr><tr><td>2</td><td>1.2000</td></tr><tr><td>3</td><td>1.0714</td></tr><tr><td>4</td><td>1.0244</td></tr><tr><td>5</td><td>1.0082</td></tr><tr><td>6</td><td>1.0027</td></tr><tr><td>7</td><td>1.0009</td></tr><tr><td>8</td><td>1.0003</td></tr><tr><td>9</td><td>1.0001</td></tr><tr><td>10</td><td>1.0000</td></tr></tbody></table></div>
-<div class="study-card"><strong>本题结论</strong><p>按模最小特征值约为 1，对应特征向量可取：</p><div class="formula"><math display="block"><mrow><mi>u</mi><mo>≈</mo><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div></div>
+<p>以后每轮重复“解 Lz=y⁽ᵏ⁻¹⁾、解 Ux⁽ᵏ⁾=z、取 μₖ、算 λₖ=1/μₖ、归一化 y⁽ᵏ⁾”。按精确递推值计算，结果如下（表中保留四位小数）：</p>
+<div class="tablewrap"><table><thead><tr><th>k</th><th>μₖ</th><th>λₖ=1/μₖ</th><th>y⁽ᵏ⁾ᵀ</th></tr></thead><tbody>
+<tr><td>1</td><td>0.6667</td><td>1.5000</td><td>(0.2500, 0.5000, 1.0000)</td></tr>
+<tr><td>2</td><td>0.8333</td><td>1.2000</td><td>(0.5500, 0.8000, 1.0000)</td></tr>
+<tr><td>3</td><td>0.9333</td><td>1.0714</td><td>(0.7589, 0.9286, 1.0000)</td></tr>
+<tr><td>4</td><td>0.9762</td><td>1.0244</td><td>(0.8765, 0.9756, 1.0000)</td></tr>
+<tr><td>5</td><td>0.9919</td><td>1.0082</td><td>(0.9378, 0.9918, 1.0000)</td></tr>
+<tr><td>6</td><td>0.9973</td><td>1.0027</td><td>(0.9688, 0.9973, 1.0000)</td></tr>
+<tr><td>7</td><td>0.9991</td><td>1.0009</td><td>(0.9844, 0.9991, 1.0000)</td></tr>
+<tr><td>8</td><td>0.9997</td><td>1.0003</td><td>(0.9922, 0.9997, 1.0000)</td></tr>
+<tr><td>9</td><td>0.9999</td><td>1.0001</td><td>(0.9961, 0.9999, 1.0000)</td></tr>
+<tr><td>10</td><td>1.0000</td><td>1.0000</td><td>(0.9980, 1.0000, 1.0000)</td></tr>
+</tbody></table></div>
+<p>由表可见，μₖ 趋近于 1，λₖ=1/μₖ 趋近于 1，标准化向量 y⁽ᵏ⁾ 的三个分量趋于相等。例如第 10 轮的未舍入值约为 y⁽¹⁰⁾≈(0.9980469，0.9999661，1.0000000)ᵀ；继续迭代，极限为 (1，1，1)ᵀ。</p>
+<div class="study-card"><strong>本题结论与核对</strong><p>按模最小的特征值约为 1，对应特征向量可取：</p><div class="formula"><math display="block"><mrow><mi>u</mi><mo>≈</mo><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div><p>核对：A 的特征值为 1、2、3，按模最小的是 1；且 A(1，1，1)ᵀ=(1，1，1)ᵀ，所以结果正确。</p></div>
+</div>
+</section>
 <h3 id="sec-4" data-group="sec-4" data-priority="hot">带原点移位的反幂法</h3>
 <h4 id="sec-4-1" data-group="sec-4">一、基本原理</h4>
 <p>若 λᵢ 是 A 的特征值，则 λᵢ−λ* 是矩阵 A−λ*I 的特征值。</p>
@@ -242,28 +286,49 @@
 <tr><td>特征值近似</td><td>1/μₖ</td><td>λ*+1/μₖ</td></tr>
 <tr><td>特征向量</td><td>收敛后的 y</td><td>收敛后的 y</td></tr>
 </tbody></table></div>
-<h4 id="sec-4-4" data-group="sec-4">四、例题</h4>
-<p>求矩阵距离 2.93 最近的特征值及对应特征向量：</p>
+<section class="exam-card example-card">
+<div class="exam-card-head"><span class="exam-badge example-badge">例题</span><h4 class="exam-source" id="sec-4-4" data-group="sec-4">四、例题：带原点移位的反幂法</h4></div>
+<div class="exam-question">
+<p>用带原点移位的反幂法求下列矩阵距离 2.93 最近的特征值及对应特征向量：</p>
 <div class="formula"><math display="block"><mrow><mi>A</mi><mo>=</mo><mo>(</mo><mtable columnalign="center" rowspacing="0.35em"><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
-<p>取 λ*=2.93，初始向量：</p>
+<p>取移位量 λ*=2.93，初始向量：</p>
 <div class="formula"><math display="block"><mrow><msup><mi>y</mi><mn>0</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+</div>
+<div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div>
+<div class="exam-answer" hidden>
+<p><strong>解：</strong>取 λ*=2.93，令 B=A−λ*I=A−2.93I。若 λ 是 A 的特征值，则 λ−λ* 是 B 的特征值；对 B 作反幂法收敛到 B 的按模最小特征值，再加回 λ* 就是 A 中距离 λ* 最近的特征值。每轮解 Bx⁽ᵏ⁾=y⁽ᵏ⁻¹⁾（即 Lz=y⁽ᵏ⁻¹⁾、Ux⁽ᵏ⁾=z），取 x⁽ᵏ⁾ 的最大模分量（保留符号）为 μₖ，归一化 y⁽ᵏ⁾=x⁽ᵏ⁾/μₖ，并用 λₖ=2.93+1/μₖ 还原原矩阵的特征值近似。</p>
 <p><strong>① 构造移位矩阵</strong></p>
 <div class="formula"><math display="block"><mrow><mi>B</mi><mo>=</mo><mi>A</mi><mo>−</mo><mn>2.93</mn><mi>I</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mo>−</mo><mn>0.93</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>0.93</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mo>−</mo><mn>0.93</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
-<p><strong>② LU 分解</strong>：</p>
+<p><strong>② LU 分解：</strong>l₃₂=(−1)/(−0.93)=1/0.93，u₃₃=−0.93−l₃₂(−1)=−0.93+1/0.93≈0.1452688172，得</p>
 <div class="formula"><math display="block"><mrow><mi>L</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mfrac><mn>1</mn><mn>0.93</mn></mfrac></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
 <div class="formula"><math display="block"><mrow><mi>U</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mo>−</mo><mn>0.93</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>0.93</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>0.93</mn><mo>+</mo><mfrac><mn>1</mn><mn>0.93</mn></mfrac></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
-<p><strong>③ 解方程组</strong></p>
+<p><strong>③ 第 1 轮：解方程组</strong></p>
+<p>先解下三角方程组：</p>
 <div class="formula"><math display="block"><mrow><mi>L</mi><mi>z</mi><mo>=</mo><msup><mi>y</mi><mn>0</mn></msup></mrow></math></div>
-<p>得到 z=(0,0,1)ᵀ，再解：</p>
+<p>由前两行得 z₁=0，z₂=0；由第三行 (1/0.93)z₂+z₃=1 得 z₃=1，所以 z=(0，0，1)ᵀ。再解</p>
 <div class="formula"><math display="block"><mrow><mi>U</mi><msup><mi>x</mi><mn>1</mn></msup><mo>=</mo><mi>z</mi></mrow></math></div>
-<p>计算得：</p>
-<div class="formula"><math display="block"><mrow><msup><mi>x</mi><mn>1</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>7.9590586</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>7.4019246</mn></mtd></mtr><mtr><mtd><mn>6.8837898</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<p>回代：由 u₃₃x₃=1 得 x₃=1/(−0.93+1/0.93)≈6.8837897853；由 −0.93x₂−x₃=0 得 x₂=−x₃/0.93≈−7.4019245004；由 −0.93x₁−x₂=0 得 x₁=−x₂/0.93≈7.9590586025。因此</p>
+<div class="formula"><math display="block"><mrow><msup><mi>x</mi><mn>1</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>7.9590586</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>7.4019245</mn></mtd></mtr><mtr><mtd><mn>6.8837898</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
 <p><strong>④ 求特征值近似</strong></p>
 <div class="formula"><math display="block"><mrow><msub><mi>μ</mi><mn>1</mn></msub><mo>=</mo><mn>7.9590586</mn></mrow></math></div>
 <div class="formula"><math display="block"><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>=</mo><mn>2.93</mn><mo>+</mo><mfrac><mn>1</mn><mn>7.9590586</mn></mfrac><mo>≈</mo><mn>3.0556430</mn></mrow></math></div>
 <p><strong>⑤ 标准化向量</strong></p>
 <div class="formula"><math display="block"><mrow><msup><mi>y</mi><mn>1</mn></msup><mo>≈</mo><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>0.93</mn></mtd></mtr><mtr><mtd><mn>0.8649</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
-<p>继续迭代，特征值近似和标准化向量逐渐稳定。</p>
+<p><strong>⑥ 继续迭代：</strong>以 y⁽¹⁾ 为新的初值，每轮重复“解 Lz=y⁽ᵏ⁻¹⁾、解 Ux⁽ᵏ⁾=z、取最大模分量 μₖ、归一化 y⁽ᵏ⁾=x⁽ᵏ⁾/μₖ、还原 λₖ=2.93+1/μₖ”。按未舍入值递推，结果如下（表中 μₖ、λₖ 保留八位小数，y⁽ᵏ⁾ 的分量保留六位小数）：</p>
+<div class="tablewrap"><table><thead><tr><th>k</th><th>μₖ</th><th>λₖ=2.93+1/μₖ</th><th>y⁽ᵏ⁾ᵀ</th></tr></thead><tbody>
+<tr><td>1</td><td>7.95905860</td><td>3.05564300</td><td>(1.000000, −0.930000, 0.864900)</td></tr>
+<tr><td>2</td><td>12.83757957</td><td>3.00789630</td><td>(0.988684, −0.997373, 1.000000)</td></tr>
+<tr><td>3</td><td>14.27843347</td><td>3.00003569</td><td>(1.000000, −0.999243, 0.999148)</td></tr>
+<tr><td>4</td><td>14.27424619</td><td>3.00005624</td><td>(0.999936, −0.999997, 1.000000)</td></tr>
+<tr><td>5</td><td>14.28575769</td><td>2.99999979</td><td>(1.000000, −0.999995, 0.999995)</td></tr>
+<tr><td>6</td><td>14.28564619</td><td>3.00000033</td><td>(1.000000, −1.000000, 1.000000)</td></tr>
+<tr><td>7</td><td>14.28571464</td><td>3.00000000</td><td>(1.000000, −1.000000, 1.000000)</td></tr>
+<tr><td>8</td><td>14.28571390</td><td>3.00000000</td><td>(1.000000, −1.000000, 1.000000)</td></tr>
+</tbody></table></div>
+<p>到第 8 轮，未舍入值约为 λ₈≈3.0000000019，y⁽⁸⁾≈(0.9999999979，−0.999999999994，1.0000000000)ᵀ，特征值近似和标准化向量都已稳定。</p>
+<div class="study-card"><strong>本题结论与核对</strong><p>迭代收敛到 μ≈14.2857143，所以原矩阵距离 2.93 最近的特征值约为 3，对应特征向量可取：</p><div class="formula"><math display="block"><mrow><mi>λ</mi><mo>≈</mo><mn>3</mn><mo>,</mo><mspace width="1em"></mspace><mi>u</mi><mo>≈</mo><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math></div><p>核对：A 的特征值为 1、2、3，与 2.93 的距离分别为 1.93、0.93、0.07，最近的是 3（距离 0.07）；且 A(1，−1，1)ᵀ=(3，−3，3)ᵀ=3(1，−1，1)ᵀ，所以结果正确。</p></div>
+</div>
+</section>
 
     </article>
   </div>

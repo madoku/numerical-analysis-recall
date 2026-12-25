@@ -593,6 +593,12 @@ body.recall .formula.is-quiz:not(.revealed) .recall-label::before { content: "æŠ
   line-height: 1.6;
   letter-spacing: .08em;
 }
+.exam-card.example-card .exam-badge {
+  color: var(--accent-2);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  padding: 1px 8px;
+}
 .exam-source { margin: 0; color: var(--accent-2); font-size: 15px; font-weight: 800; line-height: 1.55; }
 .notes-card .exam-card-head h4.exam-source {
   display: inline;
