@@ -186,12 +186,13 @@
   }
 
   /* Continue-reading link on the home page. */
+  const pageVersion = '20261225-4';
   const resumeLink = document.getElementById('resumeLink');
   if (resumeLink) {
     const last = readJSON(lastPositionKey, null);
     const chapterFiles = new Set(chapterIds.map((id, i) => `chapter-${String(i + 1).padStart(2, '0')}.html`));
     if (last && chapterFiles.has(last.file) && typeof last.section === 'string' && /^sec-\d+$/.test(last.section)) {
-      resumeLink.href = last.file + '#' + last.section;
+      resumeLink.href = last.file + '?v=' + pageVersion + '#' + last.section;
       const label = document.getElementById('resumeLabel');
       const title = document.getElementById('resumeTitle');
       const meta = document.getElementById('resumeMeta');
