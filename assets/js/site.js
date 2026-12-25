@@ -368,6 +368,29 @@
     }
   }
 
+  /* Past-paper cards: answers start hidden and each card reveals only its own answer. */
+  document.querySelectorAll('.exam-card').forEach((card, index) => {
+    const answer = card.querySelector('.exam-answer');
+    const toggle = card.querySelector('.exam-answer-toggle');
+    if (!answer || !toggle) return;
+    if (!answer.id) answer.id = 'exam-answer-' + (index + 1);
+    toggle.setAttribute('aria-controls', answer.id);
+    answer.hidden = true;
+    const paintExamCard = () => {
+      const open = !answer.hidden;
+      card.classList.toggle('is-revealed', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? '收起答案' : '显示答案';
+      toggle.setAttribute('aria-label', open ? '收起这道真题的答案' : '显示这道真题的答案');
+    };
+    paintExamCard();
+    toggle.addEventListener('click', () => {
+      answer.hidden = !answer.hidden;
+      paintExamCard();
+      playSound(answer.hidden ? 'uncheck' : 'reveal');
+    });
+  });
+
   /* Chapter table of contents, search, mobile drawer, and scroll spy. */
   const toc = document.getElementById('chapterToc');
   if (toc) {

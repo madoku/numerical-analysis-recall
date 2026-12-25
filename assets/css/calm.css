@@ -562,6 +562,96 @@ html[data-theme="dark"] #recall[aria-pressed="true"] {
 body.recall .formula.is-quiz { background: var(--accent-tint); border-color: var(--accent); border-left-color: var(--accent); }
 body.recall .formula.is-quiz:not(.revealed) .recall-label::before { content: "抽到这一条 · 先在草稿上默写，再点击核对"; }
 
+/* Past-paper cards: full question first, answer hidden until requested. */
+.exam-card {
+  margin: 22px 0 26px;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+}
+.exam-card-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 11px 18px;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--line);
+}
+.exam-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding: 2px 9px;
+  color: var(--on-solid);
+  background: var(--accent-solid);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.6;
+  letter-spacing: .08em;
+}
+.exam-source { margin: 0; color: var(--accent-2); font-size: 15px; font-weight: 800; line-height: 1.55; }
+.notes-card .exam-card-head h4.exam-source {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  color: var(--accent-2);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+.notes-card .exam-card-head h4.exam-source::before { display: none; }
+.exam-question { padding: 16px 20px 6px; color: var(--ink); }
+.exam-question > :first-child { margin-top: 0; }
+.exam-question > :last-child { margin-bottom: 0; }
+.exam-question p, .exam-question li { line-height: 1.9; }
+.exam-question .formula { margin: 9px 0; }
+.exam-question .tablewrap { margin: 10px 0; }
+.exam-answer-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 20px 16px; }
+.exam-answer-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 7px 18px;
+  color: var(--on-solid);
+  background: var(--accent-solid);
+  border: 1px solid var(--accent-solid);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color .16s, background .16s, border-color .16s;
+}
+.exam-answer-toggle:hover { background: var(--accent-solid-2); border-color: var(--accent-solid-2); }
+.exam-answer-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.exam-card.is-revealed .exam-answer-toggle { color: var(--accent-2); background: var(--accent-soft); border-color: var(--accent); }
+.exam-answer-hint { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.exam-answer {
+  margin: 0 20px 20px;
+  padding: 16px 18px;
+  background: var(--accent-tint);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  overflow-wrap: anywhere;
+  animation: examAnswerIn .2s ease-out;
+}
+.exam-answer[hidden] { display: none; }
+.exam-answer > :first-child { margin-top: 0; }
+.exam-answer > :last-child { margin-bottom: 0; }
+.exam-answer p, .exam-answer li { line-height: 1.85; }
+.exam-answer .formula { background: var(--paper); }
+.exam-answer .tablewrap { background: var(--paper); }
+@keyframes examAnswerIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (max-width: 1120px) {
   .chapter-layout { max-width: 1180px; margin-inline: auto; }
 }
@@ -624,6 +714,15 @@ body.recall .formula.is-quiz:not(.revealed) .recall-label::before { content: "�
   .lab-matrix-arrow { width: 30px; height: 26px; line-height: 26px; font-size: 22px; transform: rotate(90deg); }
   .lab-matrix { max-width: 260px; }
   .lab-pane-label { margin-bottom: 6px; font-size: 12.5px; }
+  .exam-card { margin: 18px 0 22px; border-radius: 14px; }
+  .exam-card-head { padding: 10px 13px; gap: 7px 8px; }
+  .exam-badge { font-size: 11px; padding: 2px 8px; }
+  .exam-source, .notes-card .exam-card-head h4.exam-source { font-size: 14px; }
+  .exam-question { padding: 13px 14px 4px; }
+  .exam-answer-bar { padding: 9px 14px 14px; gap: 7px 10px; }
+  .exam-answer-toggle { min-height: 40px; padding: 6px 15px; font-size: 13.5px; }
+  .exam-answer-hint { font-size: 12.5px; }
+  .exam-answer { margin: 0 13px 15px; padding: 13px 13px; }
   .lab-explain { min-height: 96px; margin: 0 14px 13px; padding: 12px 13px; font-size: 14.5px; line-height: 1.8; }
   .lab-explain-title { font-size: 15px; }
   .lab-controls { gap: 8px; padding: 12px 14px 14px; }
