@@ -65,19 +65,61 @@
     <button class="toc-backdrop" id="tocBackdrop" type="button" aria-label="关闭本章目录" tabindex="-1"></button>
     <article class="notes-card">
 <details class="map-fold chapter-map" id="chapter-map" open="">
-<summary><span>本章知识脉络</span><small>顺着正文走一遍</small></summary>
-<div class="kmap">
-<div class="kmap-head"><span class="kmap-label">本章主线</span><h3>不展开特征多项式：让矩阵反复筛出目标特征方向</h3><p>高阶矩阵的特征方程难展开、难求根，而问题常只关心按模最大、最小或某个近似值附近的特征对。于是让矩阵作用于向量，先让主特征方向占主导，再按需要加速度、换成逆矩阵或搬移原点。</p></div>
-<div class="kmap-thread"><h4 class="kmap-caption">顺着正文走一遍</h4><ol class="kmap-flow">
-<li><strong><a href="#sec-1">幂法：让主方向占主导</a></strong><p>主特征值按模严格最大且初值在主特征方向的分量不为零时，反复乘 A 会让非主分量按 (λᵢ/λ₁)ᵏ 相对衰减，主特征向量方向占主导。为防幂次溢出并读出 λ₁，每轮用最大模分量的带符号原值去除向量。</p><span class="kmap-cue">题面常见：求按模最大特征值及特征向量、给初值做幂迭代、标准化后读数。</span></li>
-<li><strong><a href="#sec-2-1">原点移位：嫌慢先挪谱</a></strong><p>幂法快慢由 |λ₂/λ₁| 决定，接近 1 就慢；改对 A−λ₀I 用幂法，特征值整体平移、特征向量不变，合适移位能拉开目标与次大者的相对差距。算出主特征值后要加回 λ₀；λ₀选不好会让别的特征值反占主导。</p><span class="kmap-cue">题面常见：给移位量 λ₀、求 A−λ₀I 的主特征值、用移位加速。</span></li>
-<li><strong><a href="#sec-2-2">Aitken：再推快一点</a></strong><p>幂法收敛时，特征值近似序列往往线性收敛，于是用连续三个近似值做外推，消去主要的几何误差。它只加速已线性收敛的序列，不改变幂法本身的收敛条件。</p><span class="kmap-cue">题面常见：给连续三个特征值近似求加速值、幂法序列外推。</span></li>
-<li><strong><a href="#sec-3">反幂法：要求最小怎么办</a></strong><p>幂法只能抓按模最大的特征值；若 A 可逆，A⁻¹ 的特征值恰为原特征值的倒数，最小的模就变成最大的模。计算时不显式求逆：LU 只做一次，每轮解 Ax=y，再归一化并用 μ 的倒数还原 λ。</p><span class="kmap-cue">题面常见：求按模最小特征值及特征向量、A⁻¹y 反复出现、LU 回代。</span></li>
-<li><strong><a href="#sec-4">移位反幂：只要 λ* 附近</a></strong><p>反幂法只能找按模最小的；若只关心某个近似值 λ* 附近的特征值，就对 B=A−λ*I 做反幂：离 λ* 最近的原特征值成为 B 按模最小的，倒数后占主导。λ*须接近目标且不等于特征值；每轮解 Bx=y，最后把 λ*加回去。</p><span class="kmap-cue">题面常见：求距 2.93 最近的特征值、已知近似值 λ* 精化特征对。</span></li>
-</ol></div>
-<p class="kmap-rule"><strong>串起来｜</strong>要求最大，就用幂法让主方向反复乘出来；嫌慢先移位改谱间距，或对收敛序列做 Aitken 外推；要求最小，就改看 A⁻¹做反幂；只要某个 λ* 附近，就把原点搬到 λ* 再反幂。</p>
-</div></details><h3 id="sec-1" data-group="sec-1" data-priority="hot">§4.1.1 幂法</h3>
-<h4 id="sec-1-1" data-group="sec-1">基本概念</h4>
+<summary><span>本章思维导图</span><small>中心主题向两侧分支 · 编号就是正文顺序</small></summary><div class="mindmap-scroll" tabindex="0" role="region" aria-label="第4章思维导图，可左右滑动"><svg class="mindmap-svg chapter-map-svg" viewbox="0 0 1000 398" role="group" aria-label="第4章知识思维导图，按正文顺序从左到右再下一行">
+<title>第4章知识思维导图</title>
+<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 75, 189 75"></path>
+<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 137, 811 137"></path>
+<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 199, 189 199"></path>
+<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 261, 811 261"></path>
+<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 323, 189 323"></path>
+<g class="mm-root">
+<rect x="388" y="151" width="224" height="96" rx="27"></rect>
+<text class="mm-root-top" x="500.0" y="176" text-anchor="middle">第四章</text>
+<text class="mm-root-main" x="500.0" y="204" text-anchor="middle">特征值计算</text>
+<text class="mm-root-sub" x="500.0" y="227" text-anchor="middle">幂法 · 加速 · 反幂法</text>
+</g>
+<a class="mm-branch" href="#sec-1" aria-label="幂法：反复乘 A，主特征方向被放大">
+<title>幂法：反复乘 A，主特征方向被放大</title>
+<rect x="28" y="30" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="51" cy="53" r="14"></circle>
+<text class="mm-num-text" x="51" y="57.5" text-anchor="middle">01</text>
+<text class="mm-title" x="73" y="58.5">幂法</text>
+<text class="mm-note" x="77" y="88">反复乘 A，主特征方向被放大</text>
+</a>
+<a class="mm-branch" href="#sec-2-1" aria-label="原点移位：对 A−λ₀I 用幂法，结果加回 λ₀">
+<title>原点移位：对 A−λ₀I 用幂法，结果加回 λ₀</title>
+<rect x="650" y="92" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="673" cy="115" r="14"></circle>
+<text class="mm-num-text" x="673" y="119.5" text-anchor="middle">02</text>
+<text class="mm-title" x="695" y="120.5">原点移位</text>
+<text class="mm-note" x="699" y="150">对 A−λ₀I 用幂法，结果加回 λ₀</text>
+</a>
+<a class="mm-branch" href="#sec-2-2" aria-label="Aitken 加速：线性收敛序列用三个值外推">
+<title>Aitken 加速：线性收敛序列用三个值外推</title>
+<rect x="28" y="154" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="51" cy="177" r="14"></circle>
+<text class="mm-num-text" x="51" y="181.5" text-anchor="middle">03</text>
+<text class="mm-title" x="73" y="182.5">Aitken 加速</text>
+<text class="mm-note" x="77" y="212">线性收敛序列用三个值外推</text>
+</a>
+<a class="mm-branch" href="#sec-3" aria-label="反幂法：改乘 A⁻¹ 抓最小；每轮解 Ax=y">
+<title>反幂法：改乘 A⁻¹ 抓最小；每轮解 Ax=y</title>
+<rect x="650" y="216" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="673" cy="239" r="14"></circle>
+<text class="mm-num-text" x="673" y="243.5" text-anchor="middle">04</text>
+<text class="mm-title" x="695" y="244.5">反幂法</text>
+<text class="mm-note" x="699" y="274">改乘 A⁻¹ 抓最小；每轮解 Ax=y</text>
+</a>
+<a class="mm-branch" href="#sec-4" aria-label="带原点移位的反幂法：对 A−λ*I 反幂，抓离 λ* 最近的">
+<title>带原点移位的反幂法：对 A−λ*I 反幂，抓离 λ* 最近的</title>
+<rect x="28" y="278" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="51" cy="301" r="14"></circle>
+<text class="mm-num-text" x="51" y="305.5" text-anchor="middle">05</text>
+<text class="mm-title" x="73" y="306.5">带原点移位的反幂法</text>
+<text class="mm-note" x="77" y="336">对 A−λ*I 反幂，抓离 λ* 最近的</text>
+</a>
+</svg></div><p class="mindmap-tip">点任一分支可跳转到对应小节；手机上可左右滑动看图。</p></details><h3 id="sec-1" data-group="sec-1" data-priority="hot">§4.1.1 幂法</h3>
+<p class="exam-keywords"><strong>题面常见：</strong>求按模最大特征值及特征向量、给初值做幂迭代、标准化后读数。</p><h4 id="sec-1-1" data-group="sec-1">基本概念</h4>
 <div class="study-grid">
 <div class="study-card"><strong>特征值与特征向量</strong><div class="formula"><math display="block"><mrow><mi>A</mi><mi>u</mi><mo>=</mo><mi>λ</mi><mi>u</mi></mrow></math></div><p>矩阵 A 乘以非零向量 u，结果等于 λ 倍的 u：</p><p>λ 是特征值，u 是对应的特征向量。</p></div>
 <div class="study-card"><strong>主特征值</strong><div class="formula"><math display="block"><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><msub><mi>λ</mi><mn>1</mn></msub><mo stretchy="true">|</mo></mrow><mo>=</mo><msub><mi>max</mi><mi>i</mi></msub><mrow data-bar-group="true"><mo stretchy="true">|</mo><msub><mi>λ</mi><mi>i</mi></msub><mo stretchy="true">|</mo></mrow></mrow></math></div><p>按模最大的特征值。</p><p>例如：5、−3、1 中，主特征值是 5。</p></div>
@@ -155,14 +197,14 @@
 <h3 id="sec-2" data-group="sec-2">§4.1.2 幂法的加速</h3>
 <p>目的：提高幂法求主特征值的收敛速度。这里介绍两种方法。</p>
 <h4 id="sec-2-1" data-group="sec-2">1. 原点移位法</h4>
-<p>若 λᵢ 是矩阵 A 的特征值，则 λᵢ−λ₀ 是矩阵 A−λ₀I 的特征值。</p>
+<p class="exam-keywords"><strong>题面常见：</strong>给移位量 λ₀、求 A−λ₀I 的主特征值、用移位加速。</p><p>若 λᵢ 是矩阵 A 的特征值，则 λᵢ−λ₀ 是矩阵 A−λ₀I 的特征值。</p>
 <div class="formula"><math display="block"><mrow><mi>A</mi><mo>→</mo><mi>A</mi><mo>−</mo><msub><mi>λ</mi><mn>0</mn></msub><mi>I</mi></mrow></math></div>
 <p>对 A−λ₀I 使用幂法，求得其主特征值近似值 λ₁*，再还原原矩阵的主特征值：</p>
 <div class="formula"><math display="block"><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>=</mo><msubsup><mi>λ</mi><mn>1</mn><mo>*</mo></msubsup><mo>+</mo><msub><mi>λ</mi><mn>0</mn></msub></mrow></math></div>
 <p class="tip">移位后求特征值，最后加回移位量。</p>
 <p>实际应用时 A 的特征值未知，λ₀ 不容易确定；当幂法收敛较慢时，可以适当移动原点。</p>
 <h4 id="sec-2-2" data-group="sec-2">2. Aitken（艾特肯）加速法</h4>
-<p>对线性收敛的数列，利用连续三个近似值 αₖ、αₖ₊₁、αₖ₊₂，计算更快收敛的近似值：</p>
+<p class="exam-keywords"><strong>题面常见：</strong>给连续三个特征值近似求加速值、幂法序列外推。</p><p>对线性收敛的数列，利用连续三个近似值 αₖ、αₖ₊₁、αₖ₊₂，计算更快收敛的近似值：</p>
 <div class="formula"><math display="block"><mrow><msub><mover><mi>α</mi><mo>^</mo></mover><mi>k</mi></msub><mo>=</mo><msub><mi>α</mi><mi>k</mi></msub><mo>−</mo><mfrac><msup><mrow><mo>(</mo><msub><mi>α</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>α</mi><mi>k</mi></msub><mo>)</mo></mrow><mn>2</mn></msup><mrow><msub><mi>α</mi><mrow><mi>k</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>−</mo><mn>2</mn><msub><mi>α</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>α</mi><mi>k</mi></msub></mrow></mfrac></mrow></math></div>
 <p><strong>口诀：</strong>前项减，差平方；后减二中加前。</p>
 <section class="exam-card example-card">
@@ -181,7 +223,7 @@
 </section>
 <p>注意：Aitken 加速要求原数列线性收敛；幂法的 Aitken 算法就是不断更新三个连续近似值，再计算加速值。</p>
 <h3 id="sec-3" data-group="sec-3" data-priority="hot">§4.1.3 反幂法</h3>
-<h4 id="sec-3-1" data-group="sec-3">一、基本原理</h4>
+<p class="exam-keywords"><strong>题面常见：</strong>求按模最小特征值及特征向量、A⁻¹y 反复出现、LU 回代。</p><h4 id="sec-3-1" data-group="sec-3">一、基本原理</h4>
 <p>若 <math><mi>A</mi><mi>u</mi><mo>=</mo><mi>λ</mi><mi>u</mi></math>，且 A 可逆，则</p>
 <div class="formula"><math display="block"><mrow><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>u</mi><mo>=</mo><mfrac><mn>1</mn><mi>λ</mi></mfrac><mi>u</mi></mrow></math></div>
 <p>所以 A 与 A⁻¹ 的特征值互为倒数，特征向量不变。A 的按模最小特征值，倒数后就是 A⁻¹ 的按模最大特征值。</p>
@@ -255,7 +297,7 @@
 </div>
 </section>
 <h3 id="sec-4" data-group="sec-4" data-priority="hot">带原点移位的反幂法</h3>
-<h4 id="sec-4-1" data-group="sec-4">一、基本原理</h4>
+<p class="exam-keywords"><strong>题面常见：</strong>求距 2.93 最近的特征值、已知近似值 λ* 精化特征对。</p><h4 id="sec-4-1" data-group="sec-4">一、基本原理</h4>
 <p>若 λᵢ 是 A 的特征值，则 λᵢ−λ* 是矩阵 A−λ*I 的特征值。</p>
 <div class="formula"><math display="block"><mrow><mi>B</mi><mo>=</mo><mi>A</mi><mo>−</mo><msup><mi>λ</mi><mo>*</mo></msup><mi>I</mi></mrow></math></div>
 <p>原矩阵中距离 λ* 最近的特征值，移位后成为 B 按模最小的特征值。因此对 B 使用普通反幂法即可。</p>

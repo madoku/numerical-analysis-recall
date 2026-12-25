@@ -586,6 +586,20 @@
     requestAnimationFrame(updateActive);
   }
 
+  /* Wide mind maps pan inside their own frame; start centered on the chapter/root node. */
+  document.querySelectorAll('.mindmap-scroll, .master-diagram-scroll').forEach(scroller => {
+    const centerDiagram = () => {
+      const overflowing = scroller.scrollWidth > scroller.clientWidth;
+      scroller.classList.toggle('has-overflow', overflowing);
+      if (overflowing) {
+        scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
+      }
+    };
+    centerDiagram();
+    requestAnimationFrame(centerDiagram);
+    window.addEventListener('resize', centerDiagram);
+  });
+
   /* Scroll progress, back-to-top, and resize cleanup. */
   const pageProgress = document.getElementById('pageProgress');
   const toTop = document.getElementById('toTop');

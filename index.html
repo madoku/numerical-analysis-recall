@@ -31,7 +31,7 @@
     <div>
       <p class="eyebrow">2026 秋 · 数值分析期末</p>
       <h1 id="pageTitle"><span>数值分析</span><span class="title-sub">考前背诵笔记</span></h1>
-      <p class="hero-sub">先用总图看懂九章的来龙去脉，再沿每章正文顺序梳理知识；想自测时遮住公式，记住哪节就勾哪节。</p>
+      <p class="hero-sub">先看全站总图，再沿每章思维导图理解方法的来龙去脉；想自测时遮住公式，记住哪节就勾哪节。</p>
     </div>
     <div class="exam-panel" aria-label="考试关键信息">
       <div class="exam-date"><small>考试日期</small><strong>12.27</strong><em>18:30–20:30</em></div>
@@ -58,85 +58,105 @@
     <span class="resume-arrow" aria-hidden="true">→</span>
   </a>
   <section class="master-map" id="knowledge-map" aria-labelledby="masterMapTitle">
-    <header class="master-head">
-      <span class="master-kicker">全站知识脉络</span>
-      <h2 id="masterMapTitle">九章不是九个孤岛：顺着教材看它们在讲什么</h2>
-      <p class="master-intro">先在这里看懂每一章的位置和前后关系，再进入该章。每章开头都有一张顺着正文顺序展开的脉络图，用短提示告诉你“这一步解决什么、题面里常怎么出现”。</p>
-    </header>
-    <div class="master-root"><strong>数值分析</strong><span>用有限步可算的近似，回答数学问题；主线始终是“怎样近似”和“误差是否可控”。</span></div>
-    <div class="master-stem" aria-hidden="true"></div>
-    <div class="master-foundation">
-      <strong><a href="chapter-01.html">第一章 误差｜先学会衡量“近似有多好”</a></strong>
-      <span>绝对／相对误差与有效数字是尺子；误差传播说明计算过程为何会放大误差，数值计算原则教你避开它。后面各章的收敛、截断误差和精度要求都回到这把尺子。</span>
-    </div>
-    <div class="master-lanes">
-      <article class="master-lane">
-        <div class="master-lane-head"><span class="master-lane-no">第一部分</span><h3>方程与矩阵（第2—4章）</h3></div>
-        <p class="master-lane-note">从未知量出发：解线性方程组，或求矩阵的特征值。</p>
-        <div class="master-cards">
-          <article class="master-card">
-            <div class="master-card-top"><span class="master-no">02</span><h4><a href="chapter-02.html">解线性方程组的直接法</a></h4></div>
-            <p class="master-role">要把 Ax=b 变简单再回代。高斯消元是起点；把消元过程记下来就是 LU，同一矩阵换右端不用重算。</p>
-            <p class="master-cue">题面常见：解 Ax=b、求 L／U、追赶法、平方根法、范数、条件数、扰动误差。</p>
-          </article>
-          <span class="master-arrow" aria-hidden="true">↓</span>
-          <article class="master-card">
-            <div class="master-card-top"><span class="master-no">03</span><h4><a href="chapter-03.html">解线性方程组的迭代法</a></h4></div>
-            <p class="master-role">方程太大、直接分解不划算时，改用一轮轮近似：每轮只做乘加或逐行代入，让误差逐渐缩小。</p>
-            <p class="master-cue">题面常见：Jacobi／Gauss–Seidel／SOR、迭代矩阵、初值与前几步、收敛判断、误差估计。</p>
-          </article>
-          <span class="master-arrow" aria-hidden="true">↓</span>
-          <article class="master-card">
-            <div class="master-card-top"><span class="master-no">04</span><h4><a href="chapter-04.html">矩阵特征值与特征向量</a></h4></div>
-            <p class="master-role">未知量从向量 x 换成特征值 λ。幂法用 A 反复乘向量放大主方向；反幂法倒过来找按模最小的，移位后可找离指定值最近的。</p>
-            <p class="master-cue">题面常见：幂法、反幂法、原点移位、Aitken 加速、按模最大／最小特征值。</p>
-          </article>
-        </div>
-      </article>
-      <article class="master-lane">
-        <div class="master-lane-head"><span class="master-lane-no">第二部分</span><h3>用简单函数近似（第5—6章）</h3></div>
-        <p class="master-lane-note">两条路的分界：一个必须逐点通过，一个只要求整体最接近。</p>
-        <div class="master-cards">
-          <article class="master-card">
-            <div class="master-card-top"><span class="master-no">05</span><h4><a href="chapter-05.html">插值法</a></h4></div>
-            <p class="master-role">给离散节点，要找一个必须经过每个点的多项式，用它估中间值。Lagrange 与 Newton 是同一插值多项式的两种写法；节点多、还要求导数，就发展出分段与 Hermite。</p>
-            <p class="master-cue">题面常见：求插值多项式、估函数值、余项与截断误差、根据精度定次数、带导数条件。</p>
-          </article>
-          <span class="master-arrow" aria-hidden="true">↓</span>
-          <article class="master-card">
-            <div class="master-card-top"><span class="master-no">06</span><h4><a href="chapter-06.html">函数逼近</a></h4></div>
-            <p class="master-role">数据有误差或点数很多，不要求全过，只让整体误差最小。最小二乘用残差平方和；连续函数用积分平方误差；选正交基可省去解大方程组。</p>
-            <p class="master-cue">题面常见：拟合直线／二次曲线、非线性线性化、正则方程组、正交多项式、最佳平方逼近。</p>
-          </article>
-        </div>
-      </article>
-      <article class="master-lane">
-        <div class="master-lane-head"><span class="master-lane-no">第三部分</span><h3>连续问题的数值计算（第7—9章）</h3></div>
-        <p class="master-lane-note">函数表达式不好用：用函数值、方程或变化率来算。</p>
-        <div class="master-cards">
-          <article class="master-card">
-            <div class="master-card-top"><span class="master-no">07</span><h4><a href="chapter-07.html">数值微分与数值积分</a></h4></div>
-            <p class="master-role">用节点函数值的组合近似导数或积分。从梯形、Simpson 到复化公式提高精度；逐次分半复用旧节点，Romberg 再用 T 外推出更准的 S、C、R。</p>
-            <p class="master-cue">题面常见：差商求导、三点公式、梯形／Simpson、复化、误差限、代数精度、T-S-C-R 表。</p>
-          </article>
-          <span class="master-arrow" aria-hidden="true">↓</span>
-          <article class="master-card">
-            <div class="master-card-top"><span class="master-no">08</span><h4><a href="chapter-08.html">非线性方程求根</a></h4></div>
-            <p class="master-role">f(x)=0 直接解不了，就不断逼近根：二分法靠连续与异号，稳但慢；迭代法改写成 x=φ(x)；Newton 用切线，是更快的特殊迭代。</p>
-            <p class="master-cue">题面常见：有根区间、迭代函数 φ、收敛条件与阶、达到精度、迭代序列、重根问题。</p>
-          </article>
-          <span class="master-arrow" aria-hidden="true">↓</span>
-          <article class="master-card">
-            <div class="master-card-top"><span class="master-no">09</span><h4><a href="chapter-09.html">常微分方程初值问题</a></h4></div>
-            <p class="master-role">知道 y′ 和初值，但不知道 y 本身：从初值出发，沿已知斜率一小步一小步推出后面的近似值。改进 Euler 多估一次终点斜率再平均。</p>
-            <p class="master-cue">题面常见：Euler 法、改进 Euler、预测—校正、步长 h、给初值求后一个节点近似值。</p>
-          </article>
-        </div>
-      </article>
-    </div>
-    <p class="master-footer"><strong>怎么用：</strong>先在总图找到这道题落在哪一章、为什么需要这个方法；进章后看开头按正文顺序排列的“本章脉络”；最后用真题／例题卡片自测。章节卡片仍在下方，可直接进入。</p>
-  </section>
-  <section aria-labelledby="directoryTitle">
+<header class="master-head">
+<span class="master-kicker">全站知识总图</span>
+<h2 id="masterMapTitle">一张图看懂九章的来龙去脉</h2>
+<p class="master-intro">从中心出发，按编号 01→09 读。先有衡量近似的误差这把尺子，再依次走向方程与矩阵、函数近似、连续问题的数值计算。点任一章可进入；每章开头的思维导图再帮你定位到具体知识点。</p>
+</header>
+<div class="master-diagram-scroll" tabindex="0" role="region" aria-label="九章知识总图，可左右滑动"><svg class="master-svg" viewbox="0 0 1180 760" role="group" aria-label="数值分析九章知识总图，按编号01到09顺时针排列">
+<title>数值分析九章知识总图</title>
+<g class="atlas-links">
+<line x1="590" y1="380" x2="590" y2="90"></line>
+<line x1="590" y1="380" x2="853.543" y2="157.847"></line>
+<line x1="590" y1="380" x2="993.771" y2="329.642"></line>
+<line x1="590" y1="380" x2="945.07" y2="525"></line>
+<line x1="590" y1="380" x2="730.228" y2="652.511"></line>
+<line x1="590" y1="380" x2="449.772" y2="652.511"></line>
+<line x1="590" y1="380" x2="234.93" y2="525"></line>
+<line x1="590" y1="380" x2="186.229" y2="329.642"></line>
+<line x1="590" y1="380" x2="326.457" y2="157.847"></line>
+</g>
+<g class="atlas-root">
+<rect x="464" y="319" width="252" height="122" rx="32"></rect>
+<text class="atlas-root-top" x="590" y="350" text-anchor="middle">全站知识总图</text>
+<text class="atlas-root-main" x="590" y="382" text-anchor="middle">数值分析</text>
+<text class="atlas-root-sub" x="590" y="409" text-anchor="middle">近似 · 误差可控</text>
+</g>
+<a class="atlas-node is-foundation" href="chapter-01.html" aria-label="第1章 误差：近似的尺子：有效数字 · 误差限；误差传播 · 数值稳定">
+<title>误差：近似的尺子：有效数字 · 误差限；误差传播 · 数值稳定</title>
+<rect x="472" y="46" width="236" height="88" rx="15"></rect>
+<circle class="atlas-num" cx="495" cy="69" r="13.5"></circle>
+<text class="atlas-num-text" x="495" y="73.2" text-anchor="middle">01</text>
+<text class="atlas-title" x="515" y="74.5">误差：近似的尺子</text>
+<text class="atlas-keywords" x="489" y="99"><tspan x="489" dy="0">有效数字 · 误差限</tspan><tspan x="489" dy="16.5">误差传播 · 数值稳定</tspan></text>
+</a>
+<a class="atlas-node" href="chapter-02.html" aria-label="第2章 解线性方程组的直接法：消元 → LU → 特殊矩阵 → 条件数">
+<title>解线性方程组的直接法：消元 → LU → 特殊矩阵 → 条件数</title>
+<rect x="735.543" y="113.847" width="236" height="88" rx="15"></rect>
+<circle class="atlas-num" cx="758.543" cy="136.847" r="13.5"></circle>
+<text class="atlas-num-text" x="758.543" y="141.047" text-anchor="middle">02</text>
+<text class="atlas-title" x="778.543" y="142.347">解线性方程组的直接法</text>
+<text class="atlas-keywords" x="752.543" y="170.847">消元 → LU → 特殊矩阵 → 条件数</text>
+</a>
+<a class="atlas-node" href="chapter-03.html" aria-label="第3章 解线性方程组的迭代法：Jacobi → Gauss–Seidel → SOR；收敛判据：谱半径与误差界">
+<title>解线性方程组的迭代法：Jacobi → Gauss–Seidel → SOR；收敛判据：谱半径与误差界</title>
+<rect x="875.771" y="285.642" width="236" height="88" rx="15"></rect>
+<circle class="atlas-num" cx="898.771" cy="308.642" r="13.5"></circle>
+<text class="atlas-num-text" x="898.771" y="312.842" text-anchor="middle">03</text>
+<text class="atlas-title" x="918.771" y="314.142">解线性方程组的迭代法</text>
+<text class="atlas-keywords" x="892.771" y="338.642"><tspan x="892.771" dy="0">Jacobi → Gauss–Seidel → SOR</tspan><tspan x="892.771" dy="16.5">收敛判据：谱半径与误差界</tspan></text>
+</a>
+<a class="atlas-node" href="chapter-04.html" aria-label="第4章 矩阵特征值与特征向量：幂法 → 原点移位、Aitken；反幂法 → 移位反幂">
+<title>矩阵特征值与特征向量：幂法 → 原点移位、Aitken；反幂法 → 移位反幂</title>
+<rect x="827.07" y="481" width="236" height="88" rx="15"></rect>
+<circle class="atlas-num" cx="850.07" cy="504" r="13.5"></circle>
+<text class="atlas-num-text" x="850.07" y="508.2" text-anchor="middle">04</text>
+<text class="atlas-title" x="870.07" y="509.5">矩阵特征值与特征向量</text>
+<text class="atlas-keywords" x="844.07" y="534"><tspan x="844.07" dy="0">幂法 → 原点移位、Aitken</tspan><tspan x="844.07" dy="16.5">反幂法 → 移位反幂</tspan></text>
+</a>
+<a class="atlas-node" href="chapter-05.html" aria-label="第5章 插值法：必须过点：Lagrange、Newton；分段线性 → Hermite">
+<title>插值法：必须过点：Lagrange、Newton；分段线性 → Hermite</title>
+<rect x="612.228" y="608.511" width="236" height="88" rx="15"></rect>
+<circle class="atlas-num" cx="635.228" cy="631.511" r="13.5"></circle>
+<text class="atlas-num-text" x="635.228" y="635.711" text-anchor="middle">05</text>
+<text class="atlas-title" x="655.228" y="637.011">插值法</text>
+<text class="atlas-keywords" x="629.228" y="661.511"><tspan x="629.228" dy="0">必须过点：Lagrange、Newton</tspan><tspan x="629.228" dy="16.5">分段线性 → Hermite</tspan></text>
+</a>
+<a class="atlas-node" href="chapter-06.html" aria-label="第6章 函数逼近：整体误差最小：最小二乘；正交多项式 → 最佳平方逼近">
+<title>函数逼近：整体误差最小：最小二乘；正交多项式 → 最佳平方逼近</title>
+<rect x="331.772" y="608.511" width="236" height="88" rx="15"></rect>
+<circle class="atlas-num" cx="354.772" cy="631.511" r="13.5"></circle>
+<text class="atlas-num-text" x="354.772" y="635.711" text-anchor="middle">06</text>
+<text class="atlas-title" x="374.772" y="637.011">函数逼近</text>
+<text class="atlas-keywords" x="348.772" y="661.511"><tspan x="348.772" dy="0">整体误差最小：最小二乘</tspan><tspan x="348.772" dy="16.5">正交多项式 → 最佳平方逼近</tspan></text>
+</a>
+<a class="atlas-node" href="chapter-07.html" aria-label="第7章 数值微分与数值积分：差商求导 → 梯形、Simpson；复化 → 逐次分半 → Romberg">
+<title>数值微分与数值积分：差商求导 → 梯形、Simpson；复化 → 逐次分半 → Romberg</title>
+<rect x="116.93" y="481" width="236" height="88" rx="15"></rect>
+<circle class="atlas-num" cx="139.93" cy="504" r="13.5"></circle>
+<text class="atlas-num-text" x="139.93" y="508.2" text-anchor="middle">07</text>
+<text class="atlas-title" x="159.93" y="509.5">数值微分与数值积分</text>
+<text class="atlas-keywords" x="133.93" y="534"><tspan x="133.93" dy="0">差商求导 → 梯形、Simpson</tspan><tspan x="133.93" dy="16.5">复化 → 逐次分半 → Romberg</tspan></text>
+</a>
+<a class="atlas-node" href="chapter-08.html" aria-label="第8章 非线性方程求根：有根区间：二分 → 简单迭代；Newton，重根要修正">
+<title>非线性方程求根：有根区间：二分 → 简单迭代；Newton，重根要修正</title>
+<rect x="68.2288" y="285.642" width="236" height="88" rx="15"></rect>
+<circle class="atlas-num" cx="91.2288" cy="308.642" r="13.5"></circle>
+<text class="atlas-num-text" x="91.2288" y="312.842" text-anchor="middle">08</text>
+<text class="atlas-title" x="111.229" y="314.142">非线性方程求根</text>
+<text class="atlas-keywords" x="85.2288" y="338.642"><tspan x="85.2288" dy="0">有根区间：二分 → 简单迭代</tspan><tspan x="85.2288" dy="16.5">Newton，重根要修正</tspan></text>
+</a>
+<a class="atlas-node" href="chapter-09.html" aria-label="第9章 常微分方程数值解法：Euler → 改进 Euler；预测 → 校正 → 取平均">
+<title>常微分方程数值解法：Euler → 改进 Euler；预测 → 校正 → 取平均</title>
+<rect x="208.457" y="113.847" width="236" height="88" rx="15"></rect>
+<circle class="atlas-num" cx="231.457" cy="136.847" r="13.5"></circle>
+<text class="atlas-num-text" x="231.457" y="141.047" text-anchor="middle">09</text>
+<text class="atlas-title" x="251.457" y="142.347">常微分方程数值解法</text>
+<text class="atlas-keywords" x="225.457" y="166.847"><tspan x="225.457" dy="0">Euler → 改进 Euler</tspan><tspan x="225.457" dy="16.5">预测 → 校正 → 取平均</tspan></text>
+</a>
+</svg></div>
+<p class="master-howto"><strong>读图：</strong>编号按教材顺序顺时针排列；01 是共同基础，02–04 解矩阵问题，05–06 用简单函数近似，07–09 处理连续问题。手机上可左右滑动看图。</p>
+</section><section aria-labelledby="directoryTitle">
     <div class="directory-head">
       <div><h2 id="directoryTitle">九章目录</h2></div>
       <div class="directory-progress">

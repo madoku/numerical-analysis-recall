@@ -70,51 +70,69 @@
     <button class="toc-backdrop" id="tocBackdrop" type="button" aria-label="关闭本章目录" tabindex="-1"></button>
     <article class="notes-card">
 <details class="map-fold chapter-map" id="chapter-map" open="">
-  <summary><span>本章知识脉络</span><small>顺着正文走一遍</small></summary>
-  <div class="kmap">
-    <div class="kmap-head">
-      <span class="kmap-label">本章主线</span>
-      <h3>从数据拟合到连续最佳平方逼近</h3>
-      <p>观测有噪声，要求曲线逐点全过反而不现实，于是用最小二乘让残差平方和最小并导出正则方程组。非线性模型先线性化，再借正交函数系简化方程，最后把求和换成积分，走向连续函数的最佳平方逼近。</p>
-    </div>
-    <div class="kmap-thread">
-      <h4 class="kmap-caption">顺着正文走一遍</h4>
-      <ol class="kmap-flow">
-        <li>
-          <strong><a href="#sec-1-4">离散最小二乘与正则方程</a></strong>
-          <p>插值要求每个点都过，有噪声时既做不到也不必要；改令残差平方和 Σ[yᵢ−φ(xᵢ)]² 最小，对各系数求偏导就得到正则方程组。</p>
-          <span class="kmap-cue">题面常见：拟合（不要求全过）、一次/二次拟合、法方程组。</span>
-        </li>
-        <li>
-          <strong><a href="#sec-3">非线性拟合：先线性化</a></strong>
-          <p>正则方程组的简洁公式只对“系数线性”的模型直接可用；指数、幂、分式模型先取对数或倒数化成一次关系，套完最小二乘再还原参数。</p>
-          <span class="kmap-cue">题面常见：y=beᵃˣ、y=axᵇ、饱和式 y=x/(ax+b)、有理式拟合。</span>
-        </li>
-        <li>
-          <strong><a href="#sec-5">一般最小二乘：换一组基函数</a></strong>
-          <p>只用 1,x,x² 这组基不够灵活；把拟合函数写成一般基 φₖ 的线性组合，残差平方和最小仍导出同一形式的正则方程组，加权时把权放进内积。</p>
-          <span class="kmap-cue">题面常见：给定 φ₀,φ₁,…、权 ωᵢ，求法方程或拟合系数。</span>
-        </li>
-        <li>
-          <strong><a href="#sec-6">正交函数系：让内积为零</a></strong>
-          <p>一般基的方程组稠密难解；若基函数在区间上关于给定权两两正交，内积交叉项全为 0，正则方程组的系数矩阵立刻变成对角阵。</p>
-          <span class="kmap-cue">题面常见：是否正交、带权内积 (φⱼ,φₖ)、正交函数系。</span>
-        </li>
-        <li>
-          <strong><a href="#sec-7-1">Gram–Schmidt 与 Legendre：构造正交基</a></strong>
-          <p>题目不会总送一组现成正交基；Gram–Schmidt 用三项递推把 1,x,x² 正交化，标准区间上成为 Legendre 多项式，其他区间先作变换，课程算到二次即可。</p>
-          <span class="kmap-cue">题面常见：构造正交多项式、三项递推、P₀、P₁、P₂、区间变换。</span>
-        </li>
-        <li>
-          <strong><a href="#sec-9">连续函数最佳平方逼近：求和变积分</a></strong>
-          <p>有限数据点的求和不能直接用于整个区间上的连续函数；把 Σ 换成带权积分，一般基仍列正则方程组，选正交基时系数直接为 aₖ=(f,φₖ)/(φₖ,φₖ)。</p>
-          <span class="kmap-cue">题面常见：连续函数最佳平方逼近、二次逼近、普通基/正交基/Legendre 三法对照。</span>
-        </li>
-      </ol>
-    </div>
-    <p class="kmap-rule"><strong>串起来｜</strong>数据全过不现实，才转向残差平方和与正则方程组；非线性先换元，方程难解就造正交基，最后求和换成积分，走向连续最佳平方逼近。</p>
-  </div>
-</details><p class="tip">主线：离散数据拟合 → 构造正交多项式 → 连续函数最佳平方逼近。</p>
+  <summary><span>本章思维导图</span><small>中心主题向两侧分支 · 编号就是正文顺序</small></summary><div class="mindmap-scroll" tabindex="0" role="region" aria-label="第6章思维导图，可左右滑动"><svg class="mindmap-svg chapter-map-svg" viewbox="0 0 1000 398" role="group" aria-label="第6章知识思维导图，按正文顺序从左到右再下一行">
+<title>第6章知识思维导图</title>
+<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 75, 189 75"></path>
+<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 75, 811 75"></path>
+<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 199, 189 199"></path>
+<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 199, 811 199"></path>
+<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 323, 189 323"></path>
+<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 323, 811 323"></path>
+<g class="mm-root">
+<rect x="388" y="151" width="224" height="96" rx="27"></rect>
+<text class="mm-root-top" x="500.0" y="176" text-anchor="middle">第六章</text>
+<text class="mm-root-main" x="500.0" y="204" text-anchor="middle">函数逼近</text>
+<text class="mm-root-sub" x="500.0" y="227" text-anchor="middle">整体误差最小</text>
+</g>
+<a class="mm-branch" href="#sec-1-4" aria-label="离散最小二乘与正则方程：不要求全过；残差平方和最小→法方程">
+<title>离散最小二乘与正则方程：不要求全过；残差平方和最小→法方程</title>
+<rect x="28" y="30" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="51" cy="53" r="14"></circle>
+<text class="mm-num-text" x="51" y="57.5" text-anchor="middle">01</text>
+<text class="mm-title" x="73" y="58.5">离散最小二乘与正则方程</text>
+<text class="mm-note" x="77" y="88">不要求全过；残差平方和最小→法方程</text>
+</a>
+<a class="mm-branch" href="#sec-3" aria-label="非线性拟合：先线性化：取对数或倒数变线性，拟合后还原">
+<title>非线性拟合：先线性化：取对数或倒数变线性，拟合后还原</title>
+<rect x="650" y="30" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="673" cy="53" r="14"></circle>
+<text class="mm-num-text" x="673" y="57.5" text-anchor="middle">02</text>
+<text class="mm-title" x="695" y="58.5">非线性拟合：先线性化</text>
+<text class="mm-note" x="699" y="88">取对数或倒数变线性，拟合后还原</text>
+</a>
+<a class="mm-branch" href="#sec-5" aria-label="一般最小二乘：换一组基 φₖ；加权时把权放进内积">
+<title>一般最小二乘：换一组基 φₖ；加权时把权放进内积</title>
+<rect x="28" y="154" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="51" cy="177" r="14"></circle>
+<text class="mm-num-text" x="51" y="181.5" text-anchor="middle">03</text>
+<text class="mm-title" x="73" y="182.5">一般最小二乘</text>
+<text class="mm-note" x="77" y="212">换一组基 φₖ；加权时把权放进内积</text>
+</a>
+<a class="mm-branch" href="#sec-6" aria-label="正交函数系：交叉内积为 0，正则方程变成对角">
+<title>正交函数系：交叉内积为 0，正则方程变成对角</title>
+<rect x="650" y="154" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="673" cy="177" r="14"></circle>
+<text class="mm-num-text" x="673" y="181.5" text-anchor="middle">04</text>
+<text class="mm-title" x="695" y="182.5">正交函数系</text>
+<text class="mm-note" x="699" y="212">交叉内积为 0，正则方程变成对角</text>
+</a>
+<a class="mm-branch" href="#sec-7-1" aria-label="Gram–Schmidt 与 Legendre：三项递推造正交基；其他区间先变换">
+<title>Gram–Schmidt 与 Legendre：三项递推造正交基；其他区间先变换</title>
+<rect x="28" y="278" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="51" cy="301" r="14"></circle>
+<text class="mm-num-text" x="51" y="305.5" text-anchor="middle">05</text>
+<text class="mm-title" x="73" y="306.5">Gram–Schmidt 与 Legendre</text>
+<text class="mm-note" x="77" y="336">三项递推造正交基；其他区间先变换</text>
+</a>
+<a class="mm-branch" href="#sec-9" aria-label="连续函数最佳平方逼近：求和换积分；正交基系数直接算">
+<title>连续函数最佳平方逼近：求和换积分；正交基系数直接算</title>
+<rect x="650" y="278" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="673" cy="301" r="14"></circle>
+<text class="mm-num-text" x="673" y="305.5" text-anchor="middle">06</text>
+<text class="mm-title" x="695" y="306.5">连续函数最佳平方逼近</text>
+<text class="mm-note" x="699" y="336">求和换积分；正交基系数直接算</text>
+</a>
+</svg></div><p class="mindmap-tip">点任一分支可跳转到对应小节；手机上可左右滑动看图。</p></details><p class="tip">主线：离散数据拟合 → 构造正交多项式 → 连续函数最佳平方逼近。</p>
 <h3 id="sec-1" data-group="sec-1" data-priority="hot">§6.1.1 多项式拟合</h3>
 <h4 id="sec-1-1" data-group="sec-1">一、插值与函数逼近的区别</h4>
 <p><strong>插值：</strong>近似函数必须经过给定数据点。<strong>函数逼近：</strong>不要求经过每个数据点，而是整体接近数据变化趋势。</p>
@@ -129,7 +147,7 @@
 <div class="formula"><math display="block"><mrow><msub><mi>P</mi><mi>m</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><msub><mi>a</mi><mi>k</mi></msub><msup><mi>x</mi><mi>k</mi></msup><mo>=</mo><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>a</mi><mi>m</mi></msub><msup><mi>x</mi><mi>m</mi></msup></mrow></math></div>
 <p>符号区分：<strong>n=数据点个数；m=拟合多项式次数；要求 m&lt;n。</strong></p>
 <h4 id="sec-1-4" data-group="sec-1">四、正则方程组（法方程组）</h4>
-<p>对残差平方和分别对各待定系数求偏导并令其为零：</p>
+<p class="exam-keywords"><strong>题面常见：</strong>拟合（不要求全过）、一次或二次拟合、法方程组。</p><p>对残差平方和分别对各待定系数求偏导并令其为零：</p>
 <div class="formula"><math display="block"><mrow><mfrac><mrow><mi>∂</mi><mi>F</mi></mrow><mrow><mi>∂</mi><msub><mi>a</mi><mi>k</mi></msub></mrow></mfrac><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>m</mi></mrow></math></div>
 <p>一次拟合设：</p>
 <div class="formula"><math display="block"><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mi>x</mi></mrow></math></div>
@@ -165,7 +183,7 @@
 <p><strong>计算步骤：</strong>① 原数据 (xᵢ,yᵢ) 换成 (xᵢ,ln yᵢ)；② 用一次最小二乘法求 A₀、A₁；③ 还原 a=A₁，b=e<sup>A₀</sup>；④ 写回 y=be<sup>ax</sup>。</p>
 <p class="tip">指数拟合要求 yᵢ&gt;0。无需重新背正则方程组，直接沿用一次拟合。</p>
 <h3 id="sec-3" data-group="sec-3">§6.1.3 几类非线性函数的线性化拟合</h3>
-<p>核心：先变换数据，把非线性关系化成一次关系，再用一次最小二乘法。指数模型 y=be<sup>ax</sup> 已在 §6.1.2 讲清，这里不重复列行。</p>
+<p class="exam-keywords"><strong>题面常见：</strong>指数、幂、饱和式或有理式拟合，先线性化再还原。</p><p>核心：先变换数据，把非线性关系化成一次关系，再用一次最小二乘法。指数模型 y=be<sup>ax</sup> 已在 §6.1.2 讲清，这里不重复列行。</p>
 <table><tr><th>类型</th><th>原函数</th><th>线性化后</th><th>数据替换</th></tr>
 <tr><td>幂函数</td><td>y=a₂x<sup>b₂</sup></td><td>ln y=ln a₂+b₂ln x</td><td>(ln xᵢ,ln yᵢ)</td></tr>
 <tr><td>饱和式（见本章真题卡片）</td><td>y=x/(ax+b)</td><td>令 X=1/x，Y=1/y，则 Y=a+bX</td><td>(Xᵢ,Yᵢ)=(1/xᵢ,1/yᵢ)</td></tr>
@@ -199,7 +217,7 @@
 <p class="tip">易错点：线性化后先对 y 取倒数得到 Y；统计表用 x、Y、x²、xY；解出的截距对应 b，斜率对应 a，最后必须还原为原来的有理函数形式。</p>
 </div></section>
 <h3 id="sec-5" data-group="sec-5" data-priority="hot">§6.1.4 线性最小二乘法的一般形式</h3>
-<h4 id="sec-5-1" data-group="sec-5">一、一般近似函数形式</h4>
+<p class="exam-keywords"><strong>题面常见：</strong>给定 φ₀,φ₁,…、权 ωᵢ，求法方程或拟合系数。</p><h4 id="sec-5-1" data-group="sec-5">一、一般近似函数形式</h4>
 <p>已知数据组 (xᵢ,yᵢ)，以及区间 [a,b] 上线性无关的函数组 φ₀(x),φ₁(x),…,φₘ(x)。取近似函数类：</p>
 <div class="formula"><math display="block"><mrow><mi>φ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><msub><mi>a</mi><mi>k</mi></msub><msub><mi>φ</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></div>
 <p>其中 a₀,…,aₘ 为待求系数。这里“线性”指对待求系数线性，不要求 φₖ(x) 本身是一次函数。</p>
@@ -220,7 +238,7 @@
 <div class="formula"><math display="block"><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><mi>y</mi><mo>,</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>)</mo></mrow><mrow><mo>(</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>,</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>)</mo></mrow></mfrac></mrow></math></div>
 <p>这是离散数据拟合中的正交函数组；§6.2.1 后面还会学习连续区间上的正交函数系。</p>
 <h3 id="sec-6" data-group="sec-6">§6.2.1 基本概念</h3>
-<h4 id="sec-6-1" data-group="sec-6">一、正交函数系的定义</h4>
+<p class="exam-keywords"><strong>题面常见：</strong>是否正交、带权内积 (φⱼ,φₖ)、正交函数系。</p><h4 id="sec-6-1" data-group="sec-6">一、正交函数系的定义</h4>
 <p>在区间 [a,b] 上，给定权函数 ω(x)（ω(x)≥0，且不恒为零）。定义函数内积：</p>
 <div class="formula"><math display="block"><mrow><mo>(</mo><msub><mi>φ</mi><mi>j</mi></msub><mo>,</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>ω</mi><mo>(</mo><mi>x</mi><mo>)</mo><msub><mi>φ</mi><mi>j</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><msub><mi>φ</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></mrow></math></div>
 <p>若满足：</p>
@@ -253,7 +271,7 @@
 <p class="tip">本节记忆：正交看不同函数内积是否为0；标准正交还要求自身内积为1；定理6.2记线性无关；定理6.3记“k次多项式与所有低于k次的多项式正交”。</p>
 <h3 id="sec-7" data-group="sec-7">§6.2.2 Gram–Schmidt 方法——构造正交多项式</h3>
 <h4 id="sec-7-1" data-group="sec-7">一、递推公式（定理6.4，必记）</h4>
-<p>在区间 [a,b] 上，关于权函数 ω(x)（ω(x)≥0，且不恒为零），构造正交多项式系：</p>
+<p class="exam-keywords"><strong>题面常见：</strong>构造正交多项式、三项递推、P₀、P₁、P₂、区间变换。</p><p>在区间 [a,b] 上，关于权函数 ω(x)（ω(x)≥0，且不恒为零），构造正交多项式系：</p>
 <div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mn>0</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn></mrow></math></div>
 <div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>−</mo><msub><mi>α</mi><mn>1</mn></msub></mrow></math></div>
 <div class="formula"><math display="block"><mrow><msub><mi>φ</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>α</mi><mi>k</mi></msub><mo>)</mo><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><msub><mi>β</mi><mi>k</mi></msub><msub><mi>φ</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></div>
@@ -345,7 +363,7 @@
 <tr><td>Laguerre</td><td>[0,+∞)</td><td>e<sup>−x</sup></td><td>1；1−x；x²−4x+2</td></tr></table>
 <p class="tip">考试按要求记到二次：重点记三种多项式的前三项、各自正交区间和权函数。通用公式、递推公式了解即可。</p>
 <h3 id="sec-9" data-group="sec-9" data-priority="hot">§6.3 函数的最佳平方逼近</h3>
-<h4 id="sec-9-1" data-group="sec-9">一、定义与基本公式</h4>
+<p class="exam-keywords"><strong>题面常见：</strong>连续函数最佳平方逼近、二次逼近、普通基、正交基、Legendre 三法对照。</p><h4 id="sec-9-1" data-group="sec-9">一、定义与基本公式</h4>
 <p>已知连续函数 f(x)，在区间 [a,b] 上选取近似函数 φ(x)，使加权误差平方积分最小：</p>
 <div class="formula"><math display="block"><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>ω</mi><mo>(</mo><mi>x</mi><mo>)</mo><msup><mrow><mo>[</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>φ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo></mrow><mn>2</mn></msup><mi>d</mi><mi>x</mi><mo>=</mo><mi>min</mi></mrow></math></div>
 <p>与 §6.1 数据拟合的区别：数据拟合对离散点残差平方求和；函数最佳平方逼近对连续区间的误差平方积分。</p>

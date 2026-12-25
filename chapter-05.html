@@ -72,57 +72,75 @@
     <button class="toc-backdrop" id="tocBackdrop" type="button" aria-label="关闭本章目录" tabindex="-1"></button>
     <article class="notes-card">
 <details class="map-fold chapter-map" id="chapter-map" open="">
-  <summary><span>本章知识脉络</span><small>顺着正文走一遍</small></summary>
-  <div class="kmap">
-    <div class="kmap-head">
-      <span class="kmap-label">本章主线</span>
-      <h3>用多项式穿过节点，再控制误差</h3>
-      <p>只知道有限个节点的函数值，却想估计别处的 f(x)，于是用插值多项式去近似。先确认它存在且唯一，再解决“怎么算、怎么估误差”；高次振荡促使分段，导数条件催生 Hermite。</p>
-    </div>
-    <div class="kmap-thread">
-      <h4 class="kmap-caption">顺着正文走一遍</h4>
-      <ol class="kmap-flow">
-        <li>
-          <strong><a href="#sec-1-2">插值问题与唯一性</a></strong>
-          <p>知道若干点的函数值，想求别处的 f(x)，自然先问“过一个点的多项式是否存在”；n+1 个互异节点恰好保证次数≤n 的插值多项式唯一。</p>
-          <span class="kmap-cue">题面常见：节点表求 f(x)、“唯一”、“次数不超过 n”。</span>
-        </li>
-        <li>
-          <strong><a href="#sec-3">Lagrange：基函数叠加</a></strong>
-          <p>唯一性只说明多项式存在，却没给现成算法；Lagrange 给每个节点配一个“只在自身取 1”的基函数，把各点函数值直接拼成显式公式。</p>
-          <span class="kmap-cue">题面常见：lᵢ(x)、Lₙ(x)、基函数恒等式。</span>
-        </li>
-        <li>
-          <strong><a href="#sec-4">差商与 Newton：逐项追加</a></strong>
-          <p>Lagrange 每加一个节点就要重算全部基函数；差商把新增节点变成 Newton 式末尾的一项，而两者其实是同一个插值多项式。</p>
-          <span class="kmap-cue">题面常见：差商表、逐次增加节点、Nₙ(x)。</span>
-        </li>
-        <li>
-          <strong><a href="#sec-6">分段线性：用低次防振荡</a></strong>
-          <p>次数升高并不能保证更准，等距高次插值还可能在端点振荡；于是把区间切小，每段只用相邻两点作一次插值，以局部低次换稳定。</p>
-          <span class="kmap-cue">题面常见：等距高次、端点振荡、分段线性。</span>
-        </li>
-        <li>
-          <strong><a href="#sec-7">Hermite：连导数也满足</a></strong>
-          <p>只让函数值相等，还没有用上题目给的导数值；把 f′(xᵢ) 也作为插值条件，就得到同时贴合函数值与切线斜率的 Hermite 多项式。</p>
-          <span class="kmap-cue">题面常见：给 f(xᵢ)、f′(xᵢ)，求 H(x) 或最高次数。</span>
-        </li>
-        <li>
-          <strong><a href="#sec-8">Hermite 余项：条件数定阶</a></strong>
-          <p>多项式算出来还要能估误差；Hermite 的条件数比节点数多，因此余项的导数阶与阶乘由总条件数决定，同一节点给了导数值，因子就出现两次。</p>
-          <span class="kmap-cue">题面常见：余项表达式、误差界、最高次数。</span>
-        </li>
-      </ol>
-    </div>
-    <p class="kmap-rule"><strong>串起来｜</strong>过点多项式的存在唯一，引出 Lagrange 与差商 Newton 两种算法；余项暴露高次振荡才需要分段，导数条件催生 Hermite，并让条件数决定误差阶。</p>
-  </div>
-</details><h3 id="sec-1" data-group="sec-1">§5.1.1 多项式插值</h3>
+  <summary><span>本章思维导图</span><small>中心主题向两侧分支 · 编号就是正文顺序</small></summary><div class="mindmap-scroll" tabindex="0" role="region" aria-label="第5章思维导图，可左右滑动"><svg class="mindmap-svg chapter-map-svg" viewbox="0 0 1000 398" role="group" aria-label="第5章知识思维导图，按正文顺序从左到右再下一行">
+<title>第5章知识思维导图</title>
+<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 75, 189 75"></path>
+<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 75, 811 75"></path>
+<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 199, 189 199"></path>
+<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 199, 811 199"></path>
+<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 323, 189 323"></path>
+<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 323, 811 323"></path>
+<g class="mm-root">
+<rect x="388" y="151" width="224" height="96" rx="27"></rect>
+<text class="mm-root-top" x="500.0" y="176" text-anchor="middle">第五章</text>
+<text class="mm-root-main" x="500.0" y="204" text-anchor="middle">插值法</text>
+<text class="mm-root-sub" x="500.0" y="227" text-anchor="middle">必须通过每个节点</text>
+</g>
+<a class="mm-branch" href="#sec-1-2" aria-label="插值问题与唯一性：n+1 个互异节点，次数≤n 的多项式唯一">
+<title>插值问题与唯一性：n+1 个互异节点，次数≤n 的多项式唯一</title>
+<rect x="28" y="30" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="51" cy="53" r="14"></circle>
+<text class="mm-num-text" x="51" y="57.5" text-anchor="middle">01</text>
+<text class="mm-title" x="73" y="58.5">插值问题与唯一性</text>
+<text class="mm-note" x="77" y="88">n+1 个互异节点，次数≤n 的多项式唯一</text>
+</a>
+<a class="mm-branch" href="#sec-3" aria-label="Lagrange 插值：每个基函数只在一个点取 1，再叠加">
+<title>Lagrange 插值：每个基函数只在一个点取 1，再叠加</title>
+<rect x="650" y="30" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="673" cy="53" r="14"></circle>
+<text class="mm-num-text" x="673" y="57.5" text-anchor="middle">02</text>
+<text class="mm-title" x="695" y="58.5">Lagrange 插值</text>
+<text class="mm-note" x="699" y="88">每个基函数只在一个点取 1，再叠加</text>
+</a>
+<a class="mm-branch" href="#sec-4" aria-label="差商与 Newton 插值：列差商表；加一个节点只添一项">
+<title>差商与 Newton 插值：列差商表；加一个节点只添一项</title>
+<rect x="28" y="154" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="51" cy="177" r="14"></circle>
+<text class="mm-num-text" x="51" y="181.5" text-anchor="middle">03</text>
+<text class="mm-title" x="73" y="182.5">差商与 Newton 插值</text>
+<text class="mm-note" x="77" y="212">列差商表；加一个节点只添一项</text>
+</a>
+<a class="mm-branch" href="#sec-6" aria-label="分段线性插值：高次会振荡，切成小区间用一次式">
+<title>分段线性插值：高次会振荡，切成小区间用一次式</title>
+<rect x="650" y="154" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="673" cy="177" r="14"></circle>
+<text class="mm-num-text" x="673" y="181.5" text-anchor="middle">04</text>
+<text class="mm-title" x="695" y="182.5">分段线性插值</text>
+<text class="mm-note" x="699" y="212">高次会振荡，切成小区间用一次式</text>
+</a>
+<a class="mm-branch" href="#sec-7" aria-label="Hermite 插值：把导数值也作为条件，贴合切线">
+<title>Hermite 插值：把导数值也作为条件，贴合切线</title>
+<rect x="28" y="278" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="51" cy="301" r="14"></circle>
+<text class="mm-num-text" x="51" y="305.5" text-anchor="middle">05</text>
+<text class="mm-title" x="73" y="306.5">Hermite 插值</text>
+<text class="mm-note" x="77" y="336">把导数值也作为条件，贴合切线</text>
+</a>
+<a class="mm-branch" href="#sec-8" aria-label="Hermite 余项：条件数决定次数与余项阶；导数给重因子">
+<title>Hermite 余项：条件数决定次数与余项阶；导数给重因子</title>
+<rect x="650" y="278" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="673" cy="301" r="14"></circle>
+<text class="mm-num-text" x="673" y="305.5" text-anchor="middle">06</text>
+<text class="mm-title" x="695" y="306.5">Hermite 余项</text>
+<text class="mm-note" x="699" y="336">条件数决定次数与余项阶；导数给重因子</text>
+</a>
+</svg></div><p class="mindmap-tip">点任一分支可跳转到对应小节；手机上可左右滑动看图。</p></details><h3 id="sec-1" data-group="sec-1">§5.1.1 多项式插值</h3>
 <h4 id="sec-1-1" data-group="sec-1">一、基本概念</h4>
 <p>已知有限个互异节点及其函数值，用一个多项式通过这些节点，近似表示原函数。</p>
 <div class="formula"><math display="block"><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><msub><mi>P</mi><mi>n</mi></msub><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></math></div>
 <p><strong>符号：</strong> xᵢ 是插值节点；yᵢ=f(xᵢ) 是节点函数值；Pₙ(x) 是至多 n 次的插值多项式。</p>
 <h4 id="sec-1-2" data-group="sec-1">二、节点个数与次数</h4>
-<div class="formula"><math display="block"><mrow><mi>n</mi><mo>+</mo><mn>1</mn><mtext> 个互异节点</mtext><mo>→</mo><mtext>唯一的至多 </mtext><mi>n</mi><mtext> 次插值多项式</mtext></mrow></math></div>
+<p class="exam-keywords"><strong>题面常见：</strong>节点表求 f(x)、“唯一”、“次数不超过 n”。</p><div class="formula"><math display="block"><mrow><mi>n</mi><mo>+</mo><mn>1</mn><mtext> 个互异节点</mtext><mo>→</mo><mtext>唯一的至多 </mtext><mi>n</mi><mtext> 次插值多项式</mtext></mrow></math></div>
 <p>例如：2 个节点对应一次以内；3 个节点对应二次以内；4 个节点对应三次以内。</p>
 <p>注意是“至多 n 次”，不一定恰好 n 次。</p>
 <h3 id="sec-2" data-group="sec-2">§5.1.2 插值误差的概念</h3>
@@ -130,7 +148,7 @@
 <div class="formula"><math display="block"><mrow><msub><mi>R</mi><mi>n</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><msub><mi>P</mi><mi>n</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></div>
 <p>不同插值方法的余项表达式可能不同，具体公式放在对应的插值方法下面学习，避免混淆。</p>
 <h3 id="sec-3" data-group="sec-3" data-priority="hot">§5.1.3 Lagrange 插值多项式</h3>
-<h4 id="sec-3-1" data-group="sec-3">一、Lagrange 基函数</h4>
+<p class="exam-keywords"><strong>题面常见：</strong>lᵢ(x)、Lₙ(x)、基函数恒等式。</p><h4 id="sec-3-1" data-group="sec-3">一、Lagrange 基函数</h4>
 <p>n 次插值有 n+1 个互异节点。第 i 个基函数：分子跳过自己的节点，分母把分子中的 x 换成自己的节点 xᵢ。</p>
 <p>性质：lᵢ(xᵢ)=1；当 j≠i 时，lᵢ(xⱼ)=0。</p>
 <h4 id="sec-3-2" data-group="sec-3">二、Lagrange 插值多项式</h4>
@@ -159,7 +177,7 @@
 <p>对 i=0,1,…,n 求和。每个 i≠j 的有序对在双重求和中出现一次，将 (i,j) 与 (j,i) 配成一对：</p>
 <div class="formula"><math display="block"><mrow><mfrac><mn>1</mn><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mo>=</mo><mn>0</mn></mrow></math></div>
 <p>每一对的和都是 0。把每个无序对 (i,j)（0≤i&lt;j≤n）的成对贡献相加，就得到：</p><div class="formula"><math display="block"><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><msubsup><mi>l</mi><mi>i</mi><mo>′</mo></msubsup><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mn>0</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>≤</mo><mi>n</mi></mrow></munder><mrow><mo>(</mo><mfrac><mn>1</mn><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div></div></section>
-<h3 id="sec-4" data-group="sec-4" data-priority="hot">§5.2.1 差商</h3><h4 id="sec-4-1" data-group="sec-4">一、差商公式</h4><p><strong>一阶差商</strong></p><div class="formula"><math display="block"><mrow><mi>f</mi><mo>[</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>x</mi><mn>1</mn></msub><mo>]</mo><mo>=</mo><mfrac><mrow><mtext>f(x₁)−f(x₀)</mtext></mrow><mrow><mtext>x₁−x₀</mtext></mrow></mfrac></mrow></math></div><p><strong>二阶差商</strong></p><div class="formula"><math display="block"><mrow><mi>f</mi><mo>[</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>]</mo><mo>=</mo><mfrac><mrow><mtext>f[x₁,x₂]−f[x₀,x₁]</mtext></mrow><mrow><mtext>x₂−x₀</mtext></mrow></mfrac></mrow></math></div><p><strong>三阶差商</strong></p><div class="formula"><math display="block"><mrow><mi>f</mi><mo>[</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>x</mi><mn>3</mn></msub><mo>]</mo><mo>=</mo><mfrac><mrow><mtext>f[x₁,x₂,x₃]−f[x₀,x₁,x₂]</mtext></mrow><mrow><mtext>x₃−x₀</mtext></mrow></mfrac></mrow></math></div><p><strong>通用公式</strong></p><div class="formula"><math display="block"><mrow><mtext>f[x₀,…,xₙ] = </mtext><mfrac><mrow><mtext>f[x₁,…,xₙ]−f[x₀,…,xₙ₋₁]</mtext></mrow><mrow><mtext>xₙ−x₀</mtext></mrow></mfrac></mrow></math></div><section class="exam-card example-card"><div class="exam-card-head"><span class="exam-badge example-badge">例题</span><h4 id="sec-4-2" data-group="sec-4" class="exam-source">二、例题：差商表计算</h4></div><div class="exam-question"><p>已知函数表：</p><table><tr><th>xᵢ</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>f(xᵢ)</th><td>1</td><td>3</td><td>9</td><td>25</td></tr></table><p>列出差商表，求各阶差商。</p></div><div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div><div class="exam-answer" hidden><p><strong>解：</strong>记 x₀=0、x₁=1、x₂=2、x₃=3，对应函数值 f₀=1、f₁=3、f₂=9、f₃=25。按差商定义先算一阶差商：</p><div class="formula"><math display="block"><mrow><mtext>一阶：</mtext><mfrac><mrow><mtext>3−1</mtext></mrow><mrow><mtext>1−0</mtext></mrow></mfrac><mtext>=2</mtext></mrow></math></div><div class="formula"><math display="block"><mrow><mfrac><mrow><mtext>9−3</mtext></mrow><mrow><mtext>2−1</mtext></mrow></mfrac><mtext>=6</mtext></mrow></math></div><div class="formula"><math display="block"><mrow><mfrac><mrow><mtext>25−9</mtext></mrow><mrow><mtext>3−2</mtext></mrow></mfrac><mtext>=16</mtext></mrow></math></div><p>再用相邻两个一阶差商算二阶差商：</p><div class="formula"><math display="block"><mrow><mtext>二阶：</mtext><mfrac><mrow><mtext>6−2</mtext></mrow><mrow><mtext>2−0</mtext></mrow></mfrac><mtext>=2</mtext></mrow></math></div><div class="formula"><math display="block"><mrow><mfrac><mrow><mtext>16−6</mtext></mrow><mrow><mtext>3−1</mtext></mrow></mfrac><mtext>=5</mtext></mrow></math></div><p>最后用相邻二阶差商算三阶差商：</p><div class="formula"><math display="block"><mrow><mtext>三阶：</mtext><mfrac><mrow><mtext>5−2</mtext></mrow><mrow><mtext>3−0</mtext></mrow></mfrac><mtext>=1</mtext></mrow></math></div><p>将结果按列排成差商表：</p><div class="tablewrap"><table><thead><tr><th>xᵢ</th><th>f(xᵢ)</th><th>一阶差商</th><th>二阶差商</th><th>三阶差商</th></tr></thead><tbody><tr><td>0</td><td>1</td><td></td><td></td><td></td></tr><tr><td>1</td><td>3</td><td>2</td><td></td><td></td></tr><tr><td>2</td><td>9</td><td>6</td><td>2</td><td></td></tr><tr><td>3</td><td>25</td><td>16</td><td>5</td><td>1</td></tr></tbody></table></div><p>所以各阶差商为：一阶 2、6、16；二阶 2、5；三阶 1。</p></div></section><h4 id="sec-4-3" data-group="sec-4">三、差商表速记技巧</h4><div class="lab-slot" data-lab="diff-table"></div><p>不在对角线上的差商，用“左边 − 左上，除以本行节点 − 向上对应阶数的节点”来算。以节点 3 行的二阶差商 5 为例：</p>
+<h3 id="sec-4" data-group="sec-4" data-priority="hot">§5.2.1 差商</h3><p class="exam-keywords"><strong>题面常见：</strong>差商表、逐次增加节点、Nₙ(x)。</p><h4 id="sec-4-1" data-group="sec-4">一、差商公式</h4><p><strong>一阶差商</strong></p><div class="formula"><math display="block"><mrow><mi>f</mi><mo>[</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>x</mi><mn>1</mn></msub><mo>]</mo><mo>=</mo><mfrac><mrow><mtext>f(x₁)−f(x₀)</mtext></mrow><mrow><mtext>x₁−x₀</mtext></mrow></mfrac></mrow></math></div><p><strong>二阶差商</strong></p><div class="formula"><math display="block"><mrow><mi>f</mi><mo>[</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>]</mo><mo>=</mo><mfrac><mrow><mtext>f[x₁,x₂]−f[x₀,x₁]</mtext></mrow><mrow><mtext>x₂−x₀</mtext></mrow></mfrac></mrow></math></div><p><strong>三阶差商</strong></p><div class="formula"><math display="block"><mrow><mi>f</mi><mo>[</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>x</mi><mn>3</mn></msub><mo>]</mo><mo>=</mo><mfrac><mrow><mtext>f[x₁,x₂,x₃]−f[x₀,x₁,x₂]</mtext></mrow><mrow><mtext>x₃−x₀</mtext></mrow></mfrac></mrow></math></div><p><strong>通用公式</strong></p><div class="formula"><math display="block"><mrow><mtext>f[x₀,…,xₙ] = </mtext><mfrac><mrow><mtext>f[x₁,…,xₙ]−f[x₀,…,xₙ₋₁]</mtext></mrow><mrow><mtext>xₙ−x₀</mtext></mrow></mfrac></mrow></math></div><section class="exam-card example-card"><div class="exam-card-head"><span class="exam-badge example-badge">例题</span><h4 id="sec-4-2" data-group="sec-4" class="exam-source">二、例题：差商表计算</h4></div><div class="exam-question"><p>已知函数表：</p><table><tr><th>xᵢ</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>f(xᵢ)</th><td>1</td><td>3</td><td>9</td><td>25</td></tr></table><p>列出差商表，求各阶差商。</p></div><div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div><div class="exam-answer" hidden><p><strong>解：</strong>记 x₀=0、x₁=1、x₂=2、x₃=3，对应函数值 f₀=1、f₁=3、f₂=9、f₃=25。按差商定义先算一阶差商：</p><div class="formula"><math display="block"><mrow><mtext>一阶：</mtext><mfrac><mrow><mtext>3−1</mtext></mrow><mrow><mtext>1−0</mtext></mrow></mfrac><mtext>=2</mtext></mrow></math></div><div class="formula"><math display="block"><mrow><mfrac><mrow><mtext>9−3</mtext></mrow><mrow><mtext>2−1</mtext></mrow></mfrac><mtext>=6</mtext></mrow></math></div><div class="formula"><math display="block"><mrow><mfrac><mrow><mtext>25−9</mtext></mrow><mrow><mtext>3−2</mtext></mrow></mfrac><mtext>=16</mtext></mrow></math></div><p>再用相邻两个一阶差商算二阶差商：</p><div class="formula"><math display="block"><mrow><mtext>二阶：</mtext><mfrac><mrow><mtext>6−2</mtext></mrow><mrow><mtext>2−0</mtext></mrow></mfrac><mtext>=2</mtext></mrow></math></div><div class="formula"><math display="block"><mrow><mfrac><mrow><mtext>16−6</mtext></mrow><mrow><mtext>3−1</mtext></mrow></mfrac><mtext>=5</mtext></mrow></math></div><p>最后用相邻二阶差商算三阶差商：</p><div class="formula"><math display="block"><mrow><mtext>三阶：</mtext><mfrac><mrow><mtext>5−2</mtext></mrow><mrow><mtext>3−0</mtext></mrow></mfrac><mtext>=1</mtext></mrow></math></div><p>将结果按列排成差商表：</p><div class="tablewrap"><table><thead><tr><th>xᵢ</th><th>f(xᵢ)</th><th>一阶差商</th><th>二阶差商</th><th>三阶差商</th></tr></thead><tbody><tr><td>0</td><td>1</td><td></td><td></td><td></td></tr><tr><td>1</td><td>3</td><td>2</td><td></td><td></td></tr><tr><td>2</td><td>9</td><td>6</td><td>2</td><td></td></tr><tr><td>3</td><td>25</td><td>16</td><td>5</td><td>1</td></tr></tbody></table></div><p>所以各阶差商为：一阶 2、6、16；二阶 2、5；三阶 1。</p></div></section><h4 id="sec-4-3" data-group="sec-4">三、差商表速记技巧</h4><div class="lab-slot" data-lab="diff-table"></div><p>不在对角线上的差商，用“左边 − 左上，除以本行节点 − 向上对应阶数的节点”来算。以节点 3 行的二阶差商 5 为例：</p>
 <div class="formula"><math display="block"><mrow><mfrac><mrow><mtext>左边 − 左上方</mtext></mrow><mrow><mtext>本行节点 − 向上两行的节点</mtext></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>16</mn><mo>−</mo><mn>6</mn></mrow><mrow><mn>3</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>5</mn></mrow></math></div>
 <p>再看同一行的一阶差商 16：</p>
 <div class="formula"><math display="block"><mrow><mfrac><mrow><mn>25</mn><mo>−</mo><mn>9</mn></mrow><mrow><mn>3</mn><mo>−</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mn>16</mn></mrow></math></div>
@@ -180,7 +198,7 @@
 </mtable></math></div>
 <p><strong>口诀：第一项是 1；以后每一项都保留前面的因子，再添一个新节点因子。</strong></p>
 <p>对角线作系数，同一行乘因子，最后全部相加。</p><h4 id="sec-5-4" data-group="sec-5">四、Newton 插值余项（差商型）</h4><div class="formula"><math display="block"><mrow><mtext>Rₙ(x)=f[x₀,…,xₙ,x]</mtext><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo></mrow></math></div><p><strong>一次余项</strong></p><div class="formula"><math display="block"><mtable columnalign="left" rowspacing="0.45em"><mtr><mtd columnalign="left"><mrow><msub><mi>R</mi><mn>1</mn></msub><mtext>(x) = </mtext><mi>f</mi><mo>[</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>x</mi><mo>]</mo></mrow></mtd></mtr><mtr><mtd columnalign="left"><mrow><mo>·</mo><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo>)</mo></mrow></mtd></mtr></mtable></math></div><p>更高次由通式直接代入，不必另背特例。</p><h4 id="sec-5-5" data-group="sec-5">五、与 Lagrange 插值的比较</h4><p>同一组节点得到相同的插值多项式。Newton 增加节点时只需增加一项；Lagrange 需重新构造基函数。函数足够光滑时，两种余项等价。</p><table><tr><th>余项</th><th>系数</th><th>节点因子</th></tr><tr><td>Lagrange 导数型</td><td><math><mfrac><mrow><mtext>f⁽ⁿ⁺¹⁾(ξ)</mtext></mrow><mrow><mtext>(n+1)!</mtext></mrow></mfrac></math></td><td rowspan="2">相同</td></tr><tr><td>Newton 差商型</td><td>f[x₀,…,xₙ,x]</td></tr></table><h3 id="sec-6" data-group="sec-6">§5.3 分段线性插值</h3>
-<p><strong>Runge 现象：</strong>高次插值可能在区间端点附近剧烈振荡，因此实际常用低次插值，通过分段提高精度。</p>
+<p class="exam-keywords"><strong>题面常见：</strong>等距高次、端点振荡、分段线性。</p><p><strong>Runge 现象：</strong>高次插值可能在区间端点附近剧烈振荡，因此实际常用低次插值，通过分段提高精度。</p>
 <h4 id="sec-6-1" data-group="sec-6">一、分段线性插值公式</h4>
 <p>在每个小区间 [xᵢ,xᵢ₊₁] 内，用两个端点作一次插值。记 yᵢ=f(xᵢ)：</p>
 <div class="formula"><math display="block"><mrow><msub><mi>L</mi><mi>i</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mfrac><mrow><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><mi>x</mi></mrow><mrow><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mo>+</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mfrac><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><mrow><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></div>
@@ -208,7 +226,7 @@
 <h4 id="sec-6-5" data-group="sec-6">四、优缺点</h4>
 <p>优点：计算简单、稳定；节点加密（h 变小）可减小误差。缺点：节点处通常不可微，光滑性不足。</p>
 <h3 id="sec-7" data-group="sec-7" data-priority="hot">§5.4.1 Hermite 插值</h3>
-<h4 id="sec-7-1" data-group="sec-7">一、基本定义</h4>
+<p class="exam-keywords"><strong>题面常见：</strong>给 f(xᵢ)、f′(xᵢ)，求 H(x) 或最高次数。</p><h4 id="sec-7-1" data-group="sec-7">一、基本定义</h4>
 <p>已知节点函数值和导数值：</p>
 <div class="formula"><math display="block"><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><msubsup><mi>y</mi><mi>i</mi><mo>′</mo></msubsup><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo></mrow></math></div>
 <p>构造至多 2n+1 次多项式 H(x)，满足：</p>
@@ -267,7 +285,7 @@
 <div class="formula"><math display="block"><mrow><msup><mi>H</mi><mo>′</mo></msup><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>9</mn><mo>⇒</mo><mi>b</mi><mo>=</mo><mn>10</mn></mrow></math></div>
 <div class="formula"><math display="block"><mrow><mi>H</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mo>(</mo><mn>10</mn><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo><mi>x</mi><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>10</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>12</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi></mrow></math></div>
 <p>三种方法均得到同一个 Hermite 插值多项式 H(x)=10x³−12x²+3x。</p></div></section>
-<h3 id="sec-8" data-group="sec-8" data-priority="hot">§5.4.2 Hermite 插值误差估计</h3><h4 id="sec-8-1" data-group="sec-8">一、通用余项</h4><p>每个节点均给出函数值和一阶导数值，且 f 具有所需阶数的连续导数。</p><div class="formula"><math display="block"><mrow><mi>R</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>f</mi><mrow><mo>(</mo><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow><mo>)</mo></mrow></msup><mrow><mo>(</mo><mi>ξ</mi><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow><mo>)</mo></mrow><mo>!</mo></mrow></mfrac><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><msup><mrow><mo>(</mo><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></div><p><strong style="color:#b45309">n 的取值：节点数 − 1，不是 Hermite 多项式次数。</strong> 两点三次 n=1；三点五次 n=2。</p><h4 id="sec-8-2" data-group="sec-8">二、两点三次余项</h4><div class="formula"><math display="block"><mrow><mi>R</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>f</mi><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow></msup><mrow><mo>(</mo><mi>ξ</mi><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mo>!</mo></mrow></mfrac><mrow><msup><mrow><mo>(</mo><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup><msup><mrow><mo>(</mo><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mrow></math></div><div class="formula"><math display="block"><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mi>R</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo stretchy="true">|</mo></mrow><mo>≤</mo><mfrac><msub><mi>M</mi><mn>4</mn></msub><mn>24</mn></mfrac><msup><mrow><mo>(</mo><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup><msup><mrow><mo>(</mo><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></div><p>M₄ 为区间上四阶导数绝对值的最大值。</p><p><strong>记忆：</strong>总条件数决定导数阶数与阶乘；每个节点连续给出的条件数决定因子幂次。</p><section class="exam-card example-card"><div class="exam-card-head"><span class="exam-badge example-badge">例题</span><h4 id="sec-8-3" data-group="sec-8" class="exam-source">三、代入例题（补充）</h4></div><div class="exam-question"><p>设 f(x)=x⁴，以 x₀=0、x₁=1 为节点作两点三次 Hermite 插值，求 x=0.5 处的余项 R(0.5)。</p></div><div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div><div class="exam-answer" hidden><p><strong>解：</strong>这里节点数 n+1=2，故 n=1，余项为 R(x)=f⁽⁴⁾(ξ)/4!·(x−0)²(x−1)²，其中 ξ 介于 0、1 之间。由 f⁽⁴⁾(x)=24（四阶导数为常数）及 x=0.5，得</p><div class="formula"><math display="block"><mrow><mi>R</mi><mrow><mo>(</mo><mn>0.5</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mn>24</mn><mn>24</mn></mfrac><msup><mrow><mo>(</mo><mrow><mn>0.5</mn><mo>−</mo><mn>0</mn></mrow><mo>)</mo></mrow><mn>2</mn></msup><msup><mrow><mo>(</mo><mrow><mn>0.5</mn><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>16</mn></mfrac></mrow></math></div><p>所以 R(0.5)=1/16。</p></div></section><p class="tip"><strong>唯一性与推论：</strong>节点、函数值和导数值条件相同时，Hermite 插值多项式唯一；若 f(x) 是次数不超过 2n+1 的多项式，则 Hermite 插值多项式就是 f(x)。基函数还满足 ∑hᵢ(x)=1。</p><h3 id="sec-9" data-group="sec-9">§5.4.3 分段三次 Hermite 插值</h3><p>先确定待求点所在小区间，取左右两个节点，沿用两点三次 Hermite 公式。</p><p>设 x∈[xᵢ,xᵢ₊₁]，记 hᵢ=xᵢ₊₁−xᵢ。公式：</p>
+<h3 id="sec-8" data-group="sec-8" data-priority="hot">§5.4.2 Hermite 插值误差估计</h3><p class="exam-keywords"><strong>题面常见：</strong>余项表达式、误差界、最高次数。</p><h4 id="sec-8-1" data-group="sec-8">一、通用余项</h4><p>每个节点均给出函数值和一阶导数值，且 f 具有所需阶数的连续导数。</p><div class="formula"><math display="block"><mrow><mi>R</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>f</mi><mrow><mo>(</mo><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow><mo>)</mo></mrow></msup><mrow><mo>(</mo><mi>ξ</mi><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow><mo>)</mo></mrow><mo>!</mo></mrow></mfrac><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><msup><mrow><mo>(</mo><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></div><p><strong style="color:#b45309">n 的取值：节点数 − 1，不是 Hermite 多项式次数。</strong> 两点三次 n=1；三点五次 n=2。</p><h4 id="sec-8-2" data-group="sec-8">二、两点三次余项</h4><div class="formula"><math display="block"><mrow><mi>R</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>f</mi><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow></msup><mrow><mo>(</mo><mi>ξ</mi><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mo>!</mo></mrow></mfrac><mrow><msup><mrow><mo>(</mo><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup><msup><mrow><mo>(</mo><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mrow></math></div><div class="formula"><math display="block"><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mi>R</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo stretchy="true">|</mo></mrow><mo>≤</mo><mfrac><msub><mi>M</mi><mn>4</mn></msub><mn>24</mn></mfrac><msup><mrow><mo>(</mo><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup><msup><mrow><mo>(</mo><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></div><p>M₄ 为区间上四阶导数绝对值的最大值。</p><p><strong>记忆：</strong>总条件数决定导数阶数与阶乘；每个节点连续给出的条件数决定因子幂次。</p><section class="exam-card example-card"><div class="exam-card-head"><span class="exam-badge example-badge">例题</span><h4 id="sec-8-3" data-group="sec-8" class="exam-source">三、代入例题（补充）</h4></div><div class="exam-question"><p>设 f(x)=x⁴，以 x₀=0、x₁=1 为节点作两点三次 Hermite 插值，求 x=0.5 处的余项 R(0.5)。</p></div><div class="exam-answer-bar"><button class="exam-answer-toggle" type="button" aria-expanded="false">显示答案</button><span class="exam-answer-hint">先自己作答，再核对</span></div><div class="exam-answer" hidden><p><strong>解：</strong>这里节点数 n+1=2，故 n=1，余项为 R(x)=f⁽⁴⁾(ξ)/4!·(x−0)²(x−1)²，其中 ξ 介于 0、1 之间。由 f⁽⁴⁾(x)=24（四阶导数为常数）及 x=0.5，得</p><div class="formula"><math display="block"><mrow><mi>R</mi><mrow><mo>(</mo><mn>0.5</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mn>24</mn><mn>24</mn></mfrac><msup><mrow><mo>(</mo><mrow><mn>0.5</mn><mo>−</mo><mn>0</mn></mrow><mo>)</mo></mrow><mn>2</mn></msup><msup><mrow><mo>(</mo><mrow><mn>0.5</mn><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>16</mn></mfrac></mrow></math></div><p>所以 R(0.5)=1/16。</p></div></section><p class="tip"><strong>唯一性与推论：</strong>节点、函数值和导数值条件相同时，Hermite 插值多项式唯一；若 f(x) 是次数不超过 2n+1 的多项式，则 Hermite 插值多项式就是 f(x)。基函数还满足 ∑hᵢ(x)=1。</p><h3 id="sec-9" data-group="sec-9">§5.4.3 分段三次 Hermite 插值</h3><p>先确定待求点所在小区间，取左右两个节点，沿用两点三次 Hermite 公式。</p><p>设 x∈[xᵢ,xᵢ₊₁]，记 hᵢ=xᵢ₊₁−xᵢ。公式：</p>
 <div class="formula"><math display="block"><mtable columnalign="left" rowspacing="0.35em">
 <mtr><mtd><mrow><mi>H</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mfrac><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><mrow><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mo>)</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup><msub><mi>y</mi><mi>i</mi></msub></mrow></mtd></mtr>
 <mtr><mtd><mrow><mo>+</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mfrac><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo>)</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><mrow><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup><msub><mi>y</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></mtd></mtr>

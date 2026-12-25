@@ -736,7 +736,20 @@ body.recall .formula.is-quiz:not(.revealed) .recall-label::before { content: "æŠ
   .lab-dots { flex-basis: 100%; order: 4; margin-top: 1px; }
 }
 
-/* Chapter knowledge threads: textbook order, one compact idea per node. */
+/* Question keywords live in the body, directly under the knowledge-point heading. */
+.notes-card .exam-keywords {
+  margin: -3px 0 12px;
+  padding: 6px 10px 6px 11px;
+  color: var(--ink-2);
+  background: var(--accent-tint);
+  border-left: 2px solid var(--accent);
+  border-radius: 2px 8px 8px 2px;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.notes-card .exam-keywords strong { color: var(--accent-2); font-weight: 800; }
+
+/* Real chapter mind maps: a central topic with curved branches alternating left/right. */
 .map-fold.chapter-map {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -745,110 +758,33 @@ body.recall .formula.is-quiz:not(.revealed) .recall-label::before { content: "æŠ
 }
 .chapter-map > summary { padding: 12px 18px; color: var(--ink); font-size: 14px; }
 .chapter-map > summary small { padding-left: 10px; text-align: right; line-height: 1.55; }
-.kmap { display: grid; gap: 13px; padding: 0 18px 19px; }
-.kmap-head {
-  padding: 14px 17px 15px;
-  background: var(--accent-soft);
-  border: 1px solid var(--line);
-  border-radius: 13px;
+.mindmap-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 2px 10px 12px;
+  scrollbar-width: thin;
 }
-.kmap-label {
-  display: block;
-  margin-bottom: 3px;
-  color: var(--accent-2);
-  font-size: 11.5px;
-  font-weight: 800;
-  line-height: 1.6;
-  letter-spacing: .06em;
-}
-.notes-card .kmap-head h3 {
-  display: block;
-  margin: 0 0 5px;
-  padding: 0;
-  color: var(--ink);
-  font-size: 1.21em;
-  font-weight: 850;
-  line-height: 1.45;
-  letter-spacing: 0;
-}
-.notes-card .kmap-head h3::before { display: none; }
-.kmap-head p { margin: 0; color: var(--ink-2); font-size: 13.8px; line-height: 1.8; }
-.notes-card .kmap-caption {
-  display: block;
-  margin: 0 0 7px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.6;
-  letter-spacing: .04em;
-}
-.notes-card .kmap-caption::before { display: none; }
-.kmap-flow {
-  display: grid;
-  gap: 9px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: kmap-step;
-}
-.kmap-flow > li {
-  position: relative;
-  margin: 0;
-  padding: 10px 14px 11px 49px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  counter-increment: kmap-step;
-}
-.kmap-flow > li::before {
-  content: counter(kmap-step);
-  position: absolute;
-  left: 13px;
-  top: 11px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 25px;
-  height: 25px;
-  color: var(--on-solid);
-  background: var(--accent-solid);
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1;
-}
-.kmap-flow > li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 25px;
-  bottom: -10px;
-  width: 2px;
-  height: 10px;
-  background: var(--accent);
-  opacity: .55;
-}
-.kmap-flow strong { display: block; margin: 0 0 2px; font-size: 14.2px; font-weight: 800; line-height: 1.55; }
-.kmap-flow strong a { color: var(--ink); text-decoration: none; }
-.kmap-flow strong a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-.kmap-flow strong a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
-.kmap-flow p { margin: 0; color: var(--ink-2); font-size: 13.3px; line-height: 1.74; }
-.kmap-cue { display: inline-block; margin-top: 3px; color: var(--accent-2); font-size: 12.2px; font-weight: 650; line-height: 1.7; }
-.kmap-rule {
-  margin: 0;
-  padding: 9px 12px;
-  color: var(--ink-2);
-  background: var(--accent-tint);
-  border-left: 3px solid var(--accent);
-  border-radius: 2px 9px 9px 2px;
-  font-size: 13px;
-  line-height: 1.75;
-}
-.kmap-rule strong { color: var(--accent-2); }
+.mindmap-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.mindmap-svg { display: block; width: 100%; height: auto; min-width: 840px; margin: 0 auto; }
+.mindmap-svg text { font-family: inherit; }
+.mm-link { fill: none; stroke: var(--accent); stroke-width: 2.6; opacity: .48; }
+.mm-root rect { fill: var(--accent-solid); }
+.mm-root-top { fill: var(--on-solid); opacity: .82; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+.mm-root-main { fill: var(--on-solid); font-size: 21px; font-weight: 850; }
+.mm-root-sub { fill: var(--on-solid); opacity: .9; font-size: 12.5px; }
+.mm-branch rect { fill: var(--paper); stroke: var(--line-2); stroke-width: 1.4; transition: stroke .15s, stroke-width .15s; }
+.mm-branch:hover rect, .mm-branch:focus-visible rect { stroke: var(--accent); stroke-width: 2.4; }
+.mm-branch:focus-visible { outline: none; }
+.mm-num { fill: var(--accent-soft); }
+.mm-num-text { fill: var(--accent-2); font-size: 11px; font-weight: 850; letter-spacing: .02em; }
+.mm-title { fill: var(--ink); font-size: 15.4px; font-weight: 800; }
+.mm-note { fill: var(--ink-2); font-size: 13px; }
+.mindmap-tip { margin: -5px 0 12px; padding: 0 14px; color: var(--muted); font-size: 12px; line-height: 1.7; text-align: center; }
 
-/* Homepage atlas: nine chapters in textbook order, grouped only by adjacent chapters. */
+/* Homepage: one large radial mind map, chapters numbered clockwise from the top. */
 .master-map {
   margin: 24px 0 28px;
-  padding: 22px 22px 21px;
+  padding: 21px 20px 16px;
   background: var(--paper);
   border: 1px solid var(--line-2);
   border-radius: 20px;
@@ -865,88 +801,37 @@ body.recall .formula.is-quiz:not(.revealed) .recall-label::before { content: "æŠ
 }
 .master-map h2 { margin: 0 0 5px; color: var(--ink); font-size: clamp(21px, 2.2vw, 28px); line-height: 1.4; font-weight: 850; }
 .master-intro { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.82; }
-.master-root {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  width: fit-content;
-  max-width: 100%;
-  margin: 17px auto 0;
-  padding: 9px 17px;
-  color: var(--on-solid);
-  background: var(--accent-solid);
-  border-radius: 13px;
-  line-height: 1.62;
-}
-.master-root strong { flex: none; font-size: 15px; }
-.master-root span { font-size: 13px; opacity: .93; }
-.master-stem { width: 2px; height: 15px; margin: 0 auto; background: var(--accent); }
-.master-foundation {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 3px 10px;
-  padding: 11px 15px;
-  color: var(--ink-2);
-  background: var(--accent-tint);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  font-size: 13.4px;
-  line-height: 1.75;
-}
-.master-foundation strong { color: var(--ink); font-size: 14px; }
-.master-foundation a { color: var(--accent-2); font-weight: 800; text-decoration: none; }
-.master-foundation a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.master-lanes { display: grid; grid-template-columns: 1.26fr 1fr 1fr; align-items: start; gap: 12px; margin-top: 12px; }
-.master-lane { min-width: 0; padding: 12px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 15px; }
-.master-lane-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; margin-bottom: 3px; }
-.master-lane-no { color: var(--accent); font-size: 11.5px; font-weight: 850; letter-spacing: .04em; }
-.master-lane h3 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 850; line-height: 1.55; }
-.master-lane-note { margin: 0 0 9px; color: var(--muted); font-size: 12.2px; line-height: 1.7; }
-.master-cards { display: grid; gap: 9px; }
-.master-card { display: block; padding: 11px 12px 10px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 11px; text-decoration: none; transition: border-color .16s; }
-.master-card:hover { border-color: var(--accent); }
-.master-card:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-.master-card-top { display: flex; align-items: center; gap: 8px; }
-.master-no { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 27px; height: 27px; color: var(--accent-2); background: var(--accent-soft); border-radius: 8px; font-size: 11.5px; font-weight: 850; }
-.master-card h4 { margin: 0; color: var(--ink); font-size: 14.5px; font-weight: 850; line-height: 1.55; }
-.master-card h4 a { color: inherit; text-decoration: none; }
-.master-card h4 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-.master-card h4 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
-.master-role { margin: 5px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.74; }
-.master-cue { margin: 4px 0 0; color: var(--accent-2); font-size: 12.2px; font-weight: 650; line-height: 1.68; }
-.master-arrow { display: block; height: 14px; margin: -1px 0; color: var(--accent); font-size: 14px; font-weight: 800; line-height: 13px; text-align: center; }
-.master-footer { margin: 11px 2px 0; color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+.master-diagram-scroll { overflow-x: auto; overscroll-behavior-x: contain; margin-top: 8px; padding-bottom: 4px; scrollbar-width: thin; }
+.master-diagram-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.master-svg { display: block; width: 100%; height: auto; min-width: 1000px; margin: 0 auto; }
+.master-svg text { font-family: inherit; }
+.atlas-links line { stroke: var(--accent); stroke-width: 2.8; opacity: .48; }
+.atlas-node rect { fill: var(--paper-2); stroke: var(--line-2); stroke-width: 1.4; transition: stroke .15s, stroke-width .15s; }
+.atlas-node:hover rect, .atlas-node:focus-visible rect { stroke: var(--accent); stroke-width: 2.4; }
+.atlas-node:focus-visible { outline: none; }
+.atlas-node.is-foundation rect { fill: var(--accent-tint); stroke: var(--accent); }
+.atlas-num { fill: var(--accent-soft); }
+.atlas-num-text { fill: var(--accent-2); font-size: 11.5px; font-weight: 850; letter-spacing: .03em; }
+.atlas-title { fill: var(--ink); font-size: 15.2px; font-weight: 850; }
+.atlas-keywords { fill: var(--ink-2); font-size: 12.2px; }
+.atlas-root rect { fill: var(--accent-solid); }
+.atlas-root-top { fill: var(--on-solid); opacity: .8; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; }
+.atlas-root-main { fill: var(--on-solid); font-size: 24px; font-weight: 850; }
+.atlas-root-sub { fill: var(--on-solid); opacity: .92; font-size: 13px; }
+.master-howto { margin: 3px 3px 0; color: var(--muted); font-size: 12.4px; line-height: 1.75; text-align: center; }
+.master-howto strong { color: var(--ink-2); }
 
-@media (max-width: 1100px) {
-  .master-lanes { grid-template-columns: 1fr 1fr; }
-  .master-lane:first-child { grid-column: 1 / -1; }
-  .master-lane:first-child .master-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .master-lane:first-child .master-arrow { display: none; }
-}
 @media (max-width: 680px) {
+  .notes-card .exam-keywords { margin-top: -2px; margin-bottom: 11px; padding: 6px 9px; font-size: 12.7px; line-height: 1.72; }
   .chapter-map > summary { padding: 10px 12px; font-size: 13px; }
   .chapter-map > summary small { display: none; }
-  .kmap { gap: 11px; padding: 0 10px 12px; }
-  .kmap-head { padding: 12px 13px; border-radius: 11px; }
-  .notes-card .kmap-head h3 { font-size: 1.16em; }
-  .kmap-head p { font-size: 13.3px; line-height: 1.8; }
-  .kmap-flow { gap: 8px; }
-  .kmap-flow > li { padding: 10px 11px 10px 43px; }
-  .kmap-flow > li::before { left: 10px; width: 24px; height: 24px; }
-  .kmap-flow > li:not(:last-child)::after { left: 21px; bottom: -9px; height: 9px; }
-  .kmap-flow strong { font-size: 14px; }
-  .kmap-flow p { font-size: 13.1px; }
-  .kmap-cue { font-size: 12px; }
-  .kmap-rule { font-size: 12.8px; padding: 9px 10px; }
-  .master-map { margin: 18px 0 22px; padding: 16px 13px 16px; border-radius: 17px; }
+  .mindmap-scroll { padding: 0 5px 11px; }
+  .mindmap-scroll.has-overflow { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }
+  .master-diagram-scroll.has-overflow { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }
+  .mindmap-tip { margin: -5px 0 10px; font-size: 11.7px; padding: 0 12px; }
+  .master-map { margin: 18px 0 22px; padding: 16px 12px 11px; border-radius: 17px; }
   .master-map h2 { font-size: 21px; }
   .master-intro { font-size: 13.5px; }
-  .master-root { align-items: flex-start; flex-direction: column; gap: 1px; margin-top: 13px; padding: 9px 13px; width: auto; }
-  .master-lanes { grid-template-columns: 1fr; gap: 9px; margin-top: 10px; }
-  .master-lane:first-child { grid-column: auto; }
-  .master-lane:first-child .master-cards { grid-template-columns: 1fr; }
-  .master-lane { padding: 10px; }
-  .master-foundation { display: block; padding: 10px 12px; font-size: 13px; }
-  .master-foundation a { display: inline-block; }
+  .master-svg { min-width: 920px; }
+  .master-howto { font-size: 11.8px; text-align: left; padding: 0 3px; }
 }

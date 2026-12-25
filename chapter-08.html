@@ -67,18 +67,69 @@
     </aside>
     <button class="toc-backdrop" id="tocBackdrop" type="button" aria-label="关闭本章目录" tabindex="-1"></button>
     <article class="notes-card">
-<details class="map-fold chapter-map" id="chapter-map" open=""><summary><span>本章知识脉络</span><small>顺着正文走一遍</small></summary><div class="kmap">
-<div class="kmap-head"><span class="kmap-label">本章主线</span><h3>先稳住根，再追求收敛更快</h3><p>f(x)=0 无法直接解时，先用有根区间稳住根，再改写成不动点迭代求快；收敛靠压缩条件判断，速度由收敛阶衡量，慢则加速、快用 Newton。</p></div>
-<div class="kmap-thread"><h4 class="kmap-caption">顺着正文走一遍</h4><ol class="kmap-flow">
-<li><strong><a href="#sec-1">基本概念：根与重数</a></strong><p>求根先要认清对象：f(x)=0 的根可能是单根，也可能是重根。重数不是名词摆设，它决定后面普通 Newton 法为什么会在重根处降速。</p><span class="kmap-cue">题面常见：由因式判断单根/重根、重数</span></li>
-<li><strong><a href="#sec-2">二分法：有根区间里对分</a></strong><p>连续且端点异号时，只能先锁定有根区间；二分法用中点符号不断折半，保证稳定收敛。缺点是不利用更多信息，每步只把误差减半，于是自然想换更快的迭代。</p><span class="kmap-cue">题面常见：连续、端点异号、最少对分次数、精度 ε</span></li>
-<li><strong><a href="#sec-3">简单迭代：改写成 x=φ(x)</a></strong><p>二分法只靠符号、收敛慢，于是把 f(x)=0 改写成 x=φ(x) 反复代入，计算更省也可能更快。但同一方程能造出多种 φ，收敛性不确定，这才需要下一步的收敛条件。</p><span class="kmap-cue">题面常见：构造迭代格式、同一个方程的多种 φ、比较收敛快慢</span></li>
-<li><strong><a href="#sec-4">收敛条件：压缩与导数</a></strong><p>随便构造的 φ 不一定收敛，所以要先过“收敛关”：区间上验 φ 映内且 |φ′|≤L&lt;1，就能保证任取初值都收敛；只看根附近则查 |φ′(x*)|&lt;1（大于 1 排斥，等于 1 不能直接判）。收敛后还要估误差，便有了先验/后验误差界。</p><span class="kmap-cue">题面常见：证明收敛、唯一不动点、压缩条件、误差上界、迭代次数</span></li>
-<li><strong><a href="#sec-5">收敛速度：判阶与 Steffensen 加速</a></strong><p>能收敛还不够：线性收敛时误差每步只按固定比例缩小，于是用误差比或根处第一个不为零的导数来定收敛阶。阶数低、嫌慢时，Steffensen 用两次迭代再外推，把线性收敛加速到至少二阶。</p><span class="kmap-cue">题面常见：收敛阶、渐近误差常数、线性收敛、Steffensen 加速</span></li>
-<li><strong><a href="#sec-6">Newton 法：单根快，重根要修正</a></strong><p>迭代函数可以自己选，于是取 φ(x)=x−f(x)/f′(x)，得到用切线交点逼近根的 Newton 法；单根且初值够近时至少二阶。但重根处 f′(x*)=0 会让二阶掉到一阶，所以还要把修正量乘重数 r，或对 μ=f/f′ 再用 Newton。</p><span class="kmap-cue">题面常见：Newton 迭代、切线、单根二阶、重根降阶、重根修正</span></li>
-</ol></div>
-<p class="kmap-rule"><strong>串起来｜</strong>二分法先靠有根区间稳住根；想更快就把 f(x)=0 改写成 x=φ(x) 迭代，先由压缩条件（根附近看 |φ′(x*)|）保证收敛，再由收敛阶看快慢；线性收敛用 Steffensen 加速，追求二阶则用 Newton，遇上重根再修正重数。</p>
-</div></details><h3 id="sec-1" data-group="sec-1">基本概念</h3><p>求解 f(x)=0。若 f(a)=f′(a)=⋯=f⁽ᵏ⁻¹⁾(a)=0，且 f⁽ᵏ⁾(a)≠0，则 a 为 k 重根。例如 (x−1)(x−2)³ 的根1为单根，2为三重根。</p><h3 id="sec-2" data-group="sec-2" data-priority="hot">§8.1 二分法</h3><p>条件：f 在 [a,b] 连续，f(a)f(b)&lt;0，则至少有一根。</p><div class="formula"><math display="block"><mrow><mtext>xₙ = </mtext><mfrac><mtext>aₙ+bₙ</mtext><mtext>2</mtext></mfrac><mtext></mtext></mrow></math></div><p>若 f(xₙ)=0，停止；若 f(aₙ)f(xₙ)&lt;0，保留 [aₙ,xₙ]；否则保留 [xₙ,bₙ]。</p><svg style="width:100%;max-width:320px" viewbox="0 0 320 65"><path d="M35 25 H285" stroke="currentColor" opacity=".3"></path><path d="M35 25 H160" stroke="#269780" stroke-width="5"></path><circle cx="35" cy="25" r="4" fill="#269780"></circle><text x="35" y="45" text-anchor="middle" font-size="12" fill="currentColor">aₙ</text><text x="35" y="15" text-anchor="middle" font-size="12" fill="currentColor">−</text><circle cx="160" cy="25" r="4" fill="#269780"></circle><text x="160" y="45" text-anchor="middle" font-size="12" fill="currentColor">xₙ</text><text x="160" y="15" text-anchor="middle" font-size="12" fill="currentColor">+</text><circle cx="285" cy="25" r="4" fill="#9ca3af"></circle><text x="285" y="45" text-anchor="middle" font-size="12" fill="currentColor">bₙ</text><text x="285" y="15" text-anchor="middle" font-size="12" fill="currentColor">+</text></svg><svg style="width:100%;max-width:320px" viewbox="0 0 320 65"><path d="M35 25 H285" stroke="currentColor" opacity=".3"></path><path d="M160 25 H285" stroke="#269780" stroke-width="5"></path><circle cx="35" cy="25" r="4" fill="#9ca3af"></circle><text x="35" y="45" text-anchor="middle" font-size="12" fill="currentColor">aₙ</text><text x="35" y="15" text-anchor="middle" font-size="12" fill="currentColor">−</text><circle cx="160" cy="25" r="4" fill="#269780"></circle><text x="160" y="45" text-anchor="middle" font-size="12" fill="currentColor">xₙ</text><text x="160" y="15" text-anchor="middle" font-size="12" fill="currentColor">−</text><circle cx="285" cy="25" r="4" fill="#269780"></circle><text x="285" y="45" text-anchor="middle" font-size="12" fill="currentColor">bₙ</text><text x="285" y="15" text-anchor="middle" font-size="12" fill="currentColor">+</text></svg><div class="formula"><math display="block"><mrow><mrow><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>xₙ−x*</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext> ≤ </mtext></mrow><mfrac><mtext>b−a</mtext><mtext>2ⁿ⁺¹</mtext></mfrac><mtext></mtext></mrow></math></div><p>n=0 对应原区间中点。给定 ε，解 (b−a)/2ⁿ⁺¹≤ε。</p><p><strong>最少对分次数：</strong></p><div class="formula"><math display="block"><mrow><mtext>n</mtext><mtext> ≥ </mtext><mrow><mtext>⌈log₂</mtext><mrow><mtext>(</mtext><mrow><mfrac><mrow><mtext>(</mtext><mrow><mtext>b</mtext><mtext> − </mtext><mtext>a</mtext></mrow><mtext>)</mtext></mrow><mtext>ε</mtext></mfrac></mrow><mtext>)</mtext></mrow><mtext>⌉</mtext></mrow><mtext> − </mtext><mtext>1</mtext></mrow></math></div><section class="exam-card example-card">
+<details class="map-fold chapter-map" id="chapter-map" open=""><summary><span>本章思维导图</span><small>中心主题向两侧分支 · 编号就是正文顺序</small></summary><div class="mindmap-scroll" tabindex="0" role="region" aria-label="第8章思维导图，可左右滑动"><svg class="mindmap-svg chapter-map-svg" viewbox="0 0 1000 398" role="group" aria-label="第8章知识思维导图，按正文顺序从左到右再下一行">
+<title>第8章知识思维导图</title>
+<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 75, 189 75"></path>
+<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 75, 811 75"></path>
+<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 199, 189 199"></path>
+<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 199, 811 199"></path>
+<path class="mm-link" d="M 500 199 C 338.28 199, 276.08 323, 189 323"></path>
+<path class="mm-link" d="M 500 199 C 661.72 199, 723.92 323, 811 323"></path>
+<g class="mm-root">
+<rect x="388" y="151" width="224" height="96" rx="27"></rect>
+<text class="mm-root-top" x="500.0" y="176" text-anchor="middle">第八章</text>
+<text class="mm-root-main" x="500.0" y="204" text-anchor="middle">非线性方程求根</text>
+<text class="mm-root-sub" x="500.0" y="227" text-anchor="middle">从有根区间到 Newton</text>
+</g>
+<a class="mm-branch" href="#sec-1" aria-label="基本概念：根与重数：先认单根、重根；重数影响 Newton 速度">
+<title>基本概念：根与重数：先认单根、重根；重数影响 Newton 速度</title>
+<rect x="28" y="30" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="51" cy="53" r="14"></circle>
+<text class="mm-num-text" x="51" y="57.5" text-anchor="middle">01</text>
+<text class="mm-title" x="73" y="58.5">基本概念：根与重数</text>
+<text class="mm-note" x="77" y="88">先认单根、重根；重数影响 Newton 速度</text>
+</a>
+<a class="mm-branch" href="#sec-2" aria-label="二分法：连续且端点异号：不断对分，稳但慢">
+<title>二分法：连续且端点异号：不断对分，稳但慢</title>
+<rect x="650" y="30" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="673" cy="53" r="14"></circle>
+<text class="mm-num-text" x="673" y="57.5" text-anchor="middle">02</text>
+<text class="mm-title" x="695" y="58.5">二分法</text>
+<text class="mm-note" x="699" y="88">连续且端点异号：不断对分，稳但慢</text>
+</a>
+<a class="mm-branch" href="#sec-3" aria-label="简单迭代法：改写成 x=φ(x)；同一方程可以有多种 φ">
+<title>简单迭代法：改写成 x=φ(x)；同一方程可以有多种 φ</title>
+<rect x="28" y="154" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="51" cy="177" r="14"></circle>
+<text class="mm-num-text" x="51" y="181.5" text-anchor="middle">03</text>
+<text class="mm-title" x="73" y="182.5">简单迭代法</text>
+<text class="mm-note" x="77" y="212">改写成 x=φ(x)；同一方程可以有多种 φ</text>
+</a>
+<a class="mm-branch" href="#sec-4" aria-label="收敛条件：压缩与导数：映内＋压缩保收敛；根附近看 |φ′|&lt;1">
+<title>收敛条件：压缩与导数：映内＋压缩保收敛；根附近看 |φ′|&lt;1</title>
+<rect x="650" y="154" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="673" cy="177" r="14"></circle>
+<text class="mm-num-text" x="673" y="181.5" text-anchor="middle">04</text>
+<text class="mm-title" x="695" y="182.5">收敛条件：压缩与导数</text>
+<text class="mm-note" x="699" y="212">映内＋压缩保收敛；根附近看 |φ′|&lt;1</text>
+</a>
+<a class="mm-branch" href="#sec-5" aria-label="收敛速度与加速：误差比或首个非零导数定阶；Steffensen 加速">
+<title>收敛速度与加速：误差比或首个非零导数定阶；Steffensen 加速</title>
+<rect x="28" y="278" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="51" cy="301" r="14"></circle>
+<text class="mm-num-text" x="51" y="305.5" text-anchor="middle">05</text>
+<text class="mm-title" x="73" y="306.5">收敛速度与加速</text>
+<text class="mm-note" x="77" y="331"><tspan x="77" dy="0">误差比或首个非零导数定阶；Steffensen</tspan><tspan x="77" dy="17">加速</tspan></text>
+</a>
+<a class="mm-branch" href="#sec-6" aria-label="Newton 法：用切线近似曲线；重根降速要修正">
+<title>Newton 法：用切线近似曲线；重根降速要修正</title>
+<rect x="650" y="278" width="322" height="90" rx="14"></rect>
+<circle class="mm-num" cx="673" cy="301" r="14"></circle>
+<text class="mm-num-text" x="673" y="305.5" text-anchor="middle">06</text>
+<text class="mm-title" x="695" y="306.5">Newton 法</text>
+<text class="mm-note" x="699" y="336">用切线近似曲线；重根降速要修正</text>
+</a>
+</svg></div><p class="mindmap-tip">点任一分支可跳转到对应小节；手机上可左右滑动看图。</p></details><h3 id="sec-1" data-group="sec-1">基本概念</h3><p class="exam-keywords"><strong>题面常见：</strong>由因式判断单根、重根、重数。</p><p>求解 f(x)=0。若 f(a)=f′(a)=⋯=f⁽ᵏ⁻¹⁾(a)=0，且 f⁽ᵏ⁾(a)≠0，则 a 为 k 重根。例如 (x−1)(x−2)³ 的根1为单根，2为三重根。</p><h3 id="sec-2" data-group="sec-2" data-priority="hot">§8.1 二分法</h3><p class="exam-keywords"><strong>题面常见：</strong>连续、端点异号、最少对分次数、精度 ε</p><p>条件：f 在 [a,b] 连续，f(a)f(b)&lt;0，则至少有一根。</p><div class="formula"><math display="block"><mrow><mtext>xₙ = </mtext><mfrac><mtext>aₙ+bₙ</mtext><mtext>2</mtext></mfrac><mtext></mtext></mrow></math></div><p>若 f(xₙ)=0，停止；若 f(aₙ)f(xₙ)&lt;0，保留 [aₙ,xₙ]；否则保留 [xₙ,bₙ]。</p><svg style="width:100%;max-width:320px" viewbox="0 0 320 65"><path d="M35 25 H285" stroke="currentColor" opacity=".3"></path><path d="M35 25 H160" stroke="#269780" stroke-width="5"></path><circle cx="35" cy="25" r="4" fill="#269780"></circle><text x="35" y="45" text-anchor="middle" font-size="12" fill="currentColor">aₙ</text><text x="35" y="15" text-anchor="middle" font-size="12" fill="currentColor">−</text><circle cx="160" cy="25" r="4" fill="#269780"></circle><text x="160" y="45" text-anchor="middle" font-size="12" fill="currentColor">xₙ</text><text x="160" y="15" text-anchor="middle" font-size="12" fill="currentColor">+</text><circle cx="285" cy="25" r="4" fill="#9ca3af"></circle><text x="285" y="45" text-anchor="middle" font-size="12" fill="currentColor">bₙ</text><text x="285" y="15" text-anchor="middle" font-size="12" fill="currentColor">+</text></svg><svg style="width:100%;max-width:320px" viewbox="0 0 320 65"><path d="M35 25 H285" stroke="currentColor" opacity=".3"></path><path d="M160 25 H285" stroke="#269780" stroke-width="5"></path><circle cx="35" cy="25" r="4" fill="#9ca3af"></circle><text x="35" y="45" text-anchor="middle" font-size="12" fill="currentColor">aₙ</text><text x="35" y="15" text-anchor="middle" font-size="12" fill="currentColor">−</text><circle cx="160" cy="25" r="4" fill="#269780"></circle><text x="160" y="45" text-anchor="middle" font-size="12" fill="currentColor">xₙ</text><text x="160" y="15" text-anchor="middle" font-size="12" fill="currentColor">−</text><circle cx="285" cy="25" r="4" fill="#269780"></circle><text x="285" y="45" text-anchor="middle" font-size="12" fill="currentColor">bₙ</text><text x="285" y="15" text-anchor="middle" font-size="12" fill="currentColor">+</text></svg><div class="formula"><math display="block"><mrow><mrow><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>xₙ−x*</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext> ≤ </mtext></mrow><mfrac><mtext>b−a</mtext><mtext>2ⁿ⁺¹</mtext></mfrac><mtext></mtext></mrow></math></div><p>n=0 对应原区间中点。给定 ε，解 (b−a)/2ⁿ⁺¹≤ε。</p><p><strong>最少对分次数：</strong></p><div class="formula"><math display="block"><mrow><mtext>n</mtext><mtext> ≥ </mtext><mrow><mtext>⌈log₂</mtext><mrow><mtext>(</mtext><mrow><mfrac><mrow><mtext>(</mtext><mrow><mtext>b</mtext><mtext> − </mtext><mtext>a</mtext></mrow><mtext>)</mtext></mrow><mtext>ε</mtext></mfrac></mrow><mtext>)</mtext></mrow><mtext>⌉</mtext></mrow><mtext> − </mtext><mtext>1</mtext></mrow></math></div><section class="exam-card example-card">
 <div class="exam-card-head"><span class="exam-badge example-badge">例题</span><h4 class="exam-source" id="sec-2-1" data-group="sec-2">例题：二分法求 x³+10x−20=0 的根</h4></div>
 <div class="exam-question">
 <p>记初始区间 [a₀,b₀]=[1,2]，xₙ=(aₙ+bₙ)/2。用二分法求方程 f(x)=x³+10x−20=0 在 [1,2] 内的根，要求绝对误差不超过 ε=0.5×10⁻⁴。</p>
@@ -98,7 +149,7 @@
 <p>故取近似根 x*≈x₁₄≈1.5945739746，其绝对误差不超过 3.05×10⁻⁵（真实根约为 1.5945621166）。</p>
 </div>
 </section>
-<h3 id="sec-3" data-group="sec-3">§8.2.1 简单迭代法</h3><div class="formula"><math display="block"><mtext>f(x)=0 ⇔ x=φ(x)，xₙ₊₁=φ(xₙ)</mtext></math></div><p>φ 为迭代函数，x* 为不动点。几何意义：曲线 y=φ(x) 与直线 y=x 的交点。不同等价变形的收敛性不同。</p><section class="exam-card example-card">
+<h3 id="sec-3" data-group="sec-3">§8.2.1 简单迭代法</h3><p class="exam-keywords"><strong>题面常见：</strong>构造迭代格式、同一个方程的多种 φ、比较收敛快慢</p><div class="formula"><math display="block"><mtext>f(x)=0 ⇔ x=φ(x)，xₙ₊₁=φ(xₙ)</mtext></math></div><p>φ 为迭代函数，x* 为不动点。几何意义：曲线 y=φ(x) 与直线 y=x 的交点。不同等价变形的收敛性不同。</p><section class="exam-card example-card">
 <div class="exam-card-head"><span class="exam-badge example-badge">例题</span><h4 class="exam-source" id="sec-3-1" data-group="sec-3">例题：同一方程的三种格式</h4></div>
 <div class="exam-question">
 <p>对方程 f(x)=x³+10x−20=0，考虑三种等价的不动点迭代格式（均按 xₖ₊₁=φᵢ(xₖ) 迭代）：</p>
@@ -127,7 +178,7 @@
 <p>由局部收敛定理：若 |φ′(x*)|&lt;1，则初值充分接近 x* 时迭代收敛，且 |φ′(x*)| 越小收敛越快；若 |φ′(x*)|&gt;1，则 x* 为排斥不动点。因此格式①不收敛于 x*；格式②、③均局部收敛，且 0.4054&lt;0.7628&lt;1，所以格式②比格式③收敛快。这与表中②更早稳定、③在根两侧交替逼近的数值现象一致。</p>
 </div>
 </section>
-<h3 id="sec-4" data-group="sec-4" data-priority="hot">§8.2.2 迭代法的收敛条件</h3><h4 id="sec-4-1" data-group="sec-4">一、压缩映像原理（定理8.1、8.2）</h4><p>在 [a,b] 上验证两个条件：</p><div class="formula"><math display="block"><mtext>① φ([a,b])⊆[a,b]</mtext></math></div><div class="formula"><math display="block"><mrow><mtext>② </mtext><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>φ′(x)</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext>≤L&lt;1（对区间内所有 x）</mtext></mrow></math></div><p>更一般的条件②为 |φ(x)−φ(y)|≤L|x−y|。满足两条件，则区间内有唯一不动点，任取区间内初值均收敛。</p><p class="tip">证明收敛：先证明不跑出区间，再证明导数绝对值小于1。</p><h4 id="sec-4-2" data-group="sec-4">二、误差估计</h4><div class="formula"><math display="block"><mrow><mrow><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>x*−xₖ</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext> ≤ </mtext></mrow><mfrac><mtext>Lᵏ</mtext><mtext>1−L</mtext></mfrac><mrow><mtext> </mtext><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>x₁−x₀</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext>（先验）</mtext></mrow></mrow></math></div><div class="formula"><math display="block"><mrow><mrow><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>x*−xₖ</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext> ≤ </mtext></mrow><mfrac><mtext>1</mtext><mtext>1−L</mtext></mfrac><mrow><mtext> </mtext><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>xₖ₊₁−xₖ</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext>（后验）</mtext></mrow></mrow></math></div><div class="formula"><math display="block"><mrow><mrow><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>x*−xₖ</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext> ≤ </mtext></mrow><mfrac><mtext>L</mtext><mtext>1−L</mtext></mfrac><mrow><mtext> </mtext><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>xₖ−xₖ₋₁</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext>（由后验再放缩）</mtext></mrow></mrow></math></div><p>最后一个上界由后验式再用 |φ(xₖ)−φ(xₖ₋₁)|≤L|xₖ−xₖ₋₁| 放缩得到，比后验式更弱。要求误差小于 ε 时，用相应上界判断停止。</p><section class="exam-card example-card">
+<h3 id="sec-4" data-group="sec-4" data-priority="hot">§8.2.2 迭代法的收敛条件</h3><p class="exam-keywords"><strong>题面常见：</strong>证明收敛、唯一不动点、压缩条件、误差上界、迭代次数</p><h4 id="sec-4-1" data-group="sec-4">一、压缩映像原理（定理8.1、8.2）</h4><p>在 [a,b] 上验证两个条件：</p><div class="formula"><math display="block"><mtext>① φ([a,b])⊆[a,b]</mtext></math></div><div class="formula"><math display="block"><mrow><mtext>② </mtext><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>φ′(x)</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext>≤L&lt;1（对区间内所有 x）</mtext></mrow></math></div><p>更一般的条件②为 |φ(x)−φ(y)|≤L|x−y|。满足两条件，则区间内有唯一不动点，任取区间内初值均收敛。</p><p class="tip">证明收敛：先证明不跑出区间，再证明导数绝对值小于1。</p><h4 id="sec-4-2" data-group="sec-4">二、误差估计</h4><div class="formula"><math display="block"><mrow><mrow><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>x*−xₖ</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext> ≤ </mtext></mrow><mfrac><mtext>Lᵏ</mtext><mtext>1−L</mtext></mfrac><mrow><mtext> </mtext><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>x₁−x₀</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext>（先验）</mtext></mrow></mrow></math></div><div class="formula"><math display="block"><mrow><mrow><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>x*−xₖ</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext> ≤ </mtext></mrow><mfrac><mtext>1</mtext><mtext>1−L</mtext></mfrac><mrow><mtext> </mtext><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>xₖ₊₁−xₖ</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext>（后验）</mtext></mrow></mrow></math></div><div class="formula"><math display="block"><mrow><mrow><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>x*−xₖ</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext> ≤ </mtext></mrow><mfrac><mtext>L</mtext><mtext>1−L</mtext></mfrac><mrow><mtext> </mtext><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>xₖ−xₖ₋₁</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext>（由后验再放缩）</mtext></mrow></mrow></math></div><p>最后一个上界由后验式再用 |φ(xₖ)−φ(xₖ₋₁)|≤L|xₖ−xₖ₋₁| 放缩得到，比后验式更弱。要求误差小于 ε 时，用相应上界判断停止。</p><section class="exam-card example-card">
 <div class="exam-card-head"><span class="exam-badge example-badge">例题</span><h4 class="exam-source" id="sec-4-3" data-group="sec-4">三、例题：构造并证明收敛</h4></div>
 <div class="exam-question">
 <p>对方程 (x−1)eˣ−1=0：</p>
@@ -159,7 +210,7 @@
 <p>所以取近似根 x*≈1.2785 已满足精度要求（更精确的根为 x*≈1.2784645428）。</p>
 </div>
 </section>
-<h4 id="sec-4-4" data-group="sec-4">四、局部收敛性（定理8.3）</h4><p>若 φ 在根 x* 邻域连续可微，且 |φ′(x*)|&lt;1，则初值充分接近根时收敛；若 |φ′(x*)|&gt;1，则根为排斥不动点；等于1不能直接判断。</p><h4 id="sec-4-5" data-group="sec-4">五、回看三种格式</h4><div class="tablewrap"><table><tr><th>φ(x)</th><th>导数及区间</th><th>结论</th></tr><tr><td>x³+11x−20</td><td>φ′=3x²+11&gt;1</td><td>不收敛于该根</td></tr><tr><td>20/(x²+10)</td><td>[1,2] 内 |φ′|≤80/121&lt;1，且映入自身</td><td>全区间收敛</td></tr><tr><td>2−x³/10</td><td>[1.5,1.7] 内 |φ′|≤0.867&lt;1，且映入自身</td><td>该区间收敛</td></tr></table></div><h3 id="sec-5" data-group="sec-5" data-priority="hot">收敛速度与 Steffensen 加速</h3><h4 id="sec-5-1" data-group="sec-5">一、收敛阶</h4><div class="formula"><math display="block"><mrow><mtext>limₙ→∞ </mtext><mfrac><mrow><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>xₙ₊₁−x*</mtext><mo stretchy="true">|</mo></mrow></mrow></mrow><mrow><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>xₙ−x*</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext>ʳ</mtext></mrow></mfrac><mtext> = A&gt;0</mtext></mrow></math></div><p>r=1 且 A&lt;1 为线性收敛；r&gt;1 为超线性；r=2 为平方收敛。</p><h4 id="sec-5-2" data-group="sec-5">二、Steffensen 方法</h4><div class="formula"><math display="block"><mtext>yₙ=φ(xₙ)，zₙ=φ(yₙ)</mtext></math></div><div class="formula"><math display="block"><mrow><mtext>xₙ₊₁=xₙ−</mtext><mfrac><mtext>(yₙ−xₙ)²</mtext><mtext>zₙ−2yₙ+xₙ</mtext></mfrac><mtext></mtext></mrow></math></div><p>先做两次普通迭代，再外推；分母非零时使用。通常在光滑、非退化的线性收敛情形下至少二阶局部收敛。</p><h4 id="sec-5-3" data-group="sec-5">三、定理8.4：用导数判断收敛阶</h4><div class="formula"><math display="block"><mtext>φ′(x*)=⋯=φ⁽ʳ⁻¹⁾(x*)=0，φ⁽ʳ⁾(x*)≠0</mtext></math></div><p>在相应光滑条件下，收敛阶为 r，渐近误差常数为 |φ⁽ʳ⁾(x*)|/r!。第一个不为零的导数阶数就是收敛阶。</p><section class="exam-card example-card">
+<h4 id="sec-4-4" data-group="sec-4">四、局部收敛性（定理8.3）</h4><p>若 φ 在根 x* 邻域连续可微，且 |φ′(x*)|&lt;1，则初值充分接近根时收敛；若 |φ′(x*)|&gt;1，则根为排斥不动点；等于1不能直接判断。</p><h4 id="sec-4-5" data-group="sec-4">五、回看三种格式</h4><div class="tablewrap"><table><tr><th>φ(x)</th><th>导数及区间</th><th>结论</th></tr><tr><td>x³+11x−20</td><td>φ′=3x²+11&gt;1</td><td>不收敛于该根</td></tr><tr><td>20/(x²+10)</td><td>[1,2] 内 |φ′|≤80/121&lt;1，且映入自身</td><td>全区间收敛</td></tr><tr><td>2−x³/10</td><td>[1.5,1.7] 内 |φ′|≤0.867&lt;1，且映入自身</td><td>该区间收敛</td></tr></table></div><h3 id="sec-5" data-group="sec-5" data-priority="hot">收敛速度与 Steffensen 加速</h3><p class="exam-keywords"><strong>题面常见：</strong>收敛阶、渐近误差常数、线性收敛、Steffensen 加速</p><h4 id="sec-5-1" data-group="sec-5">一、收敛阶</h4><div class="formula"><math display="block"><mrow><mtext>limₙ→∞ </mtext><mfrac><mrow><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>xₙ₊₁−x*</mtext><mo stretchy="true">|</mo></mrow></mrow></mrow><mrow><mrow><mrow data-bar-group="true"><mo stretchy="true">|</mo><mtext>xₙ−x*</mtext><mo stretchy="true">|</mo></mrow></mrow><mtext>ʳ</mtext></mrow></mfrac><mtext> = A&gt;0</mtext></mrow></math></div><p>r=1 且 A&lt;1 为线性收敛；r&gt;1 为超线性；r=2 为平方收敛。</p><h4 id="sec-5-2" data-group="sec-5">二、Steffensen 方法</h4><div class="formula"><math display="block"><mtext>yₙ=φ(xₙ)，zₙ=φ(yₙ)</mtext></math></div><div class="formula"><math display="block"><mrow><mtext>xₙ₊₁=xₙ−</mtext><mfrac><mtext>(yₙ−xₙ)²</mtext><mtext>zₙ−2yₙ+xₙ</mtext></mfrac><mtext></mtext></mrow></math></div><p>先做两次普通迭代，再外推；分母非零时使用。通常在光滑、非退化的线性收敛情形下至少二阶局部收敛。</p><h4 id="sec-5-3" data-group="sec-5">三、定理8.4：用导数判断收敛阶</h4><div class="formula"><math display="block"><mtext>φ′(x*)=⋯=φ⁽ʳ⁻¹⁾(x*)=0，φ⁽ʳ⁾(x*)≠0</mtext></math></div><p>在相应光滑条件下，收敛阶为 r，渐近误差常数为 |φ⁽ʳ⁾(x*)|/r!。第一个不为零的导数阶数就是收敛阶。</p><section class="exam-card example-card">
 <div class="exam-card-head"><span class="exam-badge example-badge">例题</span><h4 class="exam-source" id="sec-5-4" data-group="sec-5">例题：三阶收敛的不动点迭代</h4></div>
 <div class="exam-question">
 <p>设 a&gt;0，迭代函数为</p>
@@ -183,7 +234,7 @@
 <p>补充：φ 为奇函数，在 −<math><msqrt><mrow><mtext>a</mtext></mrow></msqrt></math> 处同样满足 φ(x)+<math><msqrt><mrow><mtext>a</mtext></mrow></msqrt></math>=(x+<math><msqrt><mrow><mtext>a</mtext></mrow></msqrt></math>)³/(3x²+a)，故 −<math><msqrt><mrow><mtext>a</mtext></mrow></msqrt></math> 也是三阶吸引不动点；而 φ′(0)=3&gt;1，x=0 为排斥不动点。</p>
 </div>
 </section>
-<h3 id="sec-6" data-group="sec-6" data-priority="hot">§8.3.1 Newton 法</h3><p>几何意义：在 (xₙ,f(xₙ)) 作切线，取切线与 x 轴交点作为下一次近似根。</p><div class="formula"><math display="block"><mrow><mtext>xₙ₊₁=xₙ−</mtext><mfrac><mtext>f(xₙ)</mtext><mtext>f′(xₙ)</mtext></mfrac><mtext></mtext></mrow></math></div><p class="tip">先求导，再代旧值，旧值减函数值除以导数。</p><section class="exam-card example-card">
+<h3 id="sec-6" data-group="sec-6" data-priority="hot">§8.3.1 Newton 法</h3><p class="exam-keywords"><strong>题面常见：</strong>Newton 迭代、切线、单根二阶、重根降阶、重根修正</p><p>几何意义：在 (xₙ,f(xₙ)) 作切线，取切线与 x 轴交点作为下一次近似根。</p><div class="formula"><math display="block"><mrow><mtext>xₙ₊₁=xₙ−</mtext><mfrac><mtext>f(xₙ)</mtext><mtext>f′(xₙ)</mtext></mfrac><mtext></mtext></mrow></math></div><p class="tip">先求导，再代旧值，旧值减函数值除以导数。</p><section class="exam-card example-card">
 <div class="exam-card-head"><span class="exam-badge example-badge">例题</span><h4 class="exam-source" id="sec-6-1" data-group="sec-6">例题：Newton 法解 x³+10x−20=0</h4></div>
 <div class="exam-question">
 <p>用 Newton 法求方程 f(x)=x³+10x−20=0 的根，取初值 x₀=1.5。</p>
