@@ -1024,3 +1024,34 @@ mjx-container.MathJax > svg { display: inline; max-width: 100%; height: auto; ov
   .pastpapers-entry-copy strong { font-size: 16.5px; }
   .pastpapers-entry-go { flex: 1 1 100%; margin-left: 0; padding-top: 7px; border-top: 1px solid var(--line); text-align: right; }
 }
+
+/* Homepage, final compact layout: plain cover, then two equally blue study choices. */
+.home-hero { display: block; }
+.home-mode-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 92px;
+  margin: 0 0 12px;
+  padding: 20px 24px;
+  color: var(--on-solid);
+  background: var(--accent-solid);
+  border: 1px solid var(--accent-solid);
+  border-radius: 19px;
+  box-shadow: none;
+  font-size: clamp(26px, 2.4vw, 31px);
+  font-weight: 850;
+  line-height: 1.4;
+  letter-spacing: .08em;
+  text-align: center;
+  text-decoration: none;
+  transition: background .16s ease;
+}
+.home-mode-card:hover { color: var(--on-solid); background: var(--accent-solid-2); }
+.home-mode-card:focus-visible { outline: 3px solid var(--ink-2); outline-offset: 3px; }
+.home-mode-card.is-last { margin-bottom: 19px; }
+@media (max-width: 680px) {
+  .home-mode-card { min-height: 78px; margin-bottom: 10px; padding: 16px 18px; border-radius: 16px; font-size: 26px; letter-spacing: .06em; }
+  .home-mode-card.is-last { margin-bottom: 15px; }
+}
