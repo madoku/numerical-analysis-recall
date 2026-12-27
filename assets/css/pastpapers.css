@@ -170,6 +170,7 @@
 .pp-q-card > .pp-q-reveal.pp-sol-reveal.pp-reveal:hover { color: var(--on-solid); background: var(--accent-solid-2); border-color: var(--accent-solid-2); }
 .pp-q-card > .pp-q-reveal.pp-sol-reveal.pp-reveal[aria-expanded="true"] { color: var(--accent-2); background: var(--accent-soft); border-color: var(--accent); }
 .pp-q-card > .pp-q-reveal .pp-reveal-text { flex: none; padding: 0; color: inherit; font-size: 13px; font-weight: 800; line-height: inherit; }
+.pp-q-card > .pp-q-reveal .pp-sol-title { display: none; }
 .pp-q-card > .pp-sol-body { margin-top: 13px; padding: 15px 18px 19px; color: var(--ink); background: var(--accent-tint); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; font-size: 15px; line-height: 1.95; }
 .pp-q-card > .pp-sol-body[hidden] { display: none; }
 .pp-paper-appendix { margin: 0 0 14px; padding: 18px 24px 20px; color: var(--muted); background: var(--paper-2); font-size: 14px; border-radius: 15px; }
