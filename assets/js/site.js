@@ -195,7 +195,7 @@
   }
 
   /* Continue-reading link on the home page. */
-  const pageVersion = '20261227-18';
+  const pageVersion = '20261227-19';
   const resumeLink = document.getElementById('resumeLink');
   if (resumeLink) {
     const last = readJSON(lastPositionKey, null);
