@@ -195,7 +195,7 @@
   }
 
   /* Continue-reading link on the home page. */
-  const pageVersion = '20261227-17';
+  const pageVersion = '20261227-18';
   const resumeLink = document.getElementById('resumeLink');
   if (resumeLink) {
     const last = readJSON(lastPositionKey, null);
@@ -383,6 +383,7 @@
     const answer = card.querySelector('.exam-answer');
     const toggle = card.querySelector('.exam-answer-toggle');
     if (!answer || !toggle) return;
+    const hasDynamicLab = Boolean(card.querySelector('[data-lab]'));
     if (!answer.id) answer.id = 'exam-answer-' + (index + 1);
     toggle.setAttribute('aria-controls', answer.id);
     answer.hidden = true;
@@ -399,6 +400,12 @@
       paintExamCard();
       playSound(answer.hidden ? 'uncheck' : 'reveal');
     });
+    if (hasDynamicLab && !card.querySelector('.exam-lab-badge')) {
+      const badge = document.createElement('span');
+      badge.className = 'exam-lab-badge';
+      badge.textContent = '分步动态演算 · 可直接操作';
+      toggle.parentNode.insertBefore(badge, toggle);
+    }
   });
 
   /* Chapter table of contents, search, mobile drawer, and scroll spy. */

@@ -1075,3 +1075,10 @@ mjx-container.MathJax > svg { display: inline; max-width: 100%; height: auto; ov
   .home-mode-count small { font-size: 11.5px; }
   .home-mode-arrow { width: 35px; height: 35px; font-size: 18px; }
 }
+
+/* A visible cue for examples whose hidden answer contains a step-by-step lab. */
+.exam-answer-bar { flex-wrap: wrap; align-items: center; }
+.exam-lab-badge { display: inline-flex; align-items: center; padding: 3px 9px; color: var(--accent-2); background: var(--accent-soft); border: 1px solid var(--line); border-radius: 99px; font-size: 11.5px; font-weight: 750; line-height: 1.65; white-space: nowrap; }
+/* Dynamic worked examples are visible immediately; only the textual solution stays folded. */
+.exam-card > .lab-slot.lab { margin: 3px 20px 4px; }
+@media (max-width: 680px) { .exam-card > .lab-slot.lab { margin: 3px 13px 4px; } }

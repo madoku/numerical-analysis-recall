@@ -49,17 +49,21 @@
     paint();
     window.addEventListener('pageshow', paint);
   }
-  // Reveal the original reference answers attached to a paper.
+  // Reveal reference answers and per-question worked solutions.
   document.querySelectorAll('.pp-reveal').forEach(button => {
     const target = document.getElementById(button.getAttribute('aria-controls') || '');
     if (!target) return;
+    const showLabel = button.dataset.showLabel || '显示原卷参考答案';
+    const hideLabel = button.dataset.hideLabel || '收起原卷参考答案';
+    const actionLabel = button.querySelector('.pp-reveal-text');
     target.hidden = true;
     button.setAttribute('aria-expanded', 'false');
     button.addEventListener('click', () => {
       const open = target.hidden;
       target.hidden = !open;
       button.setAttribute('aria-expanded', String(open));
-      button.textContent = open ? '收起原卷参考答案' : '显示原卷参考答案';
+      if (actionLabel) actionLabel.textContent = open ? hideLabel : showLabel;
+      else button.textContent = open ? hideLabel : showLabel;
     });
   });
 })();

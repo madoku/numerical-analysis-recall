@@ -124,3 +124,38 @@
   .pp-pager a, .pp-pager span { padding: 10px 11px; }
   .pp-pager strong { font-size: 12.5px; }
 }
+
+/* Per-question worked solutions by the organiser. Every answer is hidden until requested. */
+.pp-solutions { margin-top: 18px; padding: 20px 24px 23px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
+.pp-sol-head { display: flex; align-items: flex-end; flex-wrap: wrap; justify-content: space-between; gap: 7px 16px; }
+.pp-sol-kicker { flex: 1 1 100%; margin: 0 0 -2px; color: var(--accent-2); font-size: 11.5px; font-weight: 800; line-height: 1.6; letter-spacing: .075em; }
+.pp-sol-head h2 { margin: 0; color: var(--ink); font-size: 22px; font-weight: 850; line-height: 1.5; letter-spacing: -.015em; }
+.pp-sol-summary { color: var(--muted); font-size: 12px; font-weight: 650; line-height: 1.7; white-space: nowrap; }
+.pp-sol-lead { margin: 8px 0 14px; color: var(--muted); font-size: 12.5px; line-height: 1.85; }
+.pp-sol-lead strong { color: var(--ink-2); font-weight: 750; }
+.pp-sol-list { display: flex; flex-direction: column; gap: 8px; }
+.pp-sol-item { overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.pp-sol-reveal.pp-reveal { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 47px; padding: 10px 14px; color: var(--ink); background: transparent; border: 0; border-radius: 0; text-align: left; font-size: 14px; font-weight: 750; line-height: 1.65; }
+.pp-sol-reveal.pp-reveal:hover { color: var(--ink); background: var(--accent-soft); border-color: transparent; }
+.pp-sol-reveal.pp-reveal[aria-expanded="true"] { color: var(--accent-2); background: var(--accent-soft); }
+.pp-sol-reveal .pp-sol-title { min-width: 0; overflow-wrap: anywhere; }
+.pp-sol-reveal .pp-reveal-text { flex: 0 0 auto; color: var(--accent-2); font-size: 12px; font-weight: 800; line-height: 1.6; white-space: nowrap; }
+.pp-sol-reveal.pp-reveal[aria-expanded="true"] .pp-reveal-text { color: var(--accent); }
+.pp-sol-body[hidden] { display: none; }
+.pp-sol-body { padding: 15px 18px 19px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.95; overflow-wrap: anywhere; }
+.pp-sol-body > :first-child { margin-top: 0; }
+.pp-sol-body > :last-child { margin-bottom: 0; }
+@media (max-width: 680px) {
+  .pp-solutions { margin-top: 14px; padding: 16px 13px 17px; border-radius: 15px; }
+  .pp-sol-kicker { font-size: 10.5px; }
+  .pp-sol-head h2 { font-size: 20px; }
+  .pp-sol-summary { font-size: 11.5px; }
+  .pp-sol-lead { margin: 7px 0 12px; font-size: 12px; }
+  .pp-sol-reveal.pp-reveal { align-items: flex-start; gap: 8px; padding: 10px 11px; font-size: 13.5px; }
+  .pp-sol-reveal .pp-reveal-text { padding-top: 1px; font-size: 11.5px; }
+  .pp-sol-body { padding: 13px 12px 16px; font-size: 14.5px; }
+}
+
+/* Index tags: every paper now has hidden worked solutions; three also keep original answers. */
+.pp-tag.solution { color: var(--on-solid); background: var(--accent); }
+.pp-tag.answer { color: var(--accent-2); background: var(--accent-soft); border: 1px solid var(--line-2); }
